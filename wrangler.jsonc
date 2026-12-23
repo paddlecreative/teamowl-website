@@ -1,0 +1,19 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // Must match the Worker's name in the Cloudflare dashboard.
+  "name": "teamowl-website",
+  "compatibility_date": "2026-12-17",
+
+  // The built site. There is no `main`, so Cloudflare serves the files and no
+  // script runs per request.
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+  },
+
+  // The main branch answers on a workers.dev address until the real domain is
+  // added. Every other branch, including staging, gets its own preview address.
+  "workers_dev": true,
+  "preview_urls": true,
+  "previews": {},
+}

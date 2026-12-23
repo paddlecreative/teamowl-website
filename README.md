@@ -38,6 +38,22 @@ The build notes carried over from Figma are in
 [docs/figma-build-notes.md](docs/figma-build-notes.md). The Lumos conventions
 are in [LUMOS.md](LUMOS.md).
 
+## Hosting on Cloudflare
+
+Cloudflare builds and publishes the site whenever a branch changes on GitHub.
+The settings are in `wrangler.jsonc`.
+
+| Branch    | What it is for                      | Address                                         |
+| --------- | ----------------------------------- | ----------------------------------------------- |
+| `main`    | The live site                       | `teamowl-website.<account>.workers.dev`         |
+| `staging` | Testing changes before they go live | `staging-teamowl-website.<account>.workers.dev` |
+
+To make a change: put it on `staging`, check the staging address, then open a
+pull request from `staging` into `main`. Merging it updates the live site.
+
+The `workers.dev` addresses ask search engines not to list them. Anyone who has
+the link can still open them.
+
 ## Licenses
 
 The Lumos starter is [MIT](LICENSE). Alan Sans and Source Sans 3 use the SIL Open
