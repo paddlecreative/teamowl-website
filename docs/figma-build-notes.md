@@ -24,6 +24,10 @@ Built in `src/components/section/StackTools.astro`. Card content is in
 `src/data/home.ts`. Two blank cards (Indigo and Prussian) sit behind card 1, as
 drawn, and drop away as real cards stack up.
 
+Changed after review on 23 December 2026: the next card now slides in from the
+right instead of from below, so the cards can be dragged with a mouse or a
+finger. Cards stay solid while they move.
+
 ### 08 FAQ: card stack
 
 > Cards sit in a fanned stack. Click the card or the arrows and the front card
@@ -42,6 +46,15 @@ tilted 3, 6 and 9 degrees.
 > underneath on Lime (sticky, behind the panel). Reference: lassie.ai.
 
 Built in `src/components/global/Footer.astro`.
+
+Changed after review on 23 December 2026: the logo has no tagline here and sits
+on the bottom edge of the screen (`src/assets/logo/wordmark.svg`).
+
+### Hero: scroll effect
+
+Added after review on 23 December 2026. As the page scrolls, the hero photo
+narrows and its corners round off, with Lime behind it. Reference: lassie.ai.
+Built in `src/components/section/HeroHome.astro`.
 
 ## Behavior notes from the build brief
 
@@ -96,7 +109,8 @@ Built in `src/components/global/Footer.astro`.
 | Cinnabar     | `#ef3730` | `--negative-500`    |                |
 
 Section headings share a small set of type sizes, so a few differ from Figma by
-up to 4px (for example the checklist headline is 56, not 60).
+up to 4px (for example the checklist headline is 56, not 60). The Problem, Guide,
+Tools, Plan and Success headlines went up one size after review.
 
 ## Figma sources
 

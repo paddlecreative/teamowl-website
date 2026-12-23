@@ -105,13 +105,13 @@ const { render = true } = Astro.props;
 
     .billboard_photo {
       position: absolute;
-      top: 12%;
-      left: 5%;
-      width: 100%;
+      top: 50%;
+      left: 50%;
+      width: min(104%, 27rem);
+      /* The round part of the swoosh sits just below the middle of the shape. */
+      translate: -50% -53.5%;
       @media (width >= 64rem) {
-        top: 22%;
-        left: -10.75%;
-        width: 121.8%;
+        width: min(130%, 50rem);
       }
     }
   }
