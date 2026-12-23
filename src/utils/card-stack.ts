@@ -4,10 +4,11 @@ interface CardStackOptions {
   /** Text announced to screen readers for the current card. */
   announce: (current: number) => string;
   /**
-   * Makes the stack draggable by mouse as well as touch. Runs on each move with
-   * the distance dragged in pixels, negative to the left.
+   * Makes the stack draggable. A mouse drags up and down. A finger swipes
+   * sideways, because up and down has to keep scrolling the page. Runs on each
+   * move with the pixels dragged, negative for up or left.
    */
-  onDrag?: (current: number, distance: number) => void;
+  onDrag?: (current: number, distance: number, sideways: boolean) => void;
   /** Whether letting go of a drag may move this way. Always, if omitted. */
   canGo?: (current: number, step: 1 | -1) => boolean;
 }
@@ -56,10 +57,11 @@ export function cardStack(
   function drag(area: HTMLElement) {
     let pointer: number | null = null;
     let dragging = false;
+    let sideways = true;
     let startX = 0;
     let startY = 0;
     let distance = 0;
-    let lastX = 0;
+    let lastDistance = 0;
     let lastTime = 0;
     let speed = 0;
 
@@ -67,18 +69,21 @@ export function cardStack(
       if (pointer !== null || !event.isPrimary || event.button !== 0) return;
       if (!onDrag && event.pointerType === "mouse") return;
       pointer = event.pointerId;
-      startX = lastX = event.clientX;
+      sideways = event.pointerType !== "mouse";
+      startX = event.clientX;
       startY = event.clientY;
       lastTime = event.timeStamp;
-      distance = speed = 0;
+      distance = lastDistance = speed = 0;
     });
 
     window.addEventListener("pointermove", (event) => {
       if (event.pointerId !== pointer) return;
-      distance = event.clientX - startX;
+      const x = event.clientX - startX;
+      const y = event.clientY - startY;
+      distance = sideways ? x : y;
       if (!dragging) {
-        const down = Math.abs(event.clientY - startY);
-        if (Math.abs(distance) < DRAG_START || Math.abs(distance) < down) {
+        const across = Math.abs(sideways ? y : x);
+        if (Math.abs(distance) < DRAG_START || Math.abs(distance) < across) {
           return;
         }
         dragging = true;
@@ -86,10 +91,10 @@ export function cardStack(
         area.classList.add("dragging");
       }
       const elapsed = event.timeStamp - lastTime;
-      if (elapsed > 0) speed = (event.clientX - lastX) / elapsed;
-      lastX = event.clientX;
+      if (elapsed > 0) speed = (distance - lastDistance) / elapsed;
+      lastDistance = distance;
       lastTime = event.timeStamp;
-      onDrag?.(current, distance);
+      onDrag?.(current, distance, sideways);
     });
 
     const end = (event: PointerEvent) => {
@@ -114,14 +119,14 @@ export function cardStack(
         event.timeStamp - lastTime < 100 &&
         Math.abs(speed) > FLICK_SPEED &&
         speed < 0 === distance < 0;
-      const far =
-        Math.abs(distance) > (onDrag ? area.offsetWidth * 0.2 : SWIPE_DISTANCE);
+      const size = sideways ? area.offsetWidth : area.offsetHeight;
+      const far = Math.abs(distance) > (onDrag ? size * 0.2 : SWIPE_DISTANCE);
       const moves =
         event.type === "pointerup" &&
         (flicked || far) &&
         (canGo?.(current, step) ?? true);
       if (moves) go(step);
-      else onDrag?.(current, 0);
+      else onDrag?.(current, 0, sideways);
     };
     window.addEventListener("pointerup", end);
     window.addEventListener("pointercancel", end);
