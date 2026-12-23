@@ -1,0 +1,8 @@
+# Keeps the workers.dev test addresses out of search results. This has no effect
+# on the real domain once it is connected.
+https://:worker.:account.workers.dev/*
+  X-Robots-Tag: noindex
+
+# Built files have a fingerprint in their name, so browsers can keep them.
+/_astro/*
+  Cache-Control: public, max-age=31556952, immutable

@@ -28,3 +28,6 @@ pnpm-debug.log*
 
 # local agent settings
 .claude/settings.local.json
+
+# Cloudflare local files
+.wrangler/
