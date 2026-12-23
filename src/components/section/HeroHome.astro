@@ -60,24 +60,46 @@ const { render = true } = Astro.props;
   const hero = document.querySelector<HTMLElement>(".hero_frame");
   const still = window.matchMedia("(prefers-reduced-motion: reduce)");
 
+  /** How quickly the frame catches up with the scroll. Higher is snappier. */
+  const FOLLOW = 9;
+  /** Starts and ends gently. */
+  const ease = (t: number) => t * t * (3 - 2 * t);
+
   if (hero) {
-    let queued = false;
-    const update = () => {
-      queued = false;
-      const progress = still.matches
+    let current = 0;
+    let last = 0;
+    let frame = 0;
+
+    const target = () =>
+      still.matches
         ? 0
-        : Math.min(Math.max(window.scrollY / (hero.offsetHeight * 0.6), 0), 1);
-      hero.style.setProperty("--_progress", progress.toFixed(4));
+        : Math.min(Math.max(window.scrollY / (hero.offsetHeight * 0.7), 0), 1);
+
+    const paint = () =>
+      hero.style.setProperty("--_progress", ease(current).toFixed(4));
+
+    const tick = (now: number) => {
+      const goal = target();
+      const seconds = Math.min((now - last) / 1000, 0.05);
+      last = now;
+      current += (goal - current) * (1 - Math.exp(-FOLLOW * seconds));
+      const settled = still.matches || Math.abs(goal - current) < 0.0005;
+      if (settled) current = goal;
+      paint();
+      frame = settled ? 0 : requestAnimationFrame(tick);
     };
-    const queue = () => {
-      if (queued) return;
-      queued = true;
-      requestAnimationFrame(update);
+
+    const start = () => {
+      if (frame || target() === current) return;
+      last = performance.now();
+      frame = requestAnimationFrame(tick);
     };
-    update();
-    window.addEventListener("scroll", queue, { passive: true });
-    window.addEventListener("resize", queue, { passive: true });
-    still.addEventListener("change", queue);
+
+    current = target();
+    paint();
+    window.addEventListener("scroll", start, { passive: true });
+    window.addEventListener("resize", start, { passive: true });
+    still.addEventListener("change", start);
   }
 </script>
 

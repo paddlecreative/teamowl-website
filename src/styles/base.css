@@ -584,7 +584,10 @@ html {
   scroll-padding-top: var(--nav-height);
 }
 
-:target {
+/* Smooth scrolling works out its stop before a link's target is `:target`, so
+   the gap has to be there already. */
+:target,
+:where(main [id]) {
   scroll-margin-block: 2rem;
 }
 

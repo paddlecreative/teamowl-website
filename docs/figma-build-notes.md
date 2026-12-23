@@ -54,6 +54,9 @@ on the bottom edge of the screen (`src/assets/logo/wordmark.svg`).
 
 Added after review on 23 December 2026. As the page scrolls, the hero photo
 narrows and its corners round off, with Lime behind it. Reference: lassie.ai.
+The movement is eased, so it starts and ends gently and trails the scroll a
+little. Page scrolling is smoothed too, with Lenis
+(`src/utils/smooth-scroll.ts`). Both are off for reduced motion.
 Built in `src/components/section/HeroHome.astro`.
 
 ## Behavior notes from the build brief
