@@ -1,0 +1,77 @@
+---
+import Button from "@/components/Button.astro";
+import Img from "@/components/media/Img.astro";
+import Heading from "@/components/typography/Heading.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+import ButtonWrapper from "@/components/wrapper/ButtonWrapper.astro";
+import Section from "@/components/wrapper/Section.astro";
+import photo from "@/assets/images/hero-teacher-and-swimmer.jpg";
+import { SIGN_UP_URL } from "@/consts.ts";
+
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+}
+
+const { render = true } = Astro.props;
+---
+
+<Section
+  render={render}
+  theme="dark"
+  paddingTop="navoverlap"
+  align="center"
+  gap="0"
+>
+  <Fragment slot="background">
+    <Img
+      src={photo}
+      fill={true}
+      position="60% 50%"
+      loading="eager"
+      fetchPriority="high"
+      quality="mid"
+    />
+    <div class="hero_overlay"></div>
+  </Fragment>
+  <div class="hero_content">
+    <Heading tag="h1" class="heading-accent">
+      Swim school software
+      <br />
+      <strong>that keeps every class full, paid and safe.</strong>
+    </Heading>
+    <Paragraph variant="large" maxWidth={64}>
+      Bookings, Direct Debit, teacher cover and safety paperwork for swim
+      schools, in one simple app.
+    </Paragraph>
+    <ButtonWrapper>
+      <Button href={SIGN_UP_URL}>Try for free</Button>
+      <Button href="#getting-started" emphasis="secondary">
+        See how it works
+      </Button>
+    </ButtonWrapper>
+    <Paragraph variant="small">
+      Free to try. We'll move your swimmers across for you.
+    </Paragraph>
+  </div>
+</Section>
+
+<style is:global>
+  @layer components {
+    .hero_overlay {
+      background-color: color-mix(in srgb, var(--background) 45%, transparent);
+    }
+
+    .hero_content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-6);
+      max-width: 65rem;
+      text-align: center;
+      & > * {
+        margin-block: 0;
+      }
+    }
+  }
+</style>

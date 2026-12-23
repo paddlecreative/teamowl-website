@@ -1,0 +1,180 @@
+---
+import Icon from "@/components/media/Icon.astro";
+import Img from "@/components/media/Img.astro";
+import Heading from "@/components/typography/Heading.astro";
+import Section from "@/components/wrapper/Section.astro";
+import mark from "@/assets/logo/mark.svg";
+import photo from "@/assets/images/success-swimmers-at-poolside.jpg";
+
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+}
+
+const { render = true } = Astro.props;
+
+const panels = [
+  {
+    title: "With TeamOwl",
+    theme: "brand",
+    good: true,
+    items: [
+      "Classes full across every pool",
+      "Lesson fees paid on time, without chasing",
+      "Cover sorted before the session starts",
+      "Safety paperwork ready when anyone asks",
+      "Evenings and weekends back",
+    ],
+  },
+  {
+    title: "Without it",
+    theme: "smoke",
+    good: false,
+    items: [
+      "Empty spaces while the waiting list grows",
+      "Late payments and awkward chasing",
+      "Last-minute cancellations when a teacher is off",
+      "Scrambling for paperwork when a pool asks",
+      "Admin eating into your evenings",
+    ],
+  },
+];
+---
+
+<Section render={render}>
+  <div class="compare_wrap">
+    <div class="compare_photo theme-dark">
+      <Img
+        src={photo}
+        alt="Children in swimming caps and goggles lined up along the side of the pool."
+        variant="constrained"
+        sizes="(min-width: 64rem) 65rem, 170vw"
+        fill={true}
+      />
+      <div class="compare_overlay"></div>
+      <div class="compare_heading">
+        <Heading variant="h3" class="heading-accent">
+          Imagine a term
+          <br />
+          <strong>without the admin headaches.</strong>
+        </Heading>
+      </div>
+    </div>
+    {panels.map((panel) => (
+      <div class:list={["compare_panel", `theme-${panel.theme}`]}>
+        <div class="compare_title">
+          <Icon src={mark} variant="large" render={panel.good} />
+          <Heading tag="h3" variant="h6">
+            {panel.title}
+          </Heading>
+        </div>
+        <ul class="compare_list">
+          {panel.items.map((item) => (
+            <li class="compare_item">
+              <svg
+                class:list={["compare_icon", panel.good ? "good" : "bad"]}
+                viewBox="0 0 26 26"
+                aria-hidden="true"
+              >
+                <circle cx="13" cy="13" r="13" fill="currentColor" />
+                <path
+                  d={panel.good ? "M8.5 13.5l3 3 6-7" : "M9 9l8 8M17 9l-8 8"}
+                />
+              </svg>
+              {item}
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+</Section>
+
+<style is:global>
+  @layer components {
+    .compare_wrap {
+      display: grid;
+      gap: var(--site-gutter);
+      width: 100%;
+      @media (width >= 64rem) {
+        grid-template-columns: minmax(0, 35rem) minmax(0, 1fr);
+        grid-template-rows: 1fr 1fr;
+        column-gap: var(--space-5);
+      }
+    }
+
+    .compare_photo {
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      min-height: 28rem;
+      border-radius: var(--radius-main);
+      overflow: clip;
+      @media (width >= 64rem) {
+        grid-row: span 2;
+        min-height: 45rem;
+      }
+    }
+
+    .compare_overlay {
+      position: absolute;
+      inset: 0;
+      background-color: color-mix(in srgb, var(--background) 30%, transparent);
+    }
+
+    .compare_heading {
+      position: relative;
+      padding: var(--space-6);
+    }
+
+    .compare_panel {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+      padding: var(--space-6) var(--space-5);
+      border-radius: var(--radius-main);
+      @media (width >= 64rem) {
+        padding: var(--space-6);
+      }
+    }
+
+    .compare_title {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      min-height: 2.25rem;
+      & > * {
+        margin-block: 0;
+      }
+    }
+
+    .compare_list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+
+    .compare_item {
+      display: flex;
+      gap: var(--space-2);
+      line-height: var(--line-height-huge);
+    }
+
+    .compare_icon {
+      flex: none;
+      width: 1.625rem;
+      height: 1.625rem;
+      & path {
+        fill: none;
+        stroke: var(--button-text);
+        stroke-width: 1.75;
+      }
+      &.good {
+        color: var(--heading-accent);
+      }
+      &.bad {
+        color: var(--negative);
+      }
+    }
+  }
+</style>

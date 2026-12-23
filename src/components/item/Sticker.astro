@@ -1,0 +1,74 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { slotContent } from "@/utils/slots.ts";
+
+interface Props extends HTMLAttributes<"span"> {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  /** Pill color. */
+  color?: "lime" | "prussian" | "space" | "indigo" | "white";
+  /** Pill size. */
+  variant?: "small" | "medium" | "large";
+}
+
+const {
+  render = true,
+  color = "lime",
+  variant = "medium",
+  class: className,
+  ...rest
+} = Astro.props;
+
+const themes = {
+  lime: "theme-brand",
+  prussian: "theme-dark",
+  space: "theme-dark space",
+  indigo: "theme-accent",
+  white: "theme-light",
+};
+
+const content = await slotContent(Astro.slots);
+---
+
+{render && content && (
+  <span
+    class:list={["sticker_wrap", variant, themes[color], className]}
+    {...rest}
+  >
+    <Fragment set:html={content} />
+  </span>
+)}
+
+<style is:global>
+  @layer components {
+    .sticker_wrap {
+      --_min: 1.375rem;
+      --_max: 1.875rem;
+      display: inline-block;
+      width: fit-content;
+      max-width: 100%;
+      padding: 0.32em 0.72em;
+      border-radius: 1.2em;
+      font-family: var(--heading-family);
+      font-size: clamp(var(--_min), 1rem + 1.4vw, var(--_max));
+      font-weight: var(--heading-bold);
+      line-height: var(--line-height-large);
+      letter-spacing: var(--letter-spacing-tight);
+
+      &.large {
+        --_min: 1.5rem;
+        --_max: 2.125rem;
+      }
+      &.small {
+        --_min: 1.125rem;
+        --_max: 1.375rem;
+      }
+      &.theme-dark {
+        color: var(--heading-accent);
+      }
+      &.space {
+        background-color: var(--background-2);
+      }
+    }
+  }
+</style>

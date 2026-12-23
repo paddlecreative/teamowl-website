@@ -1,0 +1,288 @@
+---
+import Button from "@/components/Button.astro";
+import Heading from "@/components/typography/Heading.astro";
+import Section from "@/components/wrapper/Section.astro";
+import type { Faq } from "@/data/home.ts";
+
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  /** Questions, in the order they show. */
+  faqs: Faq[];
+}
+
+const { render = true, faqs } = Astro.props;
+
+const total = String(faqs.length).padStart(2, "0");
+---
+
+<Section
+  render={render && faqs.length > 0}
+  theme="smoke"
+  align="center"
+  id="faq"
+>
+  <Heading variant="display" class="heading-accent alignment-center">
+    <strong>Questions?</strong>
+    <br />
+    We have answers.
+  </Heading>
+  <div class="faq_wrap" data-faq>
+    <ul class="faq_stage" data-stack-stage>
+      {faqs.map((faq, index) => (
+        <li class="faq_card" data-depth={Math.min(index, 4)}>
+          <Heading tag="h3">{faq.question}</Heading>
+          <p class="faq_answer">{faq.answer}</p>
+          {faq.link && (
+            <a class="faq_link" href={faq.link.href} tabindex={index ? -1 : 0}>
+              {faq.link.label}
+            </a>
+          )}
+        </li>
+      ))}
+    </ul>
+    <div class="faq_controls">
+      <Button
+        variant="arrow"
+        direction="back"
+        emphasis="secondary"
+        element="button"
+        label="Previous question"
+        data-stack-previous
+      />
+      <span class="faq_count" aria-hidden="true" data-stack-count>
+        01 / {total}
+      </span>
+      <Button
+        variant="arrow"
+        element="button"
+        label="Next question"
+        data-stack-next
+      />
+    </div>
+    <p class="sr-only" role="status" data-stack-status></p>
+  </div>
+  <div class="faq_contact theme-dark">
+    <p class="faq_contact_text">
+      <strong>Still got a question?</strong>
+      <br />
+      We are happy to talk it through.
+    </p>
+    <Button href="/contact" emphasis="secondary">
+      Contact us
+    </Button>
+  </div>
+</Section>
+
+<noscript>
+  <style>
+    .faq_card[data-depth] {
+      grid-area: auto;
+      rotate: none;
+      opacity: 1;
+      margin-bottom: var(--space-3);
+    }
+    .faq_controls {
+      display: none;
+    }
+  </style>
+</noscript>
+
+<script>
+  import { cardStack } from "@/utils/card-stack.ts";
+
+  for (const root of document.querySelectorAll<HTMLElement>("[data-faq]")) {
+    const cards = Array.from(root.querySelectorAll<HTMLElement>(".faq_card"));
+    const total = cards.length;
+    const text = (index: number, selector: string) =>
+      cards[index].querySelector(selector)?.textContent?.trim() ?? "";
+
+    const { go } = cardStack(root, total, {
+      announce: (current) =>
+        `Question ${current + 1} of ${total}: ${text(current, ".heading")} ${text(current, ".faq_answer")}`,
+      onChange: (current, previous, step) => {
+        const moving = cards[step === 1 ? previous : current];
+        cards.forEach((card, index) => {
+          const depth = (index - current + total) % total;
+          card.classList.remove("leaving", "arriving");
+          card.dataset.depth = String(Math.min(depth, 4));
+          card
+            .querySelector("a")
+            ?.setAttribute("tabindex", depth === 0 ? "0" : "-1");
+        });
+        void moving.offsetWidth;
+        moving.classList.add(step === 1 ? "leaving" : "arriving");
+      },
+    });
+
+    root.addEventListener("animationend", (event) => {
+      if (event.target instanceof HTMLElement) {
+        event.target.classList.remove("leaving", "arriving");
+      }
+    });
+
+    root
+      .querySelector("[data-stack-stage]")
+      ?.addEventListener("click", (event) => {
+        const target = event.target;
+        if (target instanceof Element && target.closest("a")) return;
+        if (window.getSelection()?.toString()) return;
+        go(1);
+      });
+  }
+</script>
+
+<style is:global>
+  @layer components {
+    .faq_wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-8);
+      width: 100%;
+      padding-block: var(--space-6);
+    }
+
+    .faq_stage {
+      display: grid;
+      width: 100%;
+      max-width: 52.5rem;
+    }
+
+    .faq_card {
+      --_tilt: 3deg;
+      --_depth: 0;
+      grid-area: 1 / 1;
+      z-index: calc(10 - var(--_depth));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-5);
+      min-width: 0;
+      min-height: 24rem;
+      padding: var(--space-6) var(--space-4);
+      border-radius: var(--radius-large);
+      background-color: var(--_color);
+      box-shadow: var(--shadow-small);
+      text-align: center;
+      rotate: calc(var(--_depth) * var(--_tilt));
+      cursor: pointer;
+      transition:
+        rotate var(--stack-duration) var(--stack-ease),
+        opacity var(--stack-duration) var(--stack-ease),
+        background-color var(--stack-duration) var(--stack-ease);
+      & > * {
+        margin-block: 0;
+      }
+      @media (width >= 48rem) {
+        min-height: 30rem;
+        padding-inline: var(--space-8);
+      }
+
+      &[data-depth="0"] {
+        --_color: var(--button-3-background);
+      }
+      &[data-depth="1"] {
+        --_depth: 1;
+        --_color: var(--button-text);
+      }
+      &[data-depth="2"] {
+        --_depth: 2;
+        --_color: var(--heading-accent);
+      }
+      &[data-depth="3"] {
+        --_depth: 3;
+        --_color: var(--text);
+      }
+      &[data-depth="4"] {
+        --_depth: 4;
+        --_tilt: 2.25deg;
+        --_color: var(--text);
+        opacity: 0;
+      }
+      &.leaving {
+        animation: faq-leave var(--stack-duration) var(--hover-ease);
+      }
+      &.arriving {
+        animation: faq-leave var(--stack-duration) var(--hover-ease) reverse;
+      }
+    }
+
+    @keyframes faq-leave {
+      0% {
+        z-index: 20;
+        translate: 0;
+        rotate: 0deg;
+        opacity: 1;
+        background-color: var(--button-3-background);
+      }
+      50% {
+        z-index: 20;
+        translate: 85% 0;
+        rotate: 12deg;
+        opacity: 1;
+        background-color: var(--button-3-background);
+      }
+      51% {
+        z-index: 0;
+      }
+      100% {
+        z-index: 0;
+        translate: 0;
+        rotate: 9deg;
+        opacity: 1;
+        background-color: var(--text);
+      }
+    }
+
+    .faq_answer,
+    .faq_link {
+      font-size: clamp(1.125rem, 1rem + 0.6vw, 1.5rem);
+      line-height: var(--line-height-huge);
+    }
+
+    .faq_link {
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+
+    .faq_controls {
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+      margin-top: var(--space-4);
+    }
+
+    .faq_count {
+      font-family: var(--heading-family);
+      font-size: var(--text-small);
+      font-weight: var(--heading-bold);
+      letter-spacing: var(--letter-spacing-label);
+    }
+
+    .faq_contact {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+      width: 100%;
+      max-width: 60rem;
+      padding: var(--space-5) var(--space-5);
+      border-radius: var(--radius-large);
+    }
+
+    .faq_contact_text {
+      font-family: var(--heading-family);
+      font-size: var(--h6);
+      font-weight: var(--heading-bold);
+      line-height: var(--line-height-huge);
+      letter-spacing: var(--letter-spacing-tight);
+      text-align: start;
+      & strong {
+        color: var(--heading-accent);
+      }
+    }
+  }
+</style>

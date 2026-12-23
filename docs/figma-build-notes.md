@@ -1,0 +1,118 @@
+# Figma build notes: home page
+
+Carried over from the Figma file "TeamOwl brand sprint", page "Website design",
+frame **Home / Desktop 1440** (node `2219:3`), design v4, on 23 December 2026.
+
+[Open the frame in Figma](https://www.figma.com/design/zMOjgmT4eGpfWpAoa0FrXq/TeamOwl-brand-sprint?node-id=2219-3)
+
+The design covers desktop at 1440 only. Smaller screens were worked out in the
+build, so they need a design review.
+
+## Notes written on the design
+
+These are the annotations from the Figma frame, word for word, with where each
+one is built. The notes themselves are not shown on the site.
+
+### 04 What you get: tool card slider
+
+> Slider: six tool cards (Bookings, Direct Debit, Teacher rota, Badges,
+> Qualifications and DBS, Safety paperwork). On each slide the next card slides
+> up and stacks on top; earlier cards stay peeking behind. Colours cycle Lime,
+> Indigo, White Smoke.
+
+Built in `src/components/section/StackTools.astro`. Card content is in
+`src/data/home.ts`. Two blank cards (Indigo and Prussian) sit behind card 1, as
+drawn, and drop away as real cards stack up.
+
+### 08 FAQ: card stack
+
+> Cards sit in a fanned stack. Click the card or the arrows and the front card
+> slides off and moves to the back of the pile, showing the next question. Six
+> questions: cost, hired pools, set-up time, parent app, data safety,
+> cancelling.
+
+Built in `src/components/section/StackFaq.astro`. Reference: the cherrypick.co
+FAQ. The front card is always Lime. Behind it are White, Indigo and Prussian,
+tilted 3, 6 and 9 degrees.
+
+### Footer: reveal
+
+> The footer panel has rounded bottom corners and scrolls up like a curtain. As
+> you reach the end of the page, the full-width TeamOwl logo is revealed
+> underneath on Lime (sticky, behind the panel). Reference: lassie.ai.
+
+Built in `src/components/global/Footer.astro`.
+
+## Behavior notes from the build brief
+
+- **Nav:** clear over the hero photo, then solid Prussian and fixed after
+  scrolling. A menu button below 1024px wide.
+- **Ticker:** an endless scroll with a pause button. The button is not in the
+  design. Moving content needs one to meet accessibility rules.
+- **Card stacks:** work with the arrows, left and right arrow keys, and a swipe.
+  Every answer stays in the page for screen readers and search engines, and the
+  current card is read out when it changes.
+- **Reduced motion:** the ticker holds still and cards change without sliding for
+  anyone who has asked their device for less motion.
+- **Checklist form:** the email provider is not chosen. Add its address to
+  `CHECKLIST_FORM_ENDPOINT` in `src/consts.ts`. Until then the form says the
+  checklist is not live, and saves nothing.
+
+## Brand rules
+
+- Headlines are two colors over two lines. On light: Indigo, then Prussian. On
+  dark: White Smoke, then Lime. Use `<Heading class="heading-accent">` and wrap
+  the accent line in `<strong>`.
+- Photos never use circle crops. Use `SwooshImage`.
+- Words on a photo get a 30% Prussian overlay. The hero uses 45%.
+- Stickers are flat pills in Alan Sans Bold. Use `Sticker`. The pair on the
+  checklist photo is tilted 6 degrees, because that is how Figma shows it.
+- One `Button` with four looks:
+
+| Figma type    | In code                                         |
+| ------------- | ----------------------------------------------- |
+| Primary       | `<Button>`                                      |
+| Ghost         | `<Button emphasis="secondary">`                 |
+| Lime          | `<Button emphasis="highlight">`                 |
+| Ghost on dark | `<Button emphasis="secondary">` in a dark theme |
+
+## Copy rules
+
+- UK English, plain and friendly, swim school focused.
+- No em dashes or en dashes, no exclamation marks, no water puns.
+- Never show a price. Pricing is not decided.
+- Guide section: no founder names, no numbers.
+
+## Color and theme map
+
+| Brand color  | Hex       | Token in `base.css` | Theme class    |
+| ------------ | --------- | ------------------- | -------------- |
+| White        | `#ffffff` | `--light-100`       | `theme-light`  |
+| White Smoke  | `#f4f4f4` | `--light-200`       | `theme-smoke`  |
+| Prussian     | `#191e33` | `--dark-900`        | `theme-dark`   |
+| Space Indigo | `#2d354f` | `--dark-800`        |                |
+| Lime         | `#f2ff94` | `--brand-500`       | `theme-brand`  |
+| Indigo       | `#4342f6` | `--accent-500`      | `theme-accent` |
+| Cinnabar     | `#ef3730` | `--negative-500`    |                |
+
+Section headings share a small set of type sizes, so a few differ from Figma by
+up to 4px (for example the checklist headline is 56, not 60).
+
+## Figma sources
+
+| Item                   | Node                  | File                                  |
+| ---------------------- | --------------------- | ------------------------------------- |
+| Logo, primary/reversed | `22:55`, `22:78`      | `src/assets/logo/logo.svg`            |
+| Owl mark               | `22:101`              | `src/assets/logo/mark.svg`            |
+| Swoosh photo mask      | `2141:1754`, `2134:7` | `src/assets/graphics/swoosh-mask.svg` |
+| Footer swoosh band     | `2127:217`            | `src/assets/graphics/swoosh-band.svg` |
+| Buttons                | `2234:165`            | `src/components/Button.astro`         |
+
+## To settle before launch
+
+- Draft copy: tool cards 2 to 6 and FAQ answers 2 to 5.
+- Confirm FAQ answers 4 (parent app), 5 (data safety) and 6 (cancelling).
+- A real customer quote for the Guide section.
+- The domain, and the sign up and log in addresses.
+- The checklist email provider.
+- Pages the menu and footer link to that are not built yet.

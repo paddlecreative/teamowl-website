@@ -1,0 +1,106 @@
+---
+import Sticker from "@/components/item/Sticker.astro";
+import Heading from "@/components/typography/Heading.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
+import Grid from "@/components/wrapper/Grid.astro";
+import Section from "@/components/wrapper/Section.astro";
+
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+}
+
+const { render = true } = Astro.props;
+
+const cards = [
+  {
+    title: "Admin everywhere.",
+    text: "Bookings in one spreadsheet, registers in another, and payments in your bank app and WhatsApp.",
+    stickers: ["4 spreadsheets.", "Still not sure."],
+  },
+  {
+    title: "Always on call.",
+    text: "Lying awake wondering who has paid, or who is covering Saturday's 9am class.",
+    stickers: ["11:47pm.", "Still checking."],
+  },
+  {
+    title: "Paperwork worries.",
+    text: "When a pool or parent asks for your risk assessments, you have to hunt for them.",
+    stickers: ["Where is the NOP?", "Not again."],
+  },
+];
+---
+
+<Section render={render}>
+  <ContentWrapper centered={true}>
+    <Heading variant="h4" class="heading-accent">
+      <strong>Running a swim school</strong>
+      <br />
+      shouldn't be this hard.
+    </Heading>
+    <Paragraph variant="large" class="color-faded" maxWidth={64}>
+      You started a swim school to teach children to swim. Somewhere along the
+      way, the admin took over.
+    </Paragraph>
+  </ContentWrapper>
+  <Grid medium={2} large={3}>
+    {cards.map((card) => (
+      <article class="problem_card theme-accent">
+        <div class="problem_top theme-dark">
+          <Heading tag="h3" variant="h5" class="heading-accent">
+            <strong>{card.title}</strong>
+          </Heading>
+          <Paragraph>{card.text}</Paragraph>
+        </div>
+        <div class="problem_stickers">
+          <Sticker variant="large">{card.stickers[0]}</Sticker>
+          <Sticker variant="large" color="space">
+            {card.stickers[1]}
+          </Sticker>
+        </div>
+      </article>
+    ))}
+  </Grid>
+</Section>
+
+<style is:global>
+  @layer components {
+    .problem_card {
+      --_overlap: 2.125rem;
+      display: flex;
+      flex-direction: column;
+      border-radius: var(--radius-small);
+      overflow: clip;
+      @media (width >= 64rem) {
+        --_overlap: 3.625rem;
+      }
+    }
+
+    .problem_top {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-5);
+      flex-grow: 1;
+      min-height: 17rem;
+      padding: var(--space-6) var(--space-5) calc(var(--_overlap) + 1.5rem);
+      & > * {
+        margin-block: 0;
+      }
+      @media (width >= 64rem) {
+        min-height: 21rem;
+      }
+    }
+
+    .problem_stickers {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+      margin-top: calc(var(--_overlap) * -1);
+      padding: 0 var(--space-4) var(--space-7) var(--space-5);
+      @media (width >= 64rem) {
+        padding-bottom: var(--section-space-small);
+      }
+    }
+  }
+</style>

@@ -1,0 +1,43 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import Img from "@/components/media/Img.astro";
+
+interface Props extends HTMLAttributes<"div"> {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  /** Imported photo. */
+  src: ImageMetadata;
+  /** Alt text. Omit for decorative images. */
+  alt?: string;
+  /** Responsive `sizes` value for the photo. */
+  sizes?: string;
+}
+
+const {
+  render = true,
+  src,
+  alt,
+  sizes = "(min-width: 64rem) 38rem, 90vw",
+  class: className,
+  ...rest
+} = Astro.props;
+---
+
+{render && src && (
+  <div class:list={["swoosh_wrap", className]} {...rest}>
+    <Img src={src} alt={alt} variant="constrained" sizes={sizes} fill={true} />
+  </div>
+)}
+
+<style is:global>
+  @layer components {
+    .swoosh_wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 580 / 539;
+      mask-image: url("@/assets/graphics/swoosh-mask.svg");
+      mask-size: 100% 100%;
+      mask-repeat: no-repeat;
+    }
+  }
+</style>

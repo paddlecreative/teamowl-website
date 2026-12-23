@@ -1,0 +1,118 @@
+---
+import Button from "@/components/Button.astro";
+import Icon from "@/components/media/Icon.astro";
+import SwooshImage from "@/components/media/SwooshImage.astro";
+import Heading from "@/components/typography/Heading.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+import ButtonWrapper from "@/components/wrapper/ButtonWrapper.astro";
+import logo from "@/assets/logo/logo.svg";
+import photo from "@/assets/images/cta-teacher-and-pupil.jpg";
+import { SIGN_UP_URL } from "@/consts.ts";
+
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+}
+
+const { render = true } = Astro.props;
+---
+
+{render && (
+  <section class="billboard_wrap theme-brand">
+    <div class="billboard_inner">
+      <div class="billboard_content">
+        <div class="billboard_logo">
+          <Icon src={logo} variant="full-width" />
+        </div>
+        <Heading class="heading-accent">
+          <strong>Be ready to take bookings in 10 minutes.</strong>
+          <br />
+          Remove the admin stress for the long term.
+        </Heading>
+        <Paragraph variant="large">
+          Bookings, payments, cover and paperwork in one place. Try TeamOwl free
+          and we'll move your swimmers across.
+        </Paragraph>
+        <ButtonWrapper>
+          <Button href={SIGN_UP_URL}>Try for free</Button>
+          <Button href="/contact" emphasis="secondary">
+            Book a demo
+          </Button>
+        </ButtonWrapper>
+      </div>
+    </div>
+    <div class="billboard_visual theme-dark">
+      <div class="billboard_photo">
+        <SwooshImage
+          src={photo}
+          alt="A teacher talking with a young swimmer beside the pool."
+          sizes="(min-width: 64rem) 72rem, 130vw"
+        />
+      </div>
+    </div>
+  </section>
+)}
+
+<style is:global>
+  @layer components {
+    .billboard_wrap {
+      position: relative;
+      overflow: clip;
+    }
+
+    .billboard_inner {
+      position: relative;
+      z-index: 1;
+      width: var(--site-width);
+      max-width: var(--max-width-main);
+      margin-inline: auto;
+      padding-block: var(--section-space-small);
+      @media (width >= 64rem) {
+        display: flex;
+        align-items: center;
+        min-height: 47.5rem;
+      }
+    }
+
+    .billboard_content {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-6);
+      & > * {
+        margin-block: 0;
+      }
+      @media (width >= 64rem) {
+        width: 49%;
+      }
+    }
+
+    .billboard_logo {
+      width: 12.5rem;
+      margin-bottom: var(--space-5);
+    }
+
+    .billboard_visual {
+      position: relative;
+      height: 24rem;
+      @media (width >= 64rem) {
+        position: absolute;
+        inset-block: 0;
+        right: 0;
+        width: 43.3333%;
+        height: auto;
+      }
+    }
+
+    .billboard_photo {
+      position: absolute;
+      top: 12%;
+      left: 5%;
+      width: 100%;
+      @media (width >= 64rem) {
+        top: 22%;
+        left: -10.75%;
+        width: 121.8%;
+      }
+    }
+  }
+</style>

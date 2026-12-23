@@ -1,0 +1,61 @@
+---
+import Marquee from "@/components/interactive/Marquee.astro";
+import Section from "@/components/wrapper/Section.astro";
+
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  /** Lines that repeat along the band. */
+  lines?: string[];
+}
+
+const {
+  render = true,
+  lines = ["Every pool", "Every class", "Every swimmer", "Everything in view"],
+} = Astro.props;
+
+const REPEATS = 3;
+const items = Array.from({ length: REPEATS }, () => lines).flat();
+---
+
+<Section
+  render={render}
+  theme="brand"
+  paddingTop="none"
+  paddingBottom="none"
+  containerClass="width-full max-width-none padding-inline-3"
+>
+  <Marquee label={lines.join(", ")}>
+    {items.map((line, index) => (
+      <span class="ticker_item" aria-hidden={index >= lines.length}>
+        {line}
+      </span>
+    ))}
+  </Marquee>
+</Section>
+
+<style is:global>
+  @layer components {
+    .ticker_item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-6);
+      padding-block: var(--space-4);
+      color: var(--heading-accent);
+      font-family: var(--heading-family);
+      font-size: var(--h6);
+      font-weight: var(--heading-bold);
+      line-height: var(--line-height-large);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      &::after {
+        content: "";
+        width: 0.3em;
+        height: 0.3em;
+        border-radius: var(--radius-round);
+        background-color: currentcolor;
+      }
+    }
+  }
+</style>

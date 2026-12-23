@@ -1,0 +1,41 @@
+---
+import Layout from "@/layouts/BaseLayout.astro";
+import CardsProblem from "@/components/section/CardsProblem.astro";
+import CompareSuccess from "@/components/section/CompareSuccess.astro";
+import CtaBillboard from "@/components/section/CtaBillboard.astro";
+import HeroHome from "@/components/section/HeroHome.astro";
+import LeadChecklist from "@/components/section/LeadChecklist.astro";
+import SplitGuide from "@/components/section/SplitGuide.astro";
+import StackFaq from "@/components/section/StackFaq.astro";
+import StackTools from "@/components/section/StackTools.astro";
+import StepsPlan from "@/components/section/StepsPlan.astro";
+import TickerBand from "@/components/section/TickerBand.astro";
+import { faqs, guideQuote, tools } from "@/data/home.ts";
+---
+
+<Layout
+  title="Swim school software"
+  description="Bookings, Direct Debit, teacher cover and safety paperwork for swim schools, in one simple app. Free to try, and we'll move your swimmers across for you."
+  navOverlap={true}
+>
+  {/* 01 Hero */}
+  <HeroHome />
+  {/* Lime ticker */}
+  <TickerBand />
+  {/* 02 Problem */}
+  <CardsProblem />
+  {/* 03 Guide */}
+  <SplitGuide quote={guideQuote} />
+  {/* 04 What you get */}
+  <StackTools tools={tools} />
+  {/* 05 Plan */}
+  <StepsPlan />
+  {/* 06 Success and failure */}
+  <CompareSuccess />
+  {/* 07 Free safety checklist */}
+  <LeadChecklist />
+  {/* 08 FAQ */}
+  <StackFaq faqs={faqs} />
+  {/* 09 Final CTA */}
+  <CtaBillboard />
+</Layout>

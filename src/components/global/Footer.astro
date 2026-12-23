@@ -1,0 +1,261 @@
+---
+import Icon from "@/components/media/Icon.astro";
+import band from "@/assets/graphics/swoosh-band.svg";
+import logo from "@/assets/logo/logo.svg";
+
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+}
+
+const { render = true } = Astro.props;
+
+interface FooterLink {
+  label: string;
+  href?: string;
+}
+
+const columns: { title: string; links: FooterLink[] }[] = [
+  {
+    title: "Product",
+    links: [
+      { label: "How it works", href: "/how-it-works" },
+      { label: "Tools", href: "/tools" },
+      { label: "Pricing", href: "/pricing" },
+      { label: "Compare", href: "/compare" },
+    ],
+  },
+  {
+    title: "Sports",
+    links: [
+      { label: "Swimming", href: "/swimming" },
+      { label: "Swim schools", href: "/swimming/schools" },
+      { label: "Swim clubs (soon)" },
+    ],
+  },
+  {
+    title: "Resources",
+    links: [
+      { label: "Guides", href: "/guides" },
+      { label: "Help", href: "/help" },
+      { label: "For parents", href: "/for-parents" },
+    ],
+  },
+  {
+    title: "Company",
+    links: [
+      { label: "About", href: "/about" },
+      { label: "Contact", href: "/contact" },
+      { label: "Trust", href: "/trust" },
+      { label: "Partners", href: "/partners" },
+    ],
+  },
+];
+
+const legal: FooterLink[] = [
+  { label: "Privacy", href: "/privacy" },
+  { label: "Cookies", href: "/cookies" },
+  { label: "Terms", href: "/terms" },
+  { label: "Data processing", href: "/data-processing" },
+];
+---
+
+{render && (
+  <footer class="footer_wrap theme-brand">
+    <div class="footer_panel theme-dark">
+      <Icon src={band} variant="full-width" class="footer_band" />
+      <div class="footer_inner">
+        <div class="footer_top">
+          <p class="footer_label">TeamOwl | Swim school software</p>
+          <nav class="footer_columns" aria-label="Footer">
+            {columns.map((column) => (
+              <div class="footer_column">
+                <h2 class="footer_title">{column.title}</h2>
+                <ul class="footer_links">
+                  {column.links.map(({ label, href }) => (
+                    <li>
+                      {href ? (
+                        <a class="footer_link" href={href}>
+                          {label}
+                        </a>
+                      ) : (
+                        label
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </nav>
+        </div>
+        <p class="footer_line">Everything in view.</p>
+        <div class="footer_bottom">
+          <p>&copy; 2027 Wise Old Owls Ltd</p>
+          <ul class="footer_legal">
+            {legal.map(({ label, href }) => (
+              <li>
+                <a class="footer_link" href={href}>
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer_reveal" aria-hidden="true">
+      <Icon src={logo} variant="full-width" />
+    </div>
+  </footer>
+)}
+
+<style is:global>
+  @layer components {
+    .footer_wrap {
+      position: relative;
+      isolation: isolate;
+    }
+
+    /* The panel scrolls away like a curtain over the pinned logo. */
+    .footer_panel {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: center;
+      padding-block: var(--space-8) var(--space-5);
+      border-bottom-left-radius: var(--radius-large);
+      border-bottom-right-radius: var(--radius-large);
+      overflow: clip;
+      @media (width >= 64rem) {
+        min-height: 38.75rem;
+        padding-top: var(--space-8);
+        border-bottom-left-radius: 3rem;
+        border-bottom-right-radius: 3rem;
+      }
+    }
+
+    .footer_band {
+      position: absolute;
+      bottom: 0;
+      left: -2%;
+      width: 60rem;
+      max-width: none;
+      color: var(--background-2);
+      @media (width >= 64rem) {
+        top: 30.6%;
+        bottom: auto;
+        width: 103.5%;
+      }
+    }
+
+    .footer_inner {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-8);
+      width: var(--site-width);
+      max-width: var(--max-width-main);
+    }
+
+    .footer_top {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-8);
+      @media (width >= 64rem) {
+        flex-direction: row;
+      }
+    }
+
+    .footer_label {
+      flex: 1 1 0;
+      font-size: var(--text-label);
+      font-weight: var(--primary-medium);
+      line-height: var(--line-height-large);
+      &::after {
+        content: "";
+        display: block;
+        width: 2.5rem;
+        height: var(--border-width);
+        margin-top: var(--space-3);
+        background-color: currentcolor;
+      }
+    }
+
+    .footer_columns {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-6) var(--space-6);
+      @media (width >= 48rem) {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-6) var(--space-8);
+      }
+      @media (width >= 64rem) {
+        flex: 0 1 51.5%;
+        flex-wrap: nowrap;
+      }
+    }
+
+    .footer_title {
+      margin-bottom: var(--space-4);
+      color: var(--heading-accent);
+      font-family: var(--primary-family);
+      font-size: var(--text-label);
+      font-weight: var(--primary-medium);
+      letter-spacing: var(--letter-spacing-label);
+      text-transform: uppercase;
+    }
+
+    .footer_links {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+      font-size: var(--text-small);
+      line-height: var(--line-height-huge);
+      white-space: nowrap;
+    }
+
+    .footer_link {
+      text-decoration: none;
+      transition: color var(--hover-duration) var(--hover-ease);
+      @media (hover: hover) {
+        &:hover {
+          color: var(--heading-accent);
+        }
+      }
+    }
+
+    .footer_line {
+      margin-top: auto;
+      padding-top: var(--space-4);
+      font-family: var(--heading-family);
+      font-size: clamp(2.375rem, 8.4vw, 7rem);
+      font-weight: var(--heading-bold);
+      line-height: var(--line-height-small);
+      letter-spacing: var(--letter-spacing-tight);
+    }
+
+    .footer_bottom {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-3) var(--space-4);
+      padding-top: var(--space-4);
+      border-top: var(--border-width-thin) solid var(--text);
+      font-size: var(--text-caption);
+      line-height: var(--line-height-huge);
+    }
+
+    .footer_legal {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-1) var(--space-4);
+    }
+
+    .footer_reveal {
+      position: sticky;
+      bottom: 0;
+      padding: var(--space-5) max(var(--site-margin) / 2, 1rem);
+    }
+  }
+</style>

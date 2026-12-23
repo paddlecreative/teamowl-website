@@ -1,0 +1,97 @@
+---
+import Button from "@/components/Button.astro";
+import Heading from "@/components/typography/Heading.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+import Section from "@/components/wrapper/Section.astro";
+import { SIGN_UP_URL } from "@/consts.ts";
+
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+}
+
+const { render = true } = Astro.props;
+
+const steps = [
+  {
+    title: "Try it free",
+    text: "Sign up in two minutes. No setup fee.",
+    theme: "brand",
+  },
+  {
+    title: "We move you across",
+    text: "Send us your spreadsheet. We set up your classes, swimmers and pools with you.",
+    theme: "brand",
+  },
+  {
+    title: "Run everything from one place",
+    text: "Bookings, payments, cover and paperwork, sorted.",
+    theme: "accent",
+  },
+];
+---
+
+<Section render={render} theme="smoke" align="center" id="getting-started">
+  <Heading variant="h4" class="heading-accent alignment-center">
+    <strong>Getting started</strong>
+    <br />
+    is simple.
+  </Heading>
+  <ol class="steps_list">
+    {steps.map((step, index) => (
+      <li class="steps_card theme-light">
+        <span
+          class:list={["steps_number", `theme-${step.theme}`]}
+          aria-hidden="true"
+        >
+          {index + 1}
+        </span>
+        <Heading tag="h3" variant="h6">
+          {step.title}
+        </Heading>
+        <Paragraph variant="small" class="color-faded">
+          {step.text}
+        </Paragraph>
+      </li>
+    ))}
+  </ol>
+  <Button href={SIGN_UP_URL}>Try for free</Button>
+</Section>
+
+<style is:global>
+  @layer components {
+    .steps_list {
+      display: grid;
+      gap: var(--site-gutter);
+      width: 100%;
+      @media (width >= 64rem) {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .steps_card {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-4);
+      padding: var(--space-5);
+      border-radius: var(--radius-main);
+      text-align: start;
+      & > * {
+        margin-block: 0;
+      }
+    }
+
+    .steps_number {
+      display: grid;
+      place-items: center;
+      width: 4rem;
+      height: 4rem;
+      border-radius: var(--radius-round);
+      font-family: var(--heading-family);
+      font-size: var(--h5);
+      font-weight: var(--heading-bold);
+      line-height: var(--line-height-small);
+    }
+  }
+</style>

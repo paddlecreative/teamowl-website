@@ -1,0 +1,129 @@
+---
+import Button from "@/components/Button.astro";
+import Form from "@/components/form/Form.astro";
+import Input from "@/components/form/Input.astro";
+import Sticker from "@/components/item/Sticker.astro";
+import SwooshImage from "@/components/media/SwooshImage.astro";
+import Heading from "@/components/typography/Heading.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
+import Section from "@/components/wrapper/Section.astro";
+import photo from "@/assets/images/checklist-group-lesson.jpg";
+import { CHECKLIST_FORM_ENDPOINT } from "@/consts.ts";
+
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+}
+
+const { render = true } = Astro.props;
+
+const successMessage = CHECKLIST_FORM_ENDPOINT
+  ? "Thanks. Check your inbox for the checklist."
+  : "Thanks for your interest. The checklist is not live yet, so we have not saved your email.";
+---
+
+<Section render={render} theme="dark" id="safety-checklist">
+  <ContentWrapper
+    variant="columns"
+    reverse={true}
+    column2Class="align-self-center"
+  >
+    <div class="lead_content" slot="column2">
+      <Heading class="heading-accent">
+        Free swim school
+        <br />
+        <strong>safety checklist.</strong>
+      </Heading>
+      <Paragraph variant="large">
+        The 20 things every swim school should have ready for pool operators,
+        insurers and parents. Free to download.
+      </Paragraph>
+      <Form
+        name="safety-checklist"
+        action={CHECKLIST_FORM_ENDPOINT || undefined}
+        successMessage={successMessage}
+      >
+        <div class="lead_pill theme-light">
+          <Input
+            variant="email"
+            label="Your email"
+            name="email"
+            required={true}
+            labelHidden={true}
+          />
+          <Button
+            element="button"
+            type="submit"
+            emphasis="highlight"
+            class="flex-noshrink"
+          >
+            Send me the checklist
+          </Button>
+        </div>
+      </Form>
+      <Paragraph variant="small">No spam. Unsubscribe any time.</Paragraph>
+    </div>
+    <div class="lead_visual">
+      <SwooshImage
+        src={photo}
+        alt="A teacher laughing with a group of children learning to swim with floats."
+      />
+      <div class="lead_stickers">
+        <Sticker>Free PDF.</Sticker>
+        <Sticker color="space">20 things to check.</Sticker>
+      </div>
+    </div>
+  </ContentWrapper>
+</Section>
+
+<style is:global>
+  @layer components {
+    .lead_content {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-6);
+      width: 100%;
+      & > * {
+        margin-block: 0;
+      }
+    }
+
+    .lead_pill {
+      --background-2: var(--background);
+      --background-3: var(--background);
+      --radius-small: var(--radius-round);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-1);
+      max-width: 37.5rem;
+      padding: var(--space-1);
+      border-radius: var(--radius-panel);
+      @media (width >= 48rem) {
+        flex-direction: row;
+        align-items: center;
+      }
+    }
+
+    .lead_visual {
+      position: relative;
+      width: 100%;
+      max-width: 37.5rem;
+      margin-inline: auto;
+    }
+
+    .lead_stickers {
+      position: absolute;
+      inset-inline: 7% 0;
+      bottom: 3%;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      rotate: 6deg;
+      & > :last-child {
+        translate: 25% 0;
+        margin-top: calc(var(--space-1) * -1);
+      }
+    }
+  }
+</style>

@@ -1,0 +1,106 @@
+---
+import Sticker from "@/components/item/Sticker.astro";
+import SwooshImage from "@/components/media/SwooshImage.astro";
+import Heading from "@/components/typography/Heading.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
+import Section from "@/components/wrapper/Section.astro";
+import photo from "@/assets/images/guide-teacher-in-pool.jpg";
+
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  /** Customer quote shown over the photo. Omit to hide the bubble. */
+  quote?: { text: string; name: string };
+}
+
+const { render = true, quote } = Astro.props;
+---
+
+<Section render={render} theme="brand">
+  <ContentWrapper variant="columns" column2Class="align-self-center">
+    <div class="guide_visual">
+      <SwooshImage
+        src={photo}
+        alt="A swimming teacher in the water guiding a young swimmer in a pink cap."
+      />
+      {quote && (
+        <figure class="guide_quote theme-light">
+          <blockquote class="text-style-small weight-medium">
+            "{quote.text}"
+          </blockquote>
+          <figcaption class="guide_name">{quote.name}</figcaption>
+        </figure>
+      )}
+    </div>
+    <div class="guide_content" slot="column2">
+      <Heading variant="h3" class="heading-accent">
+        <strong>We get it.</strong>
+        <br />
+        We've been there.
+      </Heading>
+      <Paragraph variant="large">
+        TeamOwl is built on years of our own kids going through swim schools,
+        years of running swimming clubs, and a working life in health and
+        safety. So we built the app we wished our swim schools had.
+      </Paragraph>
+      <ul class="guide_stickers">
+        <li>
+          <Sticker color="prussian">Swim school parents.</Sticker>
+        </li>
+        <li>
+          <Sticker color="indigo">Swim club runners.</Sticker>
+        </li>
+        <li>
+          <Sticker color="white">Health and safety pros.</Sticker>
+        </li>
+      </ul>
+    </div>
+  </ContentWrapper>
+</Section>
+
+<style is:global>
+  @layer components {
+    .guide_visual {
+      position: relative;
+      width: 100%;
+      max-width: 36.25rem;
+      padding-bottom: var(--space-4);
+    }
+
+    .guide_quote {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+      width: min(18.125rem, 70%);
+      padding: var(--space-4);
+      border-radius: var(--radius-main) var(--radius-main) var(--radius-main)
+        0.125rem;
+      box-shadow: var(--shadow-small);
+    }
+
+    .guide_name {
+      color: var(--text-2);
+      font-size: var(--text-caption);
+      line-height: var(--line-height-large);
+    }
+
+    .guide_content {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-6);
+      & > * {
+        margin-block: 0;
+      }
+    }
+
+    .guide_stickers {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+  }
+</style>
