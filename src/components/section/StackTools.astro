@@ -25,7 +25,7 @@ const total = pad(tools.length);
 <Section render={render && tools.length > 0}>
   <div class="tools_wrap" data-tools>
     <div class="tools_content">
-      <Heading variant="h3" class="heading-accent">
+      <Heading class="heading-accent">
         <strong>Everything your swim school needs,</strong>
         <br />
         in one place.
@@ -81,7 +81,7 @@ const total = pad(tools.length);
             `theme-${THEMES[index % THEMES.length]}`,
             index > 0 && "waiting",
           ]}
-          style="--_depth: 0"
+          style={`--_depth: 0; --_out: ${index ? 1 : 0}`}
           data-tools-card={`${tool.title} ${tool.titleAccent}`}
         >
           <div class="tools_card_content">
@@ -170,24 +170,65 @@ const total = pad(tools.length);
     const bar = root.querySelector<HTMLElement>("[data-tools-progress]");
     const title = (index: number) => cards[index].dataset.toolsCard ?? "";
 
+    const stage = root.querySelector<HTMLElement>("[data-stack-stage]");
+    let away = 0;
+    const measure = () => {
+      if (!stage) return;
+      const section = root.closest("section") ?? root;
+      const bottom = section.getBoundingClientRect().bottom;
+      // Far enough down for a waiting card to clear the end of the section,
+      // which is where it is cut off.
+      away = bottom - stage.getBoundingClientRect().top;
+      root.style.setProperty("--_away", `${away}px`);
+      root.style.setProperty(
+        "--_below",
+        `${bottom - root.getBoundingClientRect().bottom}px`,
+      );
+    };
+    measure();
+    // Also catches the text reflowing when the fonts load.
+    new ResizeObserver(measure).observe(root);
+
+    // `front` can fall between two cards while one is being dragged.
+    const render = (front: number) => {
+      all.forEach((card, position) => {
+        const depth = front - (position - blanks);
+        card.classList.toggle("waiting", depth <= -1);
+        card.classList.toggle("buried", depth >= 3);
+        card.style.setProperty(
+          "--_depth",
+          String(Math.min(Math.max(depth, 0), 3)),
+        );
+        card.style.setProperty(
+          "--_out",
+          String(Math.min(Math.max(-depth, 0), 1)),
+        );
+      });
+    };
+
     cardStack(root, cards.length, {
       announce: (current) =>
         `Tool ${current + 1} of ${cards.length}: ${title(current)}`,
       onChange: (current) => {
-        all.forEach((card, position) => {
-          const depth = current - (position - blanks);
-          card.classList.toggle("waiting", depth < 0);
-          card.classList.toggle("buried", depth > 2);
-          card.style.setProperty(
-            "--_depth",
-            String(Math.min(Math.max(depth, 0), 3)),
-          );
+        render(current);
+        cards.forEach((card, index) => {
           card
             .querySelector("a")
-            ?.setAttribute("tabindex", depth === 0 ? "0" : "-1");
+            ?.setAttribute("tabindex", index === current ? "0" : "-1");
         });
         if (bar) bar.style.scale = `${(current + 1) / cards.length} 1`;
       },
+      onDrag: (current, distance, sideways) => {
+        const length = sideways && stage ? stage.offsetWidth : away;
+        const front = current - distance / length;
+        const last = cards.length - 1;
+        // The first and last cards give a little, then hold.
+        if (front < 0) render(front * 0.15);
+        else if (front > last) render(last);
+        else render(front);
+      },
+      canGo: (current, step) =>
+        current + step >= 0 && current + step < cards.length,
     });
   }
 </script>
@@ -195,13 +236,18 @@ const total = pad(tools.length);
 <style is:global>
   @layer components {
     .tools_wrap {
+      --_away: 100vh;
+      --_below: 0rem;
+      /* Cards rise from the end of the section. Other sides are left open. */
+      clip-path: inset(-100vh -100vw calc(var(--_below) * -1));
       display: grid;
       gap: var(--space-7);
       width: 100%;
       align-items: center;
-      @media (width >= 64rem) {
-        grid-template-columns: minmax(0, 27rem) minmax(0, 1fr);
-        gap: var(--space-8);
+      /* Wider than the usual 64rem, so the card has room for its two halves. */
+      @media (width >= 75rem) {
+        grid-template-columns: minmax(0, 30rem) minmax(0, 1fr);
+        gap: var(--space-6);
       }
     }
 
@@ -245,8 +291,18 @@ const total = pad(tools.length);
       transition: scale var(--stack-duration) var(--stack-ease);
     }
 
+    .tools_wrap:has(.dragging) {
+      --stack-duration: 0ms;
+    }
+
     .tools_stage {
       --_peek: 1.25rem;
+      cursor: grab;
+      touch-action: pan-y;
+      user-select: none;
+      &.dragging {
+        cursor: grabbing;
+      }
       display: grid;
       min-width: 0;
       padding-top: calc(var(--_peek) * 2);
@@ -256,6 +312,7 @@ const total = pad(tools.length);
     }
 
     .tools_card {
+      --_out: 0;
       grid-area: 1 / 1;
       position: relative;
       display: flex;
@@ -266,12 +323,12 @@ const total = pad(tools.length);
       border-radius: var(--radius-main);
       box-shadow: var(--shadow-main);
       transform-origin: top;
-      translate: 0 calc(var(--_depth) * var(--_peek) * -1);
+      translate: 0
+        calc(var(--_out) * var(--_away) - min(var(--_depth), 2) * var(--_peek));
       scale: calc(1 - var(--_depth) * 0.05);
       transition:
         translate var(--stack-duration) var(--stack-ease),
         scale var(--stack-duration) var(--stack-ease),
-        opacity var(--stack-duration) var(--stack-ease),
         visibility var(--stack-duration);
       @media (width >= 48rem) {
         flex-direction: row;
@@ -279,13 +336,9 @@ const total = pad(tools.length);
         padding: var(--space-6);
       }
 
-      &.waiting {
-        translate: 0 45%;
-        opacity: 0;
-        visibility: hidden;
-      }
+      /* Cards stay solid: waiting ones are cut off, buried ones are covered. */
+      &.waiting,
       &.buried {
-        opacity: 0;
         visibility: hidden;
       }
     }
@@ -335,7 +388,7 @@ const total = pad(tools.length);
       align-self: stretch;
       padding-bottom: var(--space-5);
       @media (width >= 48rem) {
-        flex: 0 0 47%;
+        flex: 0 0 43%;
         align-self: flex-start;
         margin-top: var(--space-4);
       }

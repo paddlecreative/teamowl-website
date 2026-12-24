@@ -16,48 +16,105 @@ interface Props {
 const { render = true } = Astro.props;
 ---
 
-<Section
-  render={render}
-  theme="dark"
-  paddingTop="navoverlap"
-  align="center"
-  gap="0"
->
-  <Fragment slot="background">
-    <Img
-      src={photo}
-      fill={true}
-      position="60% 50%"
-      loading="eager"
-      fetchPriority="high"
-      quality="mid"
-    />
-    <div class="hero_overlay"></div>
-  </Fragment>
-  <div class="hero_content">
-    <Heading tag="h1" class="heading-accent">
-      Swim school software
-      <br />
-      <strong>that keeps every class full, paid and safe.</strong>
-    </Heading>
-    <Paragraph variant="large" maxWidth={64}>
-      Bookings, Direct Debit, teacher cover and safety paperwork for swim
-      schools, in one simple app.
-    </Paragraph>
-    <ButtonWrapper>
-      <Button href={SIGN_UP_URL}>Try for free</Button>
-      <Button href="#getting-started" emphasis="secondary">
-        See how it works
-      </Button>
-    </ButtonWrapper>
-    <Paragraph variant="small">
-      Free to try. We'll move your swimmers across for you.
-    </Paragraph>
+{render && (
+  <div class="hero_wrap theme-brand">
+    <div class="hero_frame">
+      <Section theme="dark" paddingTop="navoverlap" align="center" gap="0">
+        <Fragment slot="background">
+          <Img
+            src={photo}
+            fill={true}
+            position="60% 50%"
+            loading="eager"
+            fetchPriority="high"
+            quality="mid"
+          />
+          <div class="hero_overlay"></div>
+        </Fragment>
+        <div class="hero_content">
+          <Heading tag="h1" class="heading-accent">
+            Swim school software
+            <br />
+            <strong>that keeps every class full, paid and safe.</strong>
+          </Heading>
+          <Paragraph variant="large" maxWidth={64}>
+            Bookings, Direct Debit, teacher cover and safety paperwork for swim
+            schools, in one simple app.
+          </Paragraph>
+          <ButtonWrapper>
+            <Button href={SIGN_UP_URL}>Try for free</Button>
+            <Button href="#getting-started" emphasis="secondary">
+              See how it works
+            </Button>
+          </ButtonWrapper>
+          <Paragraph variant="small">
+            Free to try. We'll move your swimmers across for you.
+          </Paragraph>
+        </div>
+      </Section>
+    </div>
   </div>
-</Section>
+)}
+
+<script>
+  const hero = document.querySelector<HTMLElement>(".hero_frame");
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  /** How quickly the frame catches up with the scroll. Higher is snappier. */
+  const FOLLOW = 9;
+  /** Starts and ends gently. */
+  const ease = (t: number) => t * t * (3 - 2 * t);
+
+  if (hero) {
+    let current = 0;
+    let last = 0;
+    let frame = 0;
+
+    const target = () =>
+      still.matches
+        ? 0
+        : Math.min(Math.max(window.scrollY / (hero.offsetHeight * 0.7), 0), 1);
+
+    const paint = () =>
+      hero.style.setProperty("--_progress", ease(current).toFixed(4));
+
+    const tick = (now: number) => {
+      const goal = target();
+      const seconds = Math.min((now - last) / 1000, 0.05);
+      last = now;
+      current += (goal - current) * (1 - Math.exp(-FOLLOW * seconds));
+      const settled = still.matches || Math.abs(goal - current) < 0.0005;
+      if (settled) current = goal;
+      paint();
+      frame = settled ? 0 : requestAnimationFrame(tick);
+    };
+
+    const start = () => {
+      if (frame || target() === current) return;
+      last = performance.now();
+      frame = requestAnimationFrame(tick);
+    };
+
+    current = target();
+    paint();
+    window.addEventListener("scroll", start, { passive: true });
+    window.addEventListener("resize", start, { passive: true });
+    still.addEventListener("change", start);
+  }
+</script>
 
 <style is:global>
   @layer components {
+    /* Scrolling away, the photo narrows and its corners round off. The lime
+       wrapper shows behind it. */
+    .hero_frame {
+      --_progress: 0;
+      clip-path: inset(
+        0 calc(var(--_progress) * min(6vw, 7rem)) round
+          calc(var(--_progress) * clamp(2rem, 5vw, 4.5rem))
+      );
+    }
+
     .hero_overlay {
       background-color: color-mix(in srgb, var(--background) 45%, transparent);
     }

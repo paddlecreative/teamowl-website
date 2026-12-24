@@ -1,7 +1,7 @@
 ---
 import Icon from "@/components/media/Icon.astro";
 import band from "@/assets/graphics/swoosh-band.svg";
-import logo from "@/assets/logo/logo.svg";
+import wordmark from "@/assets/logo/wordmark.svg";
 
 interface Props {
   /** Set to `false` to omit the component. */
@@ -104,7 +104,7 @@ const legal: FooterLink[] = [
       </div>
     </div>
     <div class="footer_reveal" aria-hidden="true">
-      <Icon src={logo} variant="full-width" />
+      <Icon src={wordmark} variant="full-width" />
     </div>
   </footer>
 )}
@@ -255,7 +255,7 @@ const legal: FooterLink[] = [
     .footer_reveal {
       position: sticky;
       bottom: 0;
-      padding: var(--space-5) max(var(--site-margin) / 2, 1rem);
+      padding: var(--space-6) max(var(--site-margin) / 2, 1rem) 0;
     }
   }
 </style>
