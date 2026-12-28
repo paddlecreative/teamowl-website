@@ -96,10 +96,13 @@ the right is one photo of a teacher helping a young swimmer, with a phone in fro
 The photo is S9 in the Figma photo library, chosen because it looks natural rather
 than posed, and is not used elsewhere on the page. Keep both faces clear of the phone.
 
-The phone is a simplified version of the app's Today screen, drawn in code with a
-made-up name. The three callouts are a short list on that screen, not separate cards,
-so there is only one thing to look at. They match the three promises in the headline:
-full, paid and safe. Each one gives the benefit, then the problem that goes away.
+The phone shows the app's real Today screen in full, drawn in code from the app's own
+layout and icons, with made-up names. Update it if that screen changes. It stands
+taller than the photo and hangs over its left edge.
+
+The three callouts are small white labels that sit across the phone's edge, so they
+are clearly about the app. They match the three promises in the headline: full, paid
+and safe. Lime stays off them, so the button stands out.
 Built in `src/components/section/HeroHome.astro`.
 
 ### Hero: scroll effect
