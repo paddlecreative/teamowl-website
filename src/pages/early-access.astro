@@ -1,0 +1,72 @@
+---
+import Layout from "@/layouts/BaseLayout.astro";
+import Button from "@/components/Button.astro";
+import SwooshImage from "@/components/media/SwooshImage.astro";
+import Heading from "@/components/typography/Heading.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+import RichText from "@/components/typography/RichText.astro";
+import ButtonWrapper from "@/components/wrapper/ButtonWrapper.astro";
+import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
+import Section from "@/components/wrapper/Section.astro";
+import photo from "@/assets/images/steps-swimmer-arms-up.jpg";
+import { CONTACT_EMAIL } from "@/consts.ts";
+
+const subject = "Early access to TeamOwl";
+const body = [
+  "Hello,",
+  "",
+  "We'd like early access to TeamOwl.",
+  "",
+  "Swim school name:",
+  "Town:",
+  "Roughly how many swimmers:",
+  "What takes up most of our time:",
+].join("\r\n");
+const mailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+---
+
+<Layout
+  title="Early access"
+  description="TeamOwl is opening to a small group of swim schools first. Email us about your swim school and we'll get back to you about early access."
+  navOverlap={true}
+>
+  {/* Early access */}
+  <Section
+    theme="dark"
+    paddingTop="navoverlap"
+    paddingBottom="medium"
+    class="flex-grow"
+  >
+    <ContentWrapper variant="columns" column1Class="align-self-center">
+      <Heading tag="h1" variant="h1" class="heading-accent">
+        We're nearly ready.
+        <br />
+        <strong>Get in early.</strong>
+      </Heading>
+      <Paragraph variant="large" maxWidth={48}>
+        TeamOwl is opening to a small group of swim schools first. Tell us a
+        little about yours and we'll get back to you.
+      </Paragraph>
+      <RichText>
+        <ul>
+          <li>The name of your swim school, and your town</li>
+          <li>Roughly how many swimmers you teach</li>
+          <li>What takes up most of your time</li>
+        </ul>
+      </RichText>
+      <ButtonWrapper>
+        <Button href={mailto} emphasis="highlight">
+          Email us
+        </Button>
+      </ButtonWrapper>
+      <Paragraph>
+        Or write to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+      </Paragraph>
+      <SwooshImage
+        slot="column2"
+        src={photo}
+        alt="A smiling young swimmer by the pool with an arm in the air."
+      />
+    </ContentWrapper>
+  </Section>
+</Layout>
