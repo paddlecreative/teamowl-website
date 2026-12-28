@@ -104,10 +104,40 @@ const legal: FooterLink[] = [
       </div>
     </div>
     <div class="footer_reveal" aria-hidden="true">
-      <Icon src={wordmark} variant="full-width" />
+      <div class="footer_wordmark">
+        <Icon src={wordmark} variant="full-width" />
+        {/* Two lids inside the "o". They meet to leave a curved line, then part. */}
+        <svg class="footer_wink" viewBox="0 10 183 33.98" data-footer-wink>
+          <clipPath id="footer-wink-eye">
+            <ellipse cx="122.07" cy="28.17" rx="6.6" ry="9.1" />
+          </clipPath>
+          <g transform="rotate(-9.6 122.07 28.17)">
+            <g clip-path="url(#footer-wink-eye)" fill="currentColor">
+              <path class="footer_lid" d="M112 6h20v20q-10 9-20 0z" />
+              <path
+                class="footer_lid footer_lid-lower"
+                d="M112 50h20v-21.6q-10 9-20 0z"
+              />
+            </g>
+          </g>
+        </svg>
+      </div>
+      <span class="footer_end" data-footer-end></span>
     </div>
   </footer>
 )}
+
+<script>
+  const wink = document.querySelector("[data-footer-wink]");
+  const end = document.querySelector("[data-footer-end]");
+
+  if (wink && end) {
+    // Winks each time the end of the page comes into view.
+    new IntersectionObserver(([entry]) =>
+      wink.classList.toggle("winking", entry.isIntersecting),
+    ).observe(end);
+  }
+</script>
 
 <style is:global>
   @layer components {
@@ -256,6 +286,51 @@ const legal: FooterLink[] = [
       position: sticky;
       bottom: 0;
       padding: var(--space-6) max(var(--site-margin) / 2, 1rem) 0;
+    }
+
+    .footer_wordmark {
+      position: relative;
+    }
+
+    .footer_wink {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .footer_lid {
+      --_open: -60%;
+      transform-box: fill-box;
+      translate: 0 var(--_open);
+      .winking & {
+        animation: footer-wink 800ms 350ms both;
+      }
+    }
+
+    .footer_lid-lower {
+      --_open: 60%;
+    }
+
+    /* Just above the last line of the page. */
+    .footer_end {
+      position: absolute;
+      bottom: 1rem;
+      width: 1px;
+      height: 1px;
+    }
+  }
+
+  @keyframes footer-wink {
+    0%,
+    100% {
+      translate: 0 var(--_open);
+      animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.4);
+    }
+    30%,
+    60% {
+      translate: 0 0;
+      animation-timing-function: cubic-bezier(0.2, 0.6, 0.4, 1);
     }
   }
 </style>

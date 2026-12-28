@@ -76,6 +76,9 @@ Built in `src/components/global/Footer.astro`.
 Changed after review on 23 December 2026: the logo has no tagline here and sits
 on the bottom edge of the screen (`src/assets/logo/wordmark.svg`).
 
+Changed after review on 28 December 2026: the hole in the "o" winks once each time
+the end of the page comes into view. Off for reduced motion.
+
 ### Hero: scroll effect
 
 Added after review on 23 December 2026. As the page scrolls, the hero photo
@@ -84,6 +87,17 @@ The movement is eased, so it starts and ends gently and trails the scroll a
 little. Page scrolling is smoothed too, with Lenis
 (`src/utils/smooth-scroll.ts`). Both are off for reduced motion.
 Built in `src/components/section/HeroHome.astro`.
+On 28 December 2026 the photo was set to narrow by less than half as much as before.
+
+### 09 Final call to action: full width photo
+
+Changed after review on 28 December 2026, so it no longer matches Figma. One photo
+fills the width with rounded corners and the same space on every side. Reference:
+lassie.ai. The owl, headline and buttons sit together in the middle, with a Lime main
+button. The photo is blurred and darkened behind them and sharp at the edges. The
+section never fills more than one screen. The photo is A3 in the Figma photo library
+and is not used elsewhere on the page.
+Built in `src/components/section/CtaBillboard.astro`.
 
 ## Behavior notes from the build brief
 
@@ -137,9 +151,8 @@ Built in `src/components/section/HeroHome.astro`.
 | Indigo       | `#4342f6` | `--accent-500`      | `theme-accent` |
 | Cinnabar     | `#ef3730` | `--negative-500`    |                |
 
-Section headings share a small set of type sizes, so a few differ from Figma by
-up to 4px (for example the checklist headline is 56, not 60). The Problem, Guide,
-Tools, Plan and Success headlines went up one size after review.
+Section headings share a small set of type sizes, so they differ from Figma. They
+went up twice after review, and are now 68 at desktop and 42 on a small phone.
 
 ## Figma sources
 
