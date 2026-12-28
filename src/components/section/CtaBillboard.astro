@@ -1,12 +1,10 @@
 ---
 import Button from "@/components/Button.astro";
-import Icon from "@/components/media/Icon.astro";
-import SwooshImage from "@/components/media/SwooshImage.astro";
+import Img from "@/components/media/Img.astro";
 import Heading from "@/components/typography/Heading.astro";
 import Paragraph from "@/components/typography/Paragraph.astro";
 import ButtonWrapper from "@/components/wrapper/ButtonWrapper.astro";
-import logo from "@/assets/logo/logo.svg";
-import photo from "@/assets/images/cta-teacher-and-pupil.jpg";
+import photo from "@/assets/images/cta-swimmers-and-teacher.jpg";
 import { SIGN_UP_URL } from "@/consts.ts";
 
 interface Props {
@@ -18,36 +16,34 @@ const { render = true } = Astro.props;
 ---
 
 {render && (
-  <section class="billboard_wrap theme-brand">
-    <div class="billboard_inner">
-      <div class="billboard_content">
-        <div class="billboard_logo">
-          <Icon src={logo} variant="full-width" />
-        </div>
-        <Heading class="heading-accent">
-          <strong>Be ready to take bookings in 10 minutes.</strong>
-          <br />
-          Remove the admin stress for the long term.
-        </Heading>
-        <Paragraph variant="large">
-          Bookings, payments, cover and paperwork in one place. Try TeamOwl free
-          and we'll move your swimmers across.
-        </Paragraph>
-        <ButtonWrapper>
-          <Button href={SIGN_UP_URL}>Try for free</Button>
-          <Button href="/contact" emphasis="secondary">
-            Book a demo
-          </Button>
-        </ButtonWrapper>
-      </div>
-    </div>
-    <div class="billboard_visual theme-dark">
+  <section class="billboard_wrap">
+    <div class="billboard_panel theme-dark">
       <div class="billboard_photo">
-        <SwooshImage
+        <Img
           src={photo}
-          alt="A teacher talking with a young swimmer beside the pool."
-          sizes="(min-width: 64rem) 72rem, 130vw"
+          alt="Three young swimmers at the edge of the pool, looking up at their teacher."
+          fill={true}
+          position="60% 0%"
         />
+      </div>
+      <div class="billboard_content">
+        <Heading class="heading-accent">
+          Be ready to take bookings in 10 minutes.
+          <br />
+          <strong>Remove the admin stress for the long term.</strong>
+        </Heading>
+        <div class="billboard_action">
+          <Paragraph variant="large" maxWidth={48}>
+            Bookings, payments, cover and paperwork in one place. Try TeamOwl
+            free and we'll move your swimmers across.
+          </Paragraph>
+          <ButtonWrapper>
+            <Button href={SIGN_UP_URL}>Try for free</Button>
+            <Button href="/contact" emphasis="secondary">
+              Book a demo
+            </Button>
+          </ButtonWrapper>
+        </div>
       </div>
     </div>
   </section>
@@ -55,63 +51,77 @@ const { render = true } = Astro.props;
 
 <style is:global>
   @layer components {
+    /* The photo fills the width, with the same space on every side. */
     .billboard_wrap {
-      position: relative;
-      overflow: clip;
+      padding: max(var(--site-margin) / 2, 1rem);
     }
 
-    .billboard_inner {
+    .billboard_panel {
       position: relative;
-      z-index: 1;
-      width: var(--site-width);
-      max-width: var(--max-width-main);
-      margin-inline: auto;
-      padding-block: var(--section-space-small);
+      display: flex;
+      min-height: 52rem;
+      padding: var(--space-6) var(--space-4);
+      border-radius: var(--radius-large);
+      overflow: clip;
       @media (width >= 64rem) {
-        display: flex;
-        align-items: center;
-        min-height: 47.5rem;
+        min-height: clamp(44rem, 62vw, 60rem);
+        padding: var(--space-8);
+        border-radius: var(--radius-panel);
+      }
+    }
+
+    /* The photo starts below the top of the panel and fades in, so the headline
+       has a dark background and the faces stay clear. */
+    .billboard_photo {
+      position: absolute;
+      inset: 28% 0 0;
+      &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image: linear-gradient(
+          to bottom,
+          var(--background),
+          color-mix(in srgb, var(--background) 10%, transparent) 40% 48%,
+          color-mix(in srgb, var(--background) 88%, transparent) 68%
+        );
+      }
+      @media (width >= 48rem) {
+        inset: 14% 0 0;
+        &::after {
+          background-image: linear-gradient(
+            to bottom,
+            var(--background),
+            color-mix(in srgb, var(--background) 10%, transparent) 50% 60%,
+            color-mix(in srgb, var(--background) 88%, transparent) 88%
+          );
+        }
       }
     }
 
     .billboard_content {
+      position: relative;
       display: flex;
       flex-direction: column;
-      gap: var(--space-6);
+      justify-content: space-between;
+      gap: var(--space-8);
+      width: 100%;
+      & > * {
+        margin-block: 0;
+      }
+    }
+
+    .billboard_action {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-5);
       & > * {
         margin-block: 0;
       }
       @media (width >= 64rem) {
-        width: 49%;
-      }
-    }
-
-    .billboard_logo {
-      width: 12.5rem;
-      margin-bottom: var(--space-5);
-    }
-
-    .billboard_visual {
-      position: relative;
-      height: 24rem;
-      @media (width >= 64rem) {
-        position: absolute;
-        inset-block: 0;
-        right: 0;
-        width: 43.3333%;
-        height: auto;
-      }
-    }
-
-    .billboard_photo {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      width: min(104%, 27rem);
-      /* The round part of the swoosh sits just below the middle of the shape. */
-      translate: -50% -53.5%;
-      @media (width >= 64rem) {
-        width: min(130%, 50rem);
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
       }
     }
   }

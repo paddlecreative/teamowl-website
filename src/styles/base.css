@@ -100,8 +100,8 @@
   --h1-text-wrap: balance;
 
   --h2: clamp(var(--h2-min) / 16 * 1rem, ((var(--h2-min) - ((var(--h2-max) - var(--h2-min)) / (var(--viewport-max) - var(--viewport-min)) * var(--viewport-min))) / 16 * 1rem + ((var(--h2-max) - var(--h2-min)) / (var(--viewport-max) - var(--viewport-min))) * 100vw), var(--h2-max) / 16 * 1rem);
-  --h2-min: 36;
-  --h2-max: 56;
+  --h2-min: 42;
+  --h2-max: 68;
   --h2-line-height: var(--line-height-medium);
   --h2-letter-spacing: var(--letter-spacing-tight);
   --h2-text-transform: none;
