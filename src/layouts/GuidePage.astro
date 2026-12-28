@@ -1,0 +1,98 @@
+---
+import type { ComponentProps } from "astro/types";
+import Layout from "@/layouts/BaseLayout.astro";
+import CtaBillboard from "@/components/section/CtaBillboard.astro";
+import HeroPage from "@/components/section/HeroPage.astro";
+import ListLinks from "@/components/section/ListLinks.astro";
+import SplitArticle from "@/components/section/SplitArticle.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+import FormattedDate from "@/components/utility/FormattedDate.astro";
+import { SITE_URL } from "@/consts.ts";
+import { guides } from "@/data/guides.ts";
+import { breadcrumbs } from "@/data/schema.ts";
+
+interface Props {
+  /** The guide's address, as listed in `src/data/guides.ts`. */
+  href: string;
+  /** First line of the heading. */
+  title: string;
+  /** Second line of the heading. */
+  titleEnd: string;
+  photo: ImageMetadata;
+  alt: string;
+  /** Three short answers. */
+  summary: string[];
+  sources: ComponentProps<typeof SplitArticle>["sources"];
+  /** Closing section. Defaults to the usual sign up one. */
+  cta?: Omit<ComponentProps<typeof CtaBillboard>, "render">;
+}
+
+const {
+  href,
+  title,
+  titleEnd,
+  photo,
+  alt,
+  summary,
+  sources,
+  cta = {
+    title: "See your whole swim school in one place.",
+    titleEnd: "We'll help you move across.",
+  },
+} = Astro.props;
+
+const guide = guides.find((item) => item.href === href);
+if (!guide) throw new Error(`No guide listed for ${href}`);
+
+const words = (await Astro.slots.render("default"))
+  .replace(/<[^>]+>/g, " ")
+  .split(/\s+/).length;
+const minutes = Math.max(1, Math.round(words / 220));
+
+const crumbs = [
+  { label: "Guides", href: "/guides/" },
+  { label: "Swimming", href: "/swimming/" },
+  { label: guide.title },
+];
+const others = guides.filter((item) => item !== guide).slice(0, 3);
+---
+
+<Layout
+  title={guide.title}
+  description={guide.description}
+  navOverlap={true}
+  type="article"
+  schemaType="WebPage"
+  schema={[
+    breadcrumbs(crumbs),
+    {
+      "@type": "Article",
+      headline: `${title} ${titleEnd}`,
+      description: guide.description,
+      datePublished: guide.updated,
+      dateModified: guide.updated,
+      author: { "@id": `${SITE_URL}/#organization` },
+      publisher: { "@id": `${SITE_URL}/#organization` },
+      mainEntityOfPage: new URL(href, SITE_URL).href,
+    },
+  ]}
+>
+  <HeroPage
+    crumbs={crumbs}
+    title={title}
+    titleEnd={titleEnd}
+    text={guide.text}
+    photo={photo}
+    alt={alt}
+  >
+    <Paragraph variant="small">
+      Updated <FormattedDate date={new Date(guide.updated)} /> | {minutes}{" "}
+      minute read
+    </Paragraph>
+  </HeroPage>
+  <SplitArticle summary={summary} sources={sources}>
+    <slot />
+  </SplitArticle>
+  <ListLinks title="Keep reading." titleEnd="More guides." links={others} />
+  <CtaBillboard {...cta} />
+</Layout>

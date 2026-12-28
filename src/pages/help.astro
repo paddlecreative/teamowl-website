@@ -1,0 +1,144 @@
+---
+import Layout from "@/layouts/BaseLayout.astro";
+import Accordion from "@/components/interactive/Accordion.astro";
+import AccordionItem from "@/components/interactive/AccordionItem.astro";
+import CtaBillboard from "@/components/section/CtaBillboard.astro";
+import HeroPage from "@/components/section/HeroPage.astro";
+import ListLinks from "@/components/section/ListLinks.astro";
+import Heading from "@/components/typography/Heading.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
+import Section from "@/components/wrapper/Section.astro";
+import photo from "@/assets/images/swimmer-talking-to-friend.jpg";
+import { CONTACT_EMAIL } from "@/consts.ts";
+import { breadcrumbs, faqPage } from "@/data/schema.ts";
+
+const schools = [
+  {
+    question: "How do we get access?",
+    answer:
+      "Email us from the early access page with your swim school's name, town and rough number of swimmers. We'll reply and talk you through what happens next.",
+  },
+  {
+    question: "What should we send you to move across?",
+    answer:
+      "A spreadsheet, or an export from the system you use now. We'll tell you what we need and how to send it safely. Please don't email swimmers' details before then.",
+  },
+  {
+    question: "How do our teachers get in?",
+    answer:
+      "You invite them by email. Each invite works once and runs out after 7 days, so send a new one if they miss it.",
+  },
+  {
+    question: "Will it work at a pool with no signal?",
+    answer:
+      "Yes. Teachers can take the register offline, and it saves once they're back online.",
+  },
+];
+
+const parents = [
+  {
+    question: "My sign-in link doesn't work. What do I do?",
+    answer:
+      "Links run out after 15 minutes. Ask for a new one, and use the newest email. Check your junk folder if it doesn't arrive.",
+  },
+  {
+    question: "How do I change a booking or ask for a refund?",
+    answer:
+      "Contact your swim school. They look after bookings and payments, and we can't change them for you.",
+  },
+  {
+    question: "How do I update medical details?",
+    answer:
+      "Tell your swim school before the next lesson, so your child's teacher has the right information.",
+  },
+];
+---
+
+<Layout
+  title="Help"
+  description="Help with TeamOwl for swim schools and parents. Find quick answers on getting access, moving across and signing in, or email a real person."
+  navOverlap={true}
+  schema={[
+    breadcrumbs([{ label: "Help" }]),
+    faqPage([...schools, ...parents], "/help/"),
+  ]}
+>
+  <HeroPage
+    title="Stuck?"
+    titleEnd="Let's get you moving."
+    text="Quick answers are below. We're writing step by step help with our first swim schools, so if yours isn't here, email us."
+    button={{ label: "Email us", href: `mailto:${CONTACT_EMAIL}` }}
+    second={{ label: "See the answers", href: "#answers" }}
+    photo={photo}
+    alt="A young swimmer talking to someone at the side of the pool."
+  />
+  {/* Swim schools */}
+  <Section theme="light" id="answers">
+    <ContentWrapper variant="columns">
+      <Heading class="heading-accent">
+        <strong>Swim schools.</strong>
+        <br />
+        Quick answers.
+      </Heading>
+      <Paragraph variant="large" maxWidth={36}>
+        Getting access, moving across and bringing your team with you.
+      </Paragraph>
+      <Accordion slot="column2" openFirst={true}>
+        {schools.map((item) => (
+          <AccordionItem heading={item.question}>
+            <p>{item.answer}</p>
+          </AccordionItem>
+        ))}
+      </Accordion>
+    </ContentWrapper>
+  </Section>
+  {/* Parents */}
+  <Section theme="smoke" id="parents">
+    <ContentWrapper variant="columns">
+      <Heading class="heading-accent">
+        <strong>Parents.</strong>
+        <br />
+        Quick answers.
+      </Heading>
+      <Paragraph variant="large" maxWidth={36}>
+        Signing in, and who to ask about bookings and payments.
+      </Paragraph>
+      <Accordion slot="column2" openFirst={true}>
+        {parents.map((item) => (
+          <AccordionItem heading={item.question}>
+            <p>{item.answer}</p>
+          </AccordionItem>
+        ))}
+      </Accordion>
+    </ContentWrapper>
+  </Section>
+  <ListLinks
+    title="More places"
+    titleEnd="to look."
+    theme="light"
+    links={[
+      {
+        title: "How it works",
+        text: "Moving across, step by step.",
+        href: "/how-it-works/",
+      },
+      {
+        title: "Guides",
+        text: "Ratios, pool hire, safety files and badges.",
+        href: "/guides/",
+      },
+      {
+        title: "How we keep data safe",
+        text: "Who can see what, and where it's stored.",
+        href: "/trust/",
+      },
+    ]}
+  />
+  <CtaBillboard
+    title="Still stuck? Ask a real person."
+    titleEnd="We reply within one working day."
+    buttonLabel="Email us"
+    buttonHref={`mailto:${CONTACT_EMAIL}`}
+  />
+</Layout>

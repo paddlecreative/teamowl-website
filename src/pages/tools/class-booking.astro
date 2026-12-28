@@ -1,0 +1,161 @@
+---
+import ToolPage from "@/layouts/ToolPage.astro";
+import { everyPlan, whenReady } from "@/data/shared-faqs.ts";
+import photo from "@/assets/images/teacher-and-class-cheering.jpg";
+import problemPhoto from "@/assets/images/problem-teacher-focused.jpg";
+---
+
+<ToolPage
+  title="Class booking and waiting lists for swim schools"
+  description="Let parents book swimming lessons online, join a waiting list and get offered the next free space. One booking system for every pool you teach in."
+  crumbs={[
+    {
+      label: "Tools",
+      href: "/tools/",
+    },
+    {
+      label: "Class booking",
+    },
+  ]}
+  hero={{
+    title: "Class booking that",
+    titleEnd: "fills every space.",
+    text: "Parents book online or join the waiting list. When a space opens, you offer it to the next swimmer in a couple of taps.",
+    mockup: "bookings",
+    sticker: "Space filled.",
+    photo: photo,
+    alt: "A swimming teacher and a group of children cheering with their hands in the air by the pool.",
+  }}
+  problem={{
+    title: "Empty spaces.",
+    titleEnd: "A waiting list that keeps growing.",
+    problems: [
+      {
+        title: "Bookings come from everywhere",
+        text: "Texts, emails, voicemails and a chat on the poolside. Someone always gets missed.",
+      },
+      {
+        title: "The waiting list lives in a spreadsheet",
+        text: "A space opens and you ring down the list, one parent at a time.",
+      },
+      {
+        title: "Each pool has its own list",
+        text: "Full on Saturday at one pool, half empty at the next, and nobody can see both.",
+      },
+    ],
+    message: {
+      app: "Messages",
+      text: "Hi, is there still a space for Leo on Saturday?",
+    },
+    photo: problemPhoto,
+    alt: "A swimming teacher helping a child stretch one arm up beside an indoor pool.",
+    position: "58% 50%",
+  }}
+  guide="We've been the parents on the waiting list and the people running it. Behind TeamOwl you'll find:"
+  included={{
+    title: "What's included.",
+    titleEnd: "From first enquiry to moving up.",
+    items: [
+      {
+        title: "Online booking",
+        text: "A link for your website where parents pick a class at the right level.",
+      },
+      {
+        title: "Waiting lists",
+        text: "Offer a free space by email. If it isn't taken, offer it to the next in line.",
+      },
+      {
+        title: "Monthly or termly",
+        text: "Run rolling monthly enrolment, fixed terms, or both.",
+      },
+      {
+        title: "Every kind of class",
+        text: "Group, 1 to 1, 2 to 1, and parent and baby.",
+      },
+      {
+        title: "Trials and forms",
+        text: "Trial lessons, medical details and consent, signed before lesson one.",
+      },
+      {
+        title: "Absences and catch-ups",
+        text: "Parents tell you when they can't make it, and you choose how catch-ups work.",
+      },
+    ],
+  }}
+  plan={{
+    title: "Taking bookings",
+    titleEnd: "in three steps.",
+    steps: [
+      {
+        title: "Add your classes",
+        text: "Set up your pools, levels and times once.",
+        note: "Saturday, 9am",
+        done: ["Stage 2", "8 spaces"],
+      },
+      {
+        title: "Share your link",
+        text: "Put it on your website, or send it to parents.",
+        note: "New booking",
+        done: ["Class picked", "Form signed"],
+      },
+      {
+        title: "Watch it fill",
+        text: "See spaces, trials and waiting lists for every pool in one place.",
+        note: "Riverside Pool",
+        done: ["Full", "2 waiting"],
+      },
+    ],
+  }}
+  success={{
+    title: "Fuller classes,",
+    titleEnd: "and fewer phone calls.",
+    good: [
+      "Spaces offered to the waiting list straight away",
+      "Every pool and class on one screen",
+      "Medical details in before the first lesson",
+    ],
+    bad: [
+      "Spaces sitting empty for weeks",
+      "Ringing parents one by one",
+      "Finding out about an allergy on the poolside",
+    ],
+  }}
+  related={[
+    {
+      label: "Tool",
+      title: "Direct Debit for lesson fees",
+      text: "Fees in on time, with no chasing.",
+      href: "/tools/direct-debit/",
+    },
+    {
+      label: "Tool",
+      title: "Badges and certificates",
+      text: "Mark awards in the lesson and send certificates.",
+      href: "/swimming/badges-and-certificates/",
+    },
+    {
+      label: "Guide",
+      title: "Swimming lesson ratios",
+      text: "How many swimmers one teacher can safely take.",
+      href: "/guides/swimming-lesson-ratios/",
+    },
+  ]}
+  faqs={[
+    {
+      question: "Do parents need an account to book?",
+      answer:
+        "No. Parents can ask for a space without making an account first.",
+    },
+    {
+      question: "Can we approve bookings ourselves?",
+      answer:
+        "Yes. Check each request yourself, or let them go straight through.",
+    },
+    everyPlan,
+    whenReady,
+  ]}
+  cta={{
+    title: "Fill every class, at every pool.",
+    titleEnd: "We'll move your swimmers across.",
+  }}
+/>

@@ -10,9 +10,11 @@ interface Props {
   render?: boolean;
   /** Questions, in the order they show. */
   faqs: Faq[];
+  /** Show the contact strip under the cards. */
+  contact?: boolean;
 }
 
-const { render = true, faqs } = Astro.props;
+const { render = true, faqs, contact = true } = Astro.props;
 
 const total = String(faqs.length).padStart(2, "0");
 ---
@@ -67,16 +69,18 @@ const total = String(faqs.length).padStart(2, "0");
     </div>
     <p class="sr-only" role="status" data-stack-status></p>
   </div>
-  <div class="faq_contact theme-dark">
-    <p class="faq_contact_text">
-      <strong>Still got a question?</strong>
-      <br />
-      We are happy to talk it through.
-    </p>
-    <Button href={pageHref("/contact")} emphasis="secondary">
-      Contact us
-    </Button>
-  </div>
+  {contact && (
+    <div class="faq_contact theme-dark">
+      <p class="faq_contact_text">
+        <strong>Still got a question?</strong>
+        <br />
+        We are happy to talk it through.
+      </p>
+      <Button href={pageHref("/contact")} emphasis="secondary">
+        Contact us
+      </Button>
+    </div>
+  )}
 </Section>
 
 <noscript>

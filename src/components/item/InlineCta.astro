@@ -1,0 +1,59 @@
+---
+import Button from "@/components/Button.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+import { SIGN_UP_URL } from "@/consts.ts";
+
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  title: string;
+  text: string;
+  /** Button. Defaults to the sign up button. */
+  button?: { label: string; href: string };
+}
+
+const {
+  render = true,
+  title,
+  text,
+  button = { label: "Try for free", href: SIGN_UP_URL },
+} = Astro.props;
+---
+
+{render && (
+  <aside class="nudge_wrap theme-brand">
+    <div class="nudge_words">
+      <p class="text-style-h5">{title}</p>
+      <Paragraph>{text}</Paragraph>
+    </div>
+    <Button href={button.href} class="flex-noshrink">
+      {button.label}
+    </Button>
+  </aside>
+)}
+
+<style is:global>
+  @layer components {
+    .nudge_wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-5);
+      padding: var(--space-6);
+      border-radius: var(--radius-large);
+      @media (width >= 48rem) {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .nudge_words {
+      display: grid;
+      gap: var(--space-2);
+      .nudge_wrap & > * {
+        margin-block: 0;
+      }
+    }
+  }
+</style>

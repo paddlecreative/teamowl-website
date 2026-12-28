@@ -1,0 +1,117 @@
+---
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  /** What the table shows. Read out by screen readers and shown above it. */
+  caption: string;
+  /** Column headings. */
+  head: string[];
+  /** Rows. The first cell names the row. */
+  rows: string[][];
+  /** Column to pick out, counted from 1. */
+  highlight?: number;
+}
+
+const { render = true, caption, head, rows, highlight } = Astro.props;
+---
+
+{render && (
+  <div
+    class="grid_wrap"
+    role="region"
+    aria-label={caption}
+    tabindex="0"
+    data-lenis-prevent-horizontal
+  >
+    <table class="grid_table" style={`--_columns: ${head.length}`}>
+      <caption class="grid_caption">{caption}</caption>
+      <thead>
+        <tr>
+          {head.map((cell, index) => (
+            <th
+              scope="col"
+              class:list={[
+                "grid_head",
+                index + 1 === highlight ? "theme-accent" : "theme-dark",
+              ]}
+            >
+              {cell}
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((row) => (
+          <tr>
+            {row.map((cell, index) =>
+              index === 0 ? (
+                <th scope="row" class="grid_cell">
+                  {cell}
+                </th>
+              ) : (
+                <td
+                  class:list={[
+                    "grid_cell",
+                    index + 1 === highlight && "is-picked",
+                  ]}
+                >
+                  {cell}
+                </td>
+              ),
+            )}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+)}
+
+<style is:global>
+  @layer components {
+    .grid_wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .grid_table {
+      width: 100%;
+      min-width: calc(var(--_columns) * 9rem);
+      margin: 0;
+      border-collapse: collapse;
+      text-align: start;
+    }
+
+    .grid_caption {
+      padding-bottom: var(--space-3);
+      font-size: var(--text-small);
+      font-weight: var(--primary-bold);
+      text-align: start;
+      caption-side: top;
+    }
+
+    .grid_head {
+      padding: var(--space-3);
+      font-family: var(--heading-family);
+      font-weight: var(--heading-bold);
+      text-align: start;
+      &:first-child {
+        border-start-start-radius: var(--radius-small);
+      }
+      &:last-child {
+        border-start-end-radius: var(--radius-small);
+      }
+    }
+
+    .grid_cell {
+      padding: var(--space-4) var(--space-3);
+      border-bottom: var(--border-width-thin) solid var(--border);
+      line-height: var(--line-height-huge);
+      text-align: start;
+      vertical-align: top;
+      &.is-picked {
+        background-color: var(--background-2);
+        font-weight: var(--primary-medium);
+      }
+    }
+  }
+</style>

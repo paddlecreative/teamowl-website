@@ -1,0 +1,161 @@
+---
+import ToolPage from "@/layouts/ToolPage.astro";
+import { everyPlan, whenReady } from "@/data/shared-faqs.ts";
+import photo from "@/assets/images/class-listening-on-steps.jpg";
+import problemPhoto from "@/assets/images/problem-teacher-focused.jpg";
+---
+
+<ToolPage
+  title="Pool safety files: NOP and EAP software"
+  description="Keep the normal operating plan and emergency action plan for every pool you teach in. One place, in date, and signed by every teacher."
+  crumbs={[
+    {
+      label: "Swimming",
+      href: "/swimming/",
+    },
+    {
+      label: "Pool safety files",
+    },
+  ]}
+  hero={{
+    title: "Your NOP and EAP,",
+    titleEnd: "for every pool.",
+    text: "Keep the normal operating plan and emergency action plan for each pool in one place, in date and read by the whole team.",
+    mockup: "safety",
+    sticker: "Found it.",
+    photo: photo,
+    alt: "Children sitting on tiled steps, hands to their ears, listening to their teacher.",
+  }}
+  problem={{
+    title: "Four pools.",
+    titleEnd: "Four sets of rules.",
+    problems: [
+      {
+        title: "Nobody can find the latest one",
+        text: "Version 3, version 3 final, and a printed copy from two years ago.",
+      },
+      {
+        title: "New teachers haven't read it",
+        text: "They know how to teach. They don't know where the alarm is.",
+      },
+      {
+        title: "The pool changed something",
+        text: "A new exit, a new number to ring, and nobody told your team.",
+      },
+    ],
+    message: {
+      app: "Email from the pool",
+      text: "Our emergency plan has changed. Please make sure your teachers have read it.",
+    },
+    photo: problemPhoto,
+    alt: "A swimming teacher helping a child stretch one arm up beside an indoor pool.",
+    position: "58% 50%",
+  }}
+  guide="We've spent a working life in health and safety, and years at the side of a pool. Behind TeamOwl you'll find:"
+  included={{
+    title: "What's included.",
+    titleEnd: "One file for each pool.",
+    items: [
+      {
+        title: "Normal operating plan",
+        text: "Layout, depths, numbers and who does what on a normal day.",
+      },
+      {
+        title: "Emergency action plan",
+        text: "What each person does if something goes wrong.",
+      },
+      {
+        title: "The operator's rules",
+        text: "Keep the hired pool's own plans next to yours.",
+      },
+      {
+        title: "Read and signed",
+        text: "See which teachers have read the latest version.",
+      },
+      {
+        title: "Review dates",
+        text: "A reminder before each plan is due.",
+      },
+      {
+        title: "Evidence pack",
+        text: "Everything for one pool, in one download.",
+      },
+    ],
+  }}
+  plan={{
+    title: "Your safety file",
+    titleEnd: "in three steps.",
+    steps: [
+      {
+        title: "Add a pool",
+        text: "Start from a template, or upload the plan you have.",
+        note: "Riverside Pool",
+        done: ["NOP", "EAP"],
+      },
+      {
+        title: "Share with teachers",
+        text: "They read it on their phone and sign to say so.",
+        note: "Signed",
+        done: ["Priya", "Tom", "Beth"],
+      },
+      {
+        title: "Keep it current",
+        text: "Change it once, and everyone is asked to read it again.",
+        note: "New version",
+        done: ["Team told", "Signed"],
+      },
+    ],
+  }}
+  success={{
+    title: "Everyone knows the plan,",
+    titleEnd: "at every pool.",
+    good: [
+      "The latest version, always to hand",
+      "Proof that every teacher has read it",
+      "One download when an operator asks",
+    ],
+    bad: [
+      "Old versions still in use",
+      "New teachers guessing",
+      "Hunting for files the night before",
+    ],
+  }}
+  related={[
+    {
+      label: "Guide",
+      title: "NOP and EAP explained",
+      text: "What your pool safety files need.",
+      href: "/guides/nop-and-eap/",
+    },
+    {
+      label: "Tool",
+      title: "Health and safety templates",
+      text: "Risk assessments and policies you can adapt.",
+      href: "/tools/health-and-safety-templates/",
+    },
+    {
+      label: "Guide",
+      title: "HSG179 and pool hire",
+      text: "What to agree with the pool before lesson one.",
+      href: "/guides/hsg179-pool-hire/",
+    },
+  ]}
+  faqs={[
+    {
+      question: "We hire our pools. Do we need our own plans?",
+      answer:
+        "The pool operator has the main plans. You need to know the parts that affect your lessons and agree who does what. Our pool hire guide explains more.",
+    },
+    {
+      question: "Does TeamOwl check our plans are right?",
+      answer:
+        "No. We give you the structure and the reminders. The plans need to fit your pool, so check them with the operator and a competent person.",
+    },
+    everyPlan,
+    whenReady,
+  ]}
+  cta={{
+    title: "Put every pool's plans in one place.",
+    titleEnd: "Ready when anyone asks.",
+  }}
+/>

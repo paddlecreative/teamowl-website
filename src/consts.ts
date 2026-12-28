@@ -37,3 +37,13 @@ export const SIGN_UP_URL = EARLY_ACCESS_URL;
 export const LOG_IN_URL = "/log-in";
 /** Email provider endpoint for the safety checklist form. While empty, nothing is sent or saved. */
 export const CHECKLIST_FORM_ENDPOINT = "";
+
+/**
+ * Where the contact form sends messages. Until it is set, the form opens the
+ * visitor's own email app with their message filled in. Update the privacy
+ * policy before setting it, as messages would then go through a form provider.
+ */
+export const CONTACT_FORM_ENDPOINT = "";
+
+/** Page where people pick a time for a call. Until it is set, they ask by email. */
+export const BOOKING_URL = "";

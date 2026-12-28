@@ -1,0 +1,106 @@
+---
+import Layout from "@/layouts/BaseLayout.astro";
+import CtaBillboard from "@/components/section/CtaBillboard.astro";
+import HeroPage from "@/components/section/HeroPage.astro";
+import RowFeatures from "@/components/section/RowFeatures.astro";
+import SplitGuide from "@/components/section/SplitGuide.astro";
+import StackFaq from "@/components/section/StackFaq.astro";
+import StepsPlan from "@/components/section/StepsPlan.astro";
+import photo from "@/assets/images/teacher-and-class-cheering.jpg";
+import { SIGN_UP_URL } from "@/consts.ts";
+import { breadcrumbs, faqPage, software } from "@/data/schema.ts";
+import { whenReady } from "@/data/shared-faqs.ts";
+
+const faqs = [
+  {
+    question: "What do you need from us to move across?",
+    answer:
+      "Your spreadsheet, or an export from the system you use now. Names, classes and contact details are enough to start.",
+  },
+  {
+    question: "Do we have to switch everything at once?",
+    answer:
+      "No. Many people like to start with one pool or one term, then bring the rest across.",
+  },
+  {
+    question: "Do parents need to download an app?",
+    answer: "No. Parents use the web browser on their phone or computer.",
+    link: { label: "For parents", href: "/parents/" },
+  },
+  {
+    question: "What if we get stuck?",
+    answer: "Email us and a real person will help you.",
+    link: { label: "Contact us", href: "/contact/" },
+  },
+  whenReady,
+];
+---
+
+<Layout
+  title="How it works"
+  description="How TeamOwl works: send us your spreadsheet, we set up your pools, classes and swimmers with you, then you run lessons, fees and paperwork from one app."
+  navOverlap={true}
+  schema={[
+    software,
+    breadcrumbs([{ label: "How it works" }]),
+    faqPage(faqs, "/how-it-works/"),
+  ]}
+>
+  <HeroPage
+    title="Send us your spreadsheet."
+    titleEnd="We'll take it from there."
+    text="You don't need to be good with computers, and you don't need to type it all in again. Here's how a swim school gets going with TeamOwl."
+    button={{ label: "Try for free", href: SIGN_UP_URL }}
+    second={{ label: "See the steps", href: "#getting-started" }}
+    photo={photo}
+    alt="A swimming teacher and a group of children cheering with their hands in the air by the pool."
+  />
+  <StepsPlan />
+  <RowFeatures
+    title="A week with TeamOwl."
+    titleEnd="One app, start to finish."
+    rows={[
+      {
+        title: "Monday.",
+        titleEnd: "Fill the gaps.",
+        text: "A family has moved away, so there's a space on Saturday. Offer it to the next swimmer on the waiting list and get on with your day.",
+        link: { label: "Class booking", href: "/tools/class-booking/" },
+        mockup: "bookings",
+        sticker: "Space filled.",
+      },
+      {
+        title: "Wednesday.",
+        titleEnd: "Check the fees.",
+        text: "Direct Debits have come in. Two need a nudge, and the reminders have already gone.",
+        link: { label: "Direct Debit", href: "/tools/direct-debit/" },
+        mockup: "payments",
+        sticker: "Fees sorted.",
+      },
+      {
+        title: "Saturday, 7am.",
+        titleEnd: "Sort the cover.",
+        text: "A teacher is off sick. Ask everyone who's free and qualified, and pick from the replies.",
+        link: { label: "Rota and cover", href: "/tools/teacher-rota/" },
+        mockup: "cover",
+        sticker: "Class covered.",
+      },
+      {
+        title: "Saturday, 10am.",
+        titleEnd: "Teach the lesson.",
+        text: "Take the register and mark skills on a phone at the poolside. It carries on working when the signal doesn't.",
+        link: {
+          label: "Badges and certificates",
+          href: "/swimming/badges-and-certificates/",
+        },
+        mockup: "badges",
+        sticker: "Badge earned.",
+      },
+    ]}
+  />
+  <SplitGuide howHref="/tools/" />
+  <StackFaq faqs={faqs} />
+  <CtaBillboard
+    title="See your own classes in TeamOwl."
+    titleEnd="Send us your spreadsheet and we'll set it up."
+  />
+</Layout>

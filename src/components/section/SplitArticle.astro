@@ -1,0 +1,250 @@
+---
+import Icon from "@/components/media/Icon.astro";
+import Heading from "@/components/typography/Heading.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+import RichText from "@/components/typography/RichText.astro";
+import Section from "@/components/wrapper/Section.astro";
+import mark from "@/assets/logo/mark.svg";
+import { slotContent } from "@/utils/slots.ts";
+
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  /** Short answers, shown before the article starts. */
+  summary?: string[];
+  /** Pages the facts come from. */
+  sources?: { label: string; href: string }[];
+  /** Show the box about who wrote it. */
+  author?: boolean;
+}
+
+const {
+  render = true,
+  summary = [],
+  sources = [],
+  author = true,
+} = Astro.props;
+
+const content = await slotContent(Astro.slots);
+const contents = Array.from(
+  content.matchAll(/<h2[^>]*\bid="([^"]+)"[^>]*>([\s\S]*?)<\/h2>/g),
+  ([, id, label]) => ({ id, label: label.replace(/<[^>]+>/g, "").trim() }),
+);
+---
+
+<Section render={render} theme="light">
+  <div class="article_wrap">
+    <nav class="article_contents" aria-labelledby="article-contents">
+      <p class="article_label" id="article-contents">
+        On this page
+      </p>
+      <ol class="article_links">
+        {contents.map(({ id, label }) => (
+          <li>
+            <a class="article_link" href={`#${id}`}>
+              <Fragment set:html={label} />
+            </a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+    <div class="article_body">
+      {summary.length > 0 && (
+        <div class="article_summary theme-smoke">
+          <p class="text-style-h5">In short</p>
+          <ul class="article_points">
+            {summary.map((point) => (
+              <li class="article_point">
+                <span class="article_tick theme-brand">
+                  <svg viewBox="0 0 12 10" fill="none" aria-hidden="true">
+                    <path
+                      d="M1 5l3.5 3.5L11 1.5"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    />
+                  </svg>
+                </span>
+                {point}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      <RichText class="article_text">
+        <Fragment set:html={content} />
+      </RichText>
+      {sources.length > 0 && (
+        <div class="article_sources">
+          <Heading tag="h2" variant="h6">
+            Where this comes from
+          </Heading>
+          <ul class="article_references">
+            {sources.map((source) => (
+              <li>
+                <a href={source.href}>{source.label}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      {author && (
+        <div class="article_author theme-dark">
+          <Icon src={mark} class="article_mark" />
+          <div class="article_words">
+            <p class="text-style-h6">Written by the TeamOwl team</p>
+            <Paragraph>
+              Two friendly people who've spent years in and around grassroots
+              sport.
+            </Paragraph>
+          </div>
+        </div>
+      )}
+    </div>
+  </div>
+</Section>
+
+<style is:global>
+  @layer components {
+    .article_wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-6);
+      width: 100%;
+      @media (width >= 64rem) {
+        grid-template-columns: minmax(0, 17rem) minmax(0, 46rem);
+        justify-content: space-between;
+        column-gap: var(--space-8);
+        padding-inline-end: 6%;
+      }
+    }
+
+    .article_contents {
+      display: grid;
+      align-content: start;
+      gap: var(--space-3);
+      @media (width >= 64rem) {
+        position: sticky;
+        top: 7rem;
+        align-self: start;
+      }
+    }
+
+    .article_label {
+      margin: 0;
+      font-family: var(--heading-family);
+      font-weight: var(--heading-bold);
+    }
+
+    .article_links {
+      border-inline-start: var(--border-width) solid var(--border);
+    }
+
+    .article_link {
+      display: block;
+      padding: var(--space-2) var(--space-4);
+      color: inherit;
+      font-size: var(--text-small);
+      line-height: var(--line-height-huge);
+      text-decoration: none;
+      @media (hover: hover) {
+        &:hover {
+          color: var(--heading-accent);
+        }
+      }
+    }
+
+    .article_body {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-7);
+      min-width: 0;
+    }
+
+    .article_summary {
+      display: grid;
+      gap: var(--space-4);
+      padding: var(--space-6);
+      border-radius: var(--radius-large);
+      & > * {
+        margin-block: 0;
+      }
+    }
+
+    .article_points {
+      display: grid;
+      gap: var(--space-3);
+    }
+
+    .article_point {
+      display: flex;
+      gap: var(--space-3);
+      line-height: var(--line-height-huge);
+    }
+
+    .article_tick {
+      flex: none;
+      display: grid;
+      place-items: center;
+      width: 1.625rem;
+      height: 1.625rem;
+      border-radius: var(--radius-round);
+      & svg {
+        width: 0.75rem;
+      }
+    }
+
+    .article_text {
+      & h2 {
+        margin-top: var(--space-8);
+        scroll-margin-top: 7rem;
+      }
+      & h3 {
+        margin-top: var(--space-6);
+      }
+      & .grid_wrap,
+      & .nudge_wrap {
+        margin-block: var(--space-6);
+      }
+    }
+
+    .article_sources {
+      display: grid;
+      gap: var(--space-3);
+      padding-top: var(--space-5);
+      border-top: var(--border-width) solid var(--border);
+      font-size: var(--text-small);
+      & > * {
+        margin-block: 0;
+      }
+    }
+
+    .article_references {
+      display: grid;
+      gap: var(--space-2);
+      line-height: var(--line-height-huge);
+      overflow-wrap: anywhere;
+    }
+
+    .article_author {
+      display: flex;
+      align-items: center;
+      gap: var(--space-5);
+      padding: var(--space-5) var(--space-6);
+      border-radius: var(--radius-large);
+    }
+
+    .article_mark {
+      flex: none;
+      width: 3.5rem;
+      color: var(--heading-accent);
+    }
+
+    .article_words {
+      display: grid;
+      gap: var(--space-1);
+      & > * {
+        margin-block: 0;
+      }
+    }
+  }
+</style>

@@ -1,0 +1,194 @@
+---
+import Button from "@/components/Button.astro";
+import Form from "@/components/form/Form.astro";
+import Input from "@/components/form/Input.astro";
+import Select from "@/components/form/Select.astro";
+import Textarea from "@/components/form/Textarea.astro";
+import SwooshImage from "@/components/media/SwooshImage.astro";
+import Heading from "@/components/typography/Heading.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+import Section from "@/components/wrapper/Section.astro";
+import photo from "@/assets/images/teacher-and-swimmers-at-pool-edge.jpg";
+import { BOOKING_URL, CONTACT_EMAIL, CONTACT_FORM_ENDPOINT } from "@/consts.ts";
+
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+}
+
+const { render = true } = Astro.props;
+
+const subject = "Book a call with TeamOwl";
+const body = [
+  "Hello,",
+  "",
+  "I'd like a 20 minute call about TeamOwl.",
+  "",
+  "Swim school or club:",
+  "Days and times that suit me:",
+  "Phone number:",
+].join("\r\n");
+const callHref =
+  BOOKING_URL ||
+  `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+const successMessage = CONTACT_FORM_ENDPOINT
+  ? "Thanks. We'll reply within one working day."
+  : `Your email app should now be open with your message in it. Press send there and we'll reply within one working day. If nothing opened, write to ${CONTACT_EMAIL}.`;
+---
+
+<Section render={render} theme="light">
+  <div
+    class="contact_wrap"
+    data-contact
+    data-email={CONTACT_FORM_ENDPOINT ? undefined : CONTACT_EMAIL}
+  >
+    <div class="contact_form">
+      <Heading variant="h3" class="heading-accent">
+        <strong>Send us</strong> a message.
+      </Heading>
+      <Form
+        name="contact"
+        action={CONTACT_FORM_ENDPOINT || undefined}
+        successMessage={successMessage}
+      >
+        <Input
+          variant="text"
+          label="Your name"
+          name="name"
+          required={true}
+          autocomplete="name"
+        />
+        <Input
+          variant="email"
+          label="Email"
+          name="email"
+          required={true}
+          autocomplete="email"
+        />
+        <Input
+          variant="text"
+          label="Swim school or club"
+          name="school"
+          autocomplete="organization"
+        />
+        <Select
+          label="Active swimmers"
+          name="swimmers"
+          placeholder="Choose a range"
+          options={[
+            "Up to 75",
+            "76 to 200",
+            "201 to 400",
+            "More than 400",
+            "I'm a parent",
+          ]}
+        />
+        <Textarea label="Message" name="message" required={true} minLines={4} />
+        <Button element="button" type="submit">
+          {CONTACT_FORM_ENDPOINT ? "Send message" : "Send by email"}
+        </Button>
+      </Form>
+      <Paragraph variant="small">
+        We reply within one working day. See our{" "}
+        <a href="/privacy/">privacy policy</a>.
+      </Paragraph>
+    </div>
+    <div class="contact_call theme-dark">
+      <SwooshImage
+        src={photo}
+        alt="A swimming teacher with a stopwatch talking to three children at the side of the pool."
+      />
+      <div class="contact_words">
+        <Heading variant="h3" class="heading-accent">
+          Rather <strong>talk it through?</strong>
+        </Heading>
+        <Paragraph variant="large" maxWidth={40}>
+          Book a 20 minute call. We'll show you TeamOwl and answer your
+          questions.
+        </Paragraph>
+        <Button href={callHref} emphasis="highlight">
+          Book a call
+        </Button>
+        <Paragraph>
+          Or email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+        </Paragraph>
+      </div>
+    </div>
+  </div>
+</Section>
+
+<script>
+  /** With no form provider, hand the message to the visitor's own email app. */
+  for (const root of document.querySelectorAll<HTMLElement>(
+    "[data-contact][data-email]",
+  )) {
+    root.addEventListener(
+      "submit",
+      (event) => {
+        const form = event.target as HTMLFormElement;
+        if (!form.checkValidity()) return;
+        const data = new FormData(form);
+        const read = (name: string) => String(data.get(name) ?? "").trim();
+        const school = read("school");
+        const swimmers = read("swimmers");
+        const body = [
+          read("message"),
+          "",
+          read("name"),
+          read("email"),
+          school && `Swim school or club: ${school}`,
+          swimmers && `Active swimmers: ${swimmers}`,
+        ]
+          .filter((line) => typeof line === "string")
+          .join("\r\n");
+        const subject = `Message from ${school || read("name")}`;
+        window.location.href = `mailto:${root.dataset.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      },
+      { capture: true },
+    );
+  }
+</script>
+
+<style is:global>
+  @layer components {
+    .contact_wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-7);
+      width: 100%;
+      @media (width >= 64rem) {
+        grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+        column-gap: clamp(3rem, 6vw, 5.5rem);
+      }
+    }
+
+    .contact_form {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      align-content: start;
+      gap: var(--space-5);
+      & > * {
+        margin-block: 0;
+      }
+    }
+
+    .contact_call {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-6);
+      padding: var(--space-6);
+      border-radius: var(--radius-large);
+    }
+
+    .contact_words {
+      display: grid;
+      justify-items: start;
+      gap: var(--space-4);
+      & > * {
+        margin-block: 0;
+      }
+    }
+  }
+</style>

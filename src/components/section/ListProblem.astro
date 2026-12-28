@@ -1,0 +1,151 @@
+---
+import Img from "@/components/media/Img.astro";
+import Heading from "@/components/typography/Heading.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+import Section from "@/components/wrapper/Section.astro";
+
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  /** First line of the heading. */
+  title: string;
+  /** Second line of the heading. */
+  titleEnd: string;
+  /** Problems, in the order they show. */
+  problems: { title: string; text: string }[];
+  /** Photo beside the words. */
+  photo: ImageMetadata;
+  /** Alt text for the photo. */
+  alt: string;
+  /** Focus of the photo when it is cropped. */
+  position?: string;
+  /** Notification over the photo. Drawn as another app, never as TeamOwl. */
+  message: { app: string; text: string };
+}
+
+const {
+  render = true,
+  title,
+  titleEnd,
+  problems,
+  photo,
+  alt,
+  position,
+  message,
+} = Astro.props;
+---
+
+<Section render={render}>
+  <div class="trouble_wrap">
+    <div class="trouble_photo">
+      <Img
+        src={photo}
+        alt={alt}
+        variant="constrained"
+        sizes="(min-width: 64rem) 55rem, 150vw"
+        position={position}
+        fill={true}
+      />
+      <div class="trouble_message" aria-hidden="true">
+        <p class="trouble_app">{message.app}</p>
+        <p>{message.text}</p>
+      </div>
+    </div>
+    <div class="trouble_content">
+      <Heading class="heading-accent">
+        <strong>{title}</strong>
+        <br />
+        {titleEnd}
+      </Heading>
+      <ul class="trouble_list">
+        {problems.map((problem) => (
+          <li class="trouble_item">
+            <Heading tag="h3" variant="h6">
+              {problem.title}
+            </Heading>
+            <Paragraph class="color-faded">{problem.text}</Paragraph>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</Section>
+
+<style is:global>
+  :root {
+    --phone-font: system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+    --phone-paper: #f1f1f1;
+    --phone-ink: #333333;
+    --phone-quiet: #666666;
+  }
+
+  @layer components {
+    .trouble_wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-6);
+      width: 100%;
+      @media (width >= 64rem) {
+        grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+        column-gap: clamp(4rem, 8vw, 7rem);
+      }
+    }
+
+    .trouble_photo {
+      position: relative;
+      min-height: 24rem;
+      border-radius: var(--radius-large);
+      overflow: clip;
+      @media (width < 64rem) {
+        order: 1;
+      }
+    }
+
+    .trouble_message {
+      position: absolute;
+      inset-inline: var(--space-4);
+      bottom: var(--space-4);
+      display: grid;
+      gap: var(--space-1);
+      max-width: 22rem;
+      padding: var(--space-3) var(--space-4);
+      border-radius: var(--radius-main);
+      background-color: var(--phone-paper);
+      box-shadow: var(--shadow-main);
+      color: var(--phone-ink);
+      font-family: var(--phone-font);
+      font-size: var(--text-small);
+      line-height: var(--line-height-huge);
+      & > * {
+        margin-block: 0;
+      }
+    }
+
+    .trouble_app {
+      color: var(--phone-quiet);
+      font-size: var(--text-caption);
+    }
+
+    .trouble_content {
+      display: grid;
+      align-content: center;
+      gap: var(--space-6);
+      & > * {
+        margin-block: 0;
+      }
+    }
+
+    .trouble_item {
+      display: grid;
+      gap: var(--space-3);
+      padding-block: var(--space-4);
+      border-top: var(--border-width) solid var(--border);
+      & > * {
+        margin-block: 0;
+      }
+      &:last-child {
+        border-bottom: var(--border-width) solid var(--border);
+      }
+    }
+  }
+</style>

@@ -1,0 +1,114 @@
+---
+import Layout from "@/layouts/BaseLayout.astro";
+import CtaBillboard from "@/components/section/CtaBillboard.astro";
+import HeroPage from "@/components/section/HeroPage.astro";
+import ListIncluded from "@/components/section/ListIncluded.astro";
+import RowFeatures from "@/components/section/RowFeatures.astro";
+import SplitGuide from "@/components/section/SplitGuide.astro";
+import StackFaq from "@/components/section/StackFaq.astro";
+import photo from "@/assets/images/teacher-and-class-hands-in.jpg";
+import schoolPhoto from "@/assets/images/problem-teacher-talking.jpg";
+import swimmerPhoto from "@/assets/images/teacher-guiding-swimmer-with-float.jpg";
+import { breadcrumbs, faqPage } from "@/data/schema.ts";
+
+const faqs = [
+  {
+    question: "Do you run a swim school yourselves?",
+    answer:
+      "No. We've been parents at swim schools and we've helped run swimming clubs. We build TeamOwl with the people who do run them.",
+  },
+  {
+    question: "Are you part of Swim England or the STA?",
+    answer:
+      "No. We're an independent company. You can still track the awards you teach.",
+  },
+  {
+    question: "Is TeamOwl only for swimming?",
+    answer:
+      "Swimming comes first. More sports will follow once we've got it right for swim schools.",
+  },
+];
+---
+
+<Layout
+  title="About us"
+  description="TeamOwl is built by swim school parents, swim club organisers and health and safety people who wanted less admin and more swimming."
+  navOverlap={true}
+  schemaType="AboutPage"
+  schema={[breadcrumbs([{ label: "About" }]), faqPage(faqs, "/about/")]}
+>
+  <HeroPage
+    title="Children should learn to swim."
+    titleEnd="Admin shouldn't get in the way."
+    text="We're a small team building the app we wished our swim schools had."
+    button={{ label: "Talk to us", href: "/contact/" }}
+    second={{ label: "How it works", href: "/how-it-works/" }}
+    photo={photo}
+    alt="A swimming teacher and five children stacking their hands together by the pool."
+  />
+  <RowFeatures
+    title="Why we started."
+    titleEnd="We saw it from both sides."
+    rows={[
+      {
+        title: "We were the parents",
+        titleEnd: "on the poolside.",
+        text: "We watched brilliant teachers spend their evenings on spreadsheets, late fees and phone calls. The teaching was never the problem. Everything around it was.",
+        photo: schoolPhoto,
+        alt: "A swimming teacher talking to a row of children in caps and towels.",
+        position: "70% 50%",
+      },
+      {
+        title: "Then we were the ones",
+        titleEnd: "doing the admin.",
+        text: "Helping to run swimming clubs, we did the lists, the rotas and the paperwork ourselves. We knew it could be simpler, so we set out to build it.",
+        link: { label: "See how it works", href: "/how-it-works/" },
+        photo: swimmerPhoto,
+        alt: "A swimming teacher leaning from the poolside to help a child swim with a yellow float.",
+        position: "60% 50%",
+      },
+    ]}
+  />
+  <SplitGuide
+    text="Two friendly people who've spent years in and around grassroots sport. Between us you'll find:"
+    howHref="/how-it-works/"
+  />
+  <ListIncluded
+    theme="dark"
+    id="promises"
+    title="What we promise,"
+    titleEnd="and hold ourselves to."
+    items={[
+      {
+        title: "Plain words",
+        text: "If we can't explain it simply, we haven't finished it.",
+      },
+      {
+        title: "Your money is yours",
+        text: "Lesson fees go straight to your account, never through ours.",
+      },
+      {
+        title: "Every tool for every school",
+        text: "Small swim schools get what the big ones get.",
+      },
+      {
+        title: "Safety comes first",
+        text: "We'd rather tell you to check something than guess.",
+      },
+      {
+        title: "Built with swim schools",
+        text: "Our first schools help decide what we build next.",
+      },
+      {
+        title: "A real person replies",
+        text: "Email us and one of us will answer.",
+      },
+    ]}
+  />
+  <StackFaq faqs={faqs} />
+  <CtaBillboard
+    title="Help us build it."
+    titleEnd="Join our first swim schools."
+    buttonLabel="Get early access"
+  />
+</Layout>

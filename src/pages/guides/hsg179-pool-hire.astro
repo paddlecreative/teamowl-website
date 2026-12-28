@@ -1,0 +1,135 @@
+---
+import GuidePage from "@/layouts/GuidePage.astro";
+import InlineCta from "@/components/item/InlineCta.astro";
+import photo from "@/assets/images/problem-teacher-focused.jpg";
+---
+
+<GuidePage
+  href="/guides/hsg179-pool-hire/"
+  title="Hiring a pool:"
+  titleEnd="what HSG179 asks of you."
+  photo={photo}
+  alt="A swimming teacher helping a child stretch one arm up beside an indoor pool."
+  summary={[
+    "Agree in writing who provides supervision, how many lifeguards there are and what they're trained to do.",
+    "The pool operator has to make sure the supervision you agreed is really there.",
+    "You need to know the parts of the pool's safety plans that affect you, above all what to do in an emergency.",
+  ]}
+  sources={[
+    {
+      label:
+        "Health and Safety Executive, HSG179: Health and safety in swimming pools (4th edition, 2018), paragraphs 31, 80 and 108 to 111",
+      href: "https://www.hse.gov.uk/pubns/books/hsg179.htm",
+    },
+    {
+      label:
+        "Water Incident Research Hub: agreements with third parties who use your pool",
+      href: "https://www.thewirh.com/blog/third-parties",
+    },
+    {
+      label: "Ecclesiastical Insurance: swimming pools",
+      href: "https://www.ecclesiastical.com/media/fjfieqjm/swimming-pools.pdf",
+    },
+  ]}
+>
+  <h2 id="what" class="text-style-h4">
+    What is HSG179?
+  </h2>
+  <p>
+    HSG179 is the Health and Safety Executive's guide to running a swimming pool
+    safely. It's free to download, and the current version is the 4th edition,
+    from 2018.
+  </p>
+  <p>
+    Following it isn't compulsory. But it says that if you do follow it, you'll
+    normally be doing enough to comply with the law. That's why pool operators
+    and insurers ask about it.
+  </p>
+
+  <h2 id="who" class="text-style-h4">
+    Who is responsible for what?
+  </h2>
+  <h3 class="text-style-h6">The pool operator</h3>
+  <ul>
+    <li>checks that whoever hires the pool has proper supervision in place</li>
+    <li>makes sure the agreed level of supervision is provided</li>
+    <li>carries out checks now and then to see that the terms are being met</li>
+    <li>
+      keeps the main responsibility for everyone's safety when you share the
+      pool with the public
+    </li>
+  </ul>
+  <h3 class="text-style-h6">You, the swim school</h3>
+  <ul>
+    <li>provide the supervision you said you would, every session</li>
+    <li>
+      understand the parts of the pool's safety plans that apply to you, and
+      know them inside out
+    </li>
+    <li>make sure every teacher knows them too, including cover teachers</li>
+    <li>keep your own risk assessment for your lessons at that pool</li>
+  </ul>
+
+  <h2 id="agreement" class="text-style-h4">
+    What to put in the hire agreement
+  </h2>
+  <p>
+    HSG179 says you and the operator should agree in advance who provides
+    supervision, and the number and skills of any lifeguards. It says the hire
+    agreement should set out the standard of supervision, but it doesn't give a
+    full list of contents.
+  </p>
+  <p>This list draws on wider pool safety advice:</p>
+  <ul>
+    <li>who is hiring, which pool or lanes, and at what times</li>
+    <li>who provides lifeguards or rescue cover, and what awards they hold</li>
+    <li>the most swimmers you'll have in the water</li>
+    <li>who does what in an emergency, and how to raise the alarm</li>
+    <li>what equipment you can use, and who checks it</li>
+    <li>how accidents and near misses are reported, and to whom</li>
+    <li>what insurance each side holds</li>
+    <li>how you'll share documents and changes</li>
+    <li>payment, notice and what happens if the pool has to close</li>
+  </ul>
+
+  <InlineCta
+    title="Keep each pool's paperwork together"
+    text="Plans, agreements and certificates for every pool you hire, ready when the operator asks."
+  />
+
+  <h2 id="ask" class="text-style-h4">
+    Ten questions to ask before lesson one
+  </h2>
+  <ol>
+    <li>Can we have the parts of your operating plans that affect us?</li>
+    <li>Will there be a lifeguard, or are we providing our own cover?</li>
+    <li>Which rescue awards do you accept?</li>
+    <li>Where are the alarms, exits and assembly point?</li>
+    <li>Where are the first aid kit, defibrillator and rescue equipment?</li>
+    <li>Who from your team will be on site, and how do we reach them?</li>
+    <li>What are the depths, and where does the floor slope?</li>
+    <li>Will anyone else be using the pool at the same time?</li>
+    <li>Whose accident book do we fill in?</li>
+    <li>How will you tell us if your plans change?</li>
+  </ol>
+
+  <h2 id="keep" class="text-style-h4">
+    What to keep on file
+  </h2>
+  <ul>
+    <li>the signed hire agreement</li>
+    <li>the pool's safety plans, and the date you received them</li>
+    <li>your risk assessment for that pool</li>
+    <li>a record of each teacher's briefing</li>
+    <li>teaching, rescue and first aid certificates, and DBS checks</li>
+    <li>your insurance certificate</li>
+  </ul>
+  <p>
+    Not sure what the operator means by an NOP or an EAP? Read{" "}
+    <a href="/guides/nop-and-eap/">NOP and EAP explained</a>.
+  </p>
+  <p>
+    This guide is general information, not legal advice. If you're unsure about
+    a pool, ask the operator, your insurer or a health and safety adviser.
+  </p>
+</GuidePage>

@@ -1,0 +1,86 @@
+---
+import Layout from "@/layouts/BaseLayout.astro";
+import CtaBillboard from "@/components/section/CtaBillboard.astro";
+import HeroPage from "@/components/section/HeroPage.astro";
+import LeadChecklist from "@/components/section/LeadChecklist.astro";
+import ListLinks from "@/components/section/ListLinks.astro";
+import RowFeatures from "@/components/section/RowFeatures.astro";
+import SplitGuide from "@/components/section/SplitGuide.astro";
+import photo from "@/assets/images/teacher-with-stopwatch.jpg";
+import schoolPhoto from "@/assets/images/teacher-and-class-cheering.jpg";
+import { SIGN_UP_URL } from "@/consts.ts";
+import { guides } from "@/data/guides.ts";
+import { breadcrumbs, software } from "@/data/schema.ts";
+---
+
+<Layout
+  title="Swimming lesson software"
+  description="Software for swimming lessons: bookings, badges, teacher cover and pool safety files, plus free guides on ratios, pool hire, and NOP and EAP."
+  navOverlap={true}
+  schemaType="CollectionPage"
+  schema={[software, breadcrumbs([{ label: "Swimming" }])]}
+>
+  <HeroPage
+    title="More swimming."
+    titleEnd="Less admin."
+    text="TeamOwl is built for swimming first. It knows about stages, ratios, hired pools and what a pool operator will ask you for."
+    button={{ label: "Try for free", href: SIGN_UP_URL }}
+    second={{ label: "For swim schools", href: "/swimming/schools/" }}
+    photo={photo}
+    alt="A swimming teacher with a stopwatch crouching to talk to a child in a red cap in the water."
+  />
+  <RowFeatures
+    title="Built around"
+    titleEnd="how swimming works."
+    rows={[
+      {
+        title: "Swim schools,",
+        titleEnd: "of every size.",
+        text: "One pool or ten, hired or your own. Bookings, fees, teachers and paperwork in one place.",
+        points: [
+          "Every pool on one screen",
+          "Parents book from their phone",
+          "Free help moving across",
+        ],
+        link: { label: "For swim schools", href: "/swimming/schools/" },
+        photo: schoolPhoto,
+        alt: "A swimming teacher and a group of children cheering with their hands in the air by the pool.",
+        position: "70% 50%",
+      },
+      {
+        title: "Badges and certificates,",
+        titleEnd: "marked in the lesson.",
+        text: "Use the Swim England stages, or add your own levels. Tick off skills on the poolside and see who is ready to move up.",
+        link: {
+          label: "Badges and certificates",
+          href: "/swimming/badges-and-certificates/",
+        },
+        mockup: "badges",
+        sticker: "Badge earned.",
+      },
+      {
+        title: "Pool safety files,",
+        titleEnd: "for every pool.",
+        text: "Keep the NOP and EAP for each pool together, in date and read by the whole team.",
+        link: {
+          label: "Pool safety files",
+          href: "/swimming/pool-safety-files/",
+        },
+        mockup: "safety",
+        sticker: "Found it.",
+      },
+    ]}
+  />
+  <SplitGuide howHref="/how-it-works/" />
+  <ListLinks
+    title="Free guides"
+    titleEnd="for swimming."
+    text="Plain answers to the questions swim schools and parents ask most."
+    links={guides}
+  />
+  <LeadChecklist />
+  <CtaBillboard
+    title="Spend your Saturday at the pool."
+    titleEnd="Not on the paperwork."
+  />
+</Layout>

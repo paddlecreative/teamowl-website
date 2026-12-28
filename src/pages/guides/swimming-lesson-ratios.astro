@@ -1,0 +1,157 @@
+---
+import GuidePage from "@/layouts/GuidePage.astro";
+import DataTable from "@/components/item/DataTable.astro";
+import InlineCta from "@/components/item/InlineCta.astro";
+import photo from "@/assets/images/teacher-and-swimmers-at-pool-edge.jpg";
+---
+
+<GuidePage
+  href="/guides/swimming-lesson-ratios/"
+  title="Swimming lesson ratios:"
+  titleEnd="how many per teacher?"
+  photo={photo}
+  alt="A swimming teacher with a stopwatch talking to three children at the side of the pool."
+  summary={[
+    "The usual recommended limit for beginners is 12 swimmers to one teacher, and 6 to one for children aged 3 to 4.",
+    "These are recommended maximums, not targets. Your risk assessment decides the right number for your class.",
+    "A teacher is not always enough on their own. You also need someone who can carry out a rescue.",
+  ]}
+  sources={[
+    {
+      label:
+        "Safe supervision of programmed swimming lessons and training sessions, section 8 (hosted by the Youth Sport Trust)",
+      href: "https://www.youthsporttrust.org/media/5til0pnb/safe-supervision-of-programmed-swimming-lessons-and-training-sessions-in-swimming-pools.pdf",
+    },
+    {
+      label:
+        "Health and Safety Executive, HSG179: Health and safety in swimming pools, paragraphs 102 to 104",
+      href: "https://www.hse.gov.uk/pubns/books/hsg179.htm",
+    },
+    {
+      label: "STA Code of Practice",
+      href: "https://www.sta.co.uk/wp-content/uploads/2024/04/Code-of-Practice-v24.1.pdf",
+    },
+  ]}
+>
+  <h2 id="table" class="text-style-h4">
+    Recommended ratios at a glance
+  </h2>
+  <p>
+    These figures come from{" "}
+    <em>
+      Safe supervision of programmed swimming lessons and training sessions
+    </em>
+    , the guidance many UK pools and swim schools work from. Each one is the
+    most swimmers recommended for one teacher.
+  </p>
+  <DataTable
+    caption="Most swimmers recommended for one teacher"
+    head={["Group", "Swimmers for each teacher"]}
+    rows={[
+      ["Adult and child classes", "12 pairs"],
+      ["Pre-school, aged 3 to 4", "6"],
+      ["Beginners who can't yet swim 10 metres", "12"],
+      ["Improvers who can swim 10 metres", "20"],
+      ["Mixed ability, all able to swim 25 metres", "20"],
+      ["Competitive swimming clubs", "30"],
+      ["Diving from the poolside", "20"],
+      ["Diving from a platform or board", "10"],
+      ["Artistic swimming", "20"],
+      ["Water polo", "30"],
+      [
+        "Swimmers with a disability or extra needs",
+        "Decide for each person, and never more than the numbers above",
+      ],
+    ]}
+  />
+  <p>
+    Other bodies set their own numbers. The STA, for example, asks its members
+    to follow its Code of Practice. If you teach under an awarding body, or your
+    insurer or pool operator sets a lower limit, go with the lowest one.
+  </p>
+
+  <h2 id="law" class="text-style-h4">
+    Is there a legal limit?
+  </h2>
+  <p>
+    There isn't a set number in HSG179, the Health and Safety Executive's guide
+    to swimming pools. It says there is "no optimum or maximum ratio" and that
+    class size "should be determined by your risk assessment".
+  </p>
+  <p>It asks you to think about:</p>
+  <ul>
+    <li>how well the swimmers can swim, and how old they are</li>
+    <li>the shape and layout of the pool</li>
+    <li>the temperature of the water</li>
+  </ul>
+  <p>
+    You don't have to follow HSG179, but it says that if you do, you'll normally
+    be doing enough to comply with the law. So write down how you chose your
+    numbers.
+  </p>
+
+  <h2 id="lower" class="text-style-h4">
+    When to teach fewer
+  </h2>
+  <p>Take fewer swimmers than the table says when:</p>
+  <ul>
+    <li>your teaching area isn't clearly marked off</li>
+    <li>you're sharing the pool with other groups</li>
+    <li>the water is too deep for the group, or the floor slopes steeply</li>
+    <li>you can't see the bottom of the pool clearly</li>
+    <li>the teacher is working alone</li>
+    <li>anyone in the group needs extra support</li>
+  </ul>
+
+  <InlineCta
+    title="Keep ratios right across every class"
+    text="Set the most swimmers for each class, and see every pool's numbers in one place."
+  />
+
+  <h2 id="helpers" class="text-style-h4">
+    Do helpers count?
+  </h2>
+  <p>
+    Helpers are great for confidence and for keeping a class moving. But the
+    guidance is clear that a helper without a rescue qualification can't provide
+    supervision. Don't use one to squeeze more swimmers into a class.
+  </p>
+
+  <h2 id="lifeguard" class="text-style-h4">
+    Do you need a lifeguard as well?
+  </h2>
+  <p>It depends on what the teacher is trained to do.</p>
+  <ul>
+    <li>
+      <strong>The teacher holds a rescue award for teachers.</strong> They can
+      look after their own planned lesson.
+    </li>
+    <li>
+      <strong>
+        The teacher has no rescue award, or is teaching in the water.
+      </strong>{" "}
+      The guidance strongly recommends a lifeguard is there the whole time.
+    </li>
+    <li>
+      <strong>The pool is open to the public too.</strong> The operator will
+      need lifeguards for the public session.
+    </li>
+  </ul>
+  <p>
+    At a hired pool, agree this with the operator before your first lesson. Our
+    guide to <a href="/guides/hsg179-pool-hire/">HSG179 and pool hire</a> lists
+    what to ask.
+  </p>
+
+  <h2 id="set" class="text-style-h4">
+    How to set your own numbers
+  </h2>
+  <ol>
+    <li>Start with the table above.</li>
+    <li>Check your awarding body, insurer and pool operator's limits.</li>
+    <li>Walk the pool and note anything that makes supervision harder.</li>
+    <li>Pick a number for each class, at each pool.</li>
+    <li>Write it in your risk assessment, with your reasons.</li>
+    <li>Look at it again when the pool, teacher or group changes.</li>
+  </ol>
+</GuidePage>

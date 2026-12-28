@@ -1,0 +1,132 @@
+---
+import Layout from "@/layouts/BaseLayout.astro";
+import DataTable from "@/components/item/DataTable.astro";
+import CtaBillboard from "@/components/section/CtaBillboard.astro";
+import HeroPage from "@/components/section/HeroPage.astro";
+import SplitProblem from "@/components/section/SplitProblem.astro";
+import StackFaq from "@/components/section/StackFaq.astro";
+import StepsPlan from "@/components/section/StepsPlan.astro";
+import Heading from "@/components/typography/Heading.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+import Section from "@/components/wrapper/Section.astro";
+import photo from "@/assets/images/swimmers-copying-teacher.jpg";
+import { SIGN_UP_URL } from "@/consts.ts";
+import { breadcrumbs, faqPage, software } from "@/data/schema.ts";
+import { whenReady } from "@/data/shared-faqs.ts";
+
+const crumbs = [
+  { label: "Compare", href: "/compare/" },
+  { label: "Spreadsheets" },
+];
+
+const faqs = [
+  {
+    question: "Is a spreadsheet ever enough?",
+    answer:
+      "Yes. With one pool, a handful of classes and one person doing the admin, a tidy spreadsheet can work well.",
+  },
+  {
+    question: "Will we lose our records if we move?",
+    answer:
+      "No. We bring your swimmers across from your spreadsheet, and you keep the original.",
+  },
+  {
+    question: "Can we get our data back out?",
+    answer:
+      "Yes. You can download your lists as a spreadsheet whenever you like.",
+  },
+  whenReady,
+];
+---
+
+<Layout
+  title="TeamOwl vs spreadsheets"
+  description="Running a swim school on spreadsheets and paper registers? See an honest comparison with TeamOwl, and when it's worth making the move."
+  navOverlap={true}
+  schema={[
+    software,
+    breadcrumbs(crumbs),
+    faqPage(faqs, "/compare/spreadsheets/"),
+  ]}
+>
+  <HeroPage
+    crumbs={crumbs}
+    title="Spreadsheets got you here."
+    titleEnd="They won't fill Saturday's class."
+    text="Spreadsheets and paper registers are free, and you know how they work. Here's where they hold up, and where they start to cost you time."
+    button={{ label: "Try for free", href: SIGN_UP_URL }}
+    second={{ label: "See the comparison", href: "#comparison" }}
+    photo={photo}
+    alt="Three children on the poolside copying the arm position their teacher is showing them."
+  />
+  <SplitProblem
+    title="It works fine,"
+    titleEnd="until it doesn't."
+    intro="A spreadsheet only knows what someone last typed into it. That's when the evenings start to go."
+  />
+  {/* Comparison */}
+  <Section theme="light" id="comparison">
+    <Heading class="heading-accent">
+      <strong>Side by side.</strong>
+      <br />
+      An honest look.
+    </Heading>
+    <DataTable
+      caption="Spreadsheets and paper compared with TeamOwl"
+      highlight={3}
+      head={["The job", "Spreadsheets and paper", "TeamOwl"]}
+      rows={[
+        [
+          "Cost",
+          "Free, or part of software you already pay for",
+          "A monthly or yearly price, based on active swimmers",
+        ],
+        [
+          "Taking a booking",
+          "You reply, then type it in",
+          "Parents book online and it's in the class list",
+        ],
+        [
+          "Filling a space",
+          "Ring down the waiting list",
+          "Offer it to the next swimmer by email",
+        ],
+        [
+          "Taking the register",
+          "Paper, typed up later",
+          "On a phone, with or without signal",
+        ],
+        [
+          "Collecting fees",
+          "Match bank transfers by hand",
+          "Direct Debit or card, straight to your account",
+        ],
+        [
+          "Checking certificates",
+          "Someone has to remember to look",
+          "A reminder before each one runs out",
+        ],
+        [
+          "Who can see what",
+          "Anyone with the file sees everything",
+          "Teachers see only the swimmers they teach",
+        ],
+        [
+          "Best for",
+          "One pool, a few classes and one person doing the admin",
+          "More than one pool, teacher or class to keep track of",
+        ],
+      ]}
+    />
+    <Paragraph maxWidth={60}>
+      TeamOwl is in early access, and we're adding tools in stages. Ask us which
+      ones are ready.
+    </Paragraph>
+  </Section>
+  <StepsPlan title="Moving across" titleEnd="is simple." />
+  <StackFaq faqs={faqs} />
+  <CtaBillboard
+    title="Send us your spreadsheet."
+    titleEnd="We'll show you your swim school in TeamOwl."
+  />
+</Layout>

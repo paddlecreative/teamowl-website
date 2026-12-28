@@ -1,0 +1,161 @@
+---
+import ToolPage from "@/layouts/ToolPage.astro";
+import { everyPlan, whenReady } from "@/data/shared-faqs.ts";
+import photo from "@/assets/images/teacher-and-class-hands-in.jpg";
+import problemPhoto from "@/assets/images/problem-teacher-focused.jpg";
+---
+
+<ToolPage
+  title="Accident book and incident log for swim schools"
+  description="A digital accident book for swim schools. Record what happened on the poolside, tell the parent and keep every record private and easy to find."
+  crumbs={[
+    {
+      label: "Tools",
+      href: "/tools/",
+    },
+    {
+      label: "Accident book",
+    },
+  ]}
+  hero={{
+    title: "An accident book",
+    titleEnd: "you can use on the poolside.",
+    text: "Write down what happened while it's fresh, let the parent know, and keep every record in one private place.",
+    mockup: "accident",
+    sticker: "Recorded.",
+    photo: photo,
+    alt: "A swimming teacher and five children stacking their hands together by the pool.",
+  }}
+  problem={{
+    title: "A slip on the poolside.",
+    titleEnd: "Where's the book?",
+    problems: [
+      {
+        title: "The book is at another pool",
+        text: "So it gets written on a scrap of paper, or from memory that evening.",
+      },
+      {
+        title: "Everyone can read it",
+        text: "A paper book left on a desk shows one family's details to the next.",
+      },
+      {
+        title: "Patterns get missed",
+        text: "Three slips on the same step in a term, in three different places.",
+      },
+    ],
+    message: {
+      app: "Notes",
+      text: "Leo, grazed knee, about 10am? Tell mum. Find the accident book.",
+    },
+    photo: problemPhoto,
+    alt: "A swimming teacher helping a child stretch one arm up beside an indoor pool.",
+    position: "58% 50%",
+  }}
+  guide="We've spent a working life in health and safety. Behind TeamOwl you'll find:"
+  included={{
+    title: "What's included.",
+    titleEnd: "Clear records, kept private.",
+    items: [
+      {
+        title: "Quick poolside form",
+        text: "Who, where, what happened and what you did about it.",
+      },
+      {
+        title: "Near misses",
+        text: "Log the ones that nearly went wrong, and fix the cause.",
+      },
+      {
+        title: "Photos",
+        text: "Add a photo of the area or the hazard.",
+      },
+      {
+        title: "Tell the parent",
+        text: "Send a note home the same day, and keep a copy.",
+      },
+      {
+        title: "Who can see it",
+        text: "Only the people you choose. Safeguarding concerns are kept separate.",
+      },
+      {
+        title: "Follow-up",
+        text: "Set a job, give it to someone and see when it's done.",
+      },
+    ],
+  }}
+  plan={{
+    title: "From slip to sorted",
+    titleEnd: "in three steps.",
+    steps: [
+      {
+        title: "Record it",
+        text: "Fill in a short form on your phone, by the pool.",
+        note: "Saturday, 10:15am",
+        done: ["What happened", "First aid given"],
+      },
+      {
+        title: "Tell the parent",
+        text: "Share what happened and what you did.",
+        note: "Leo's parent",
+        done: ["Told at 10:30am"],
+      },
+      {
+        title: "Put it right",
+        text: "Give someone the job, so it doesn't happen twice.",
+        note: "Wet step",
+        done: ["Reported", "Mat ordered"],
+      },
+    ],
+  }}
+  success={{
+    title: "Know what happened,",
+    titleEnd: "even a year later.",
+    good: [
+      "Written down while it's fresh",
+      "Private, and easy to find",
+      "Repeat problems spotted early",
+    ],
+    bad: [
+      "Scraps of paper and guesswork",
+      "Private details left on a desk",
+      "No record when an insurer asks",
+    ],
+  }}
+  related={[
+    {
+      label: "Tool",
+      title: "Health and safety templates",
+      text: "Risk assessments and policies you can adapt.",
+      href: "/tools/health-and-safety-templates/",
+    },
+    {
+      label: "Tool",
+      title: "Pool safety files",
+      text: "Your NOP and EAP, one set for each pool.",
+      href: "/swimming/pool-safety-files/",
+    },
+    {
+      label: "Guide",
+      title: "HSG179 and pool hire",
+      text: "What to agree with the pool before lesson one.",
+      href: "/guides/hsg179-pool-hire/",
+    },
+  ]}
+  faqs={[
+    {
+      question: "Does this replace the pool's accident book?",
+      answer:
+        "Not always. If you hire a pool, the operator may need you to fill in theirs too. TeamOwl keeps your own copy.",
+    },
+    {
+      question: "Does it report serious accidents for us?",
+      answer:
+        "No. Some serious accidents have to be reported to the Health and Safety Executive, and that stays with whoever is responsible at the pool. TeamOwl keeps the details you'll need.",
+    },
+    everyPlan,
+    whenReady,
+  ]}
+  cta={{
+    title: "Get your accident book off the shelf.",
+    titleEnd: "Keep it on your phone.",
+  }}
+/>

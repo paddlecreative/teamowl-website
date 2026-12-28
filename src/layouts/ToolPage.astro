@@ -1,0 +1,96 @@
+---
+import type { ComponentProps } from "astro/types";
+import Layout from "@/layouts/BaseLayout.astro";
+import CompareSuccess from "@/components/section/CompareSuccess.astro";
+import CtaBillboard from "@/components/section/CtaBillboard.astro";
+import HeroPage from "@/components/section/HeroPage.astro";
+import LeadChecklist from "@/components/section/LeadChecklist.astro";
+import ListIncluded from "@/components/section/ListIncluded.astro";
+import ListLinks from "@/components/section/ListLinks.astro";
+import ListProblem from "@/components/section/ListProblem.astro";
+import SplitGuide from "@/components/section/SplitGuide.astro";
+import StackFaq from "@/components/section/StackFaq.astro";
+import StepsPlan from "@/components/section/StepsPlan.astro";
+import { SIGN_UP_URL } from "@/consts.ts";
+import type { Faq } from "@/data/home.ts";
+import { breadcrumbs, faqPage, software } from "@/data/schema.ts";
+import type { Crumb } from "@/data/schema.ts";
+
+interface Props {
+  /** Browser tab title. */
+  title: string;
+  /** Search result description. */
+  description: string;
+  crumbs: Crumb[];
+  hero: Pick<
+    ComponentProps<typeof HeroPage>,
+    "title" | "titleEnd" | "text" | "photo" | "alt" | "mockup" | "sticker"
+  >;
+  problem: Omit<ComponentProps<typeof ListProblem>, "render">;
+  /** Line above the list of who is behind TeamOwl. */
+  guide: string;
+  included: Pick<
+    ComponentProps<typeof ListIncluded>,
+    "title" | "titleEnd" | "text" | "items"
+  >;
+  plan: Pick<ComponentProps<typeof StepsPlan>, "title" | "titleEnd" | "steps">;
+  success: Pick<
+    ComponentProps<typeof CompareSuccess>,
+    "title" | "titleEnd" | "good" | "bad"
+  >;
+  related: ComponentProps<typeof ListLinks>["links"];
+  faqs: Faq[];
+  cta: { title: string; titleEnd: string };
+}
+
+const {
+  title,
+  description,
+  crumbs,
+  hero,
+  problem,
+  guide,
+  included,
+  plan,
+  success,
+  related,
+  faqs,
+  cta,
+} = Astro.props;
+---
+
+<Layout
+  title={title}
+  description={description}
+  navOverlap={true}
+  schema={[
+    software,
+    breadcrumbs(crumbs),
+    faqPage(faqs, Astro.url.pathname.replace(/\/?$/, "/")),
+  ]}
+>
+  <HeroPage
+    crumbs={crumbs}
+    {...hero}
+    button={{ label: "Try for free", href: SIGN_UP_URL }}
+    second={{ label: "See what's included", href: "#included" }}
+  />
+  <ListProblem {...problem} />
+  <SplitGuide text={guide} />
+  <ListIncluded
+    theme="dark"
+    {...included}
+    button={{ label: "Try for free", href: SIGN_UP_URL }}
+  />
+  <StepsPlan {...plan} />
+  <CompareSuccess {...success} />
+  <LeadChecklist />
+  <ListLinks
+    title="Works well"
+    titleEnd="with these."
+    theme="light"
+    links={related}
+  />
+  <StackFaq faqs={faqs} />
+  <CtaBillboard {...cta} />
+</Layout>
