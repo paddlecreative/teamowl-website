@@ -164,8 +164,12 @@ const named = {
       justify-content: center;
       align-items: center;
       gap: var(--space-1);
-      min-height: 3.75rem;
-      padding: var(--space-1) var(--space-5);
+      min-height: 3.25rem;
+      padding: var(--space-1) var(--space-4);
+      @media (width >= 64rem) {
+        min-height: 3.75rem;
+        padding-inline: var(--space-5);
+      }
       background-color: var(--button-background);
       color: var(--button-text);
       border: var(--border-width) solid var(--button-border);
@@ -244,8 +248,12 @@ const named = {
       }
       &.arrow {
         flex: none;
-        width: 3.5rem;
-        height: 3.5rem;
+        width: 3rem;
+        height: 3rem;
+        @media (width >= 64rem) {
+          width: 3.5rem;
+          height: 3.5rem;
+        }
       }
       &.back .button_mark {
         rotate: 180deg;

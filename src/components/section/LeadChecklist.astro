@@ -50,7 +50,7 @@ const successMessage = CHECKLIST_FORM_ENDPOINT
             label="Your email"
             name="email"
             required={true}
-            labelHidden={true}
+            placeholder="you@yourswimschool.co.uk"
           />
           <Button
             element="button"
@@ -89,19 +89,45 @@ const successMessage = CHECKLIST_FORM_ENDPOINT
       }
     }
 
+    /* On a phone, a labelled white box with the button under it. From tablet up,
+       one white pill that holds both. */
     .lead_pill {
       --background-2: var(--background);
       --background-3: var(--background);
-      --radius-small: var(--radius-round);
       display: flex;
       flex-direction: column;
-      gap: var(--space-1);
+      gap: var(--space-3);
       max-width: 37.5rem;
-      padding: var(--space-1);
-      border-radius: var(--radius-panel);
+      @media (width < 48rem) {
+        background-color: transparent;
+        & .field-label {
+          color: var(--light-100);
+          font-weight: var(--primary-medium);
+        }
+        & .field-star {
+          display: none;
+        }
+        & .field-control {
+          min-height: 3.5rem;
+          border-color: var(--accent-500);
+          border-radius: var(--radius-main);
+        }
+      }
       @media (width >= 48rem) {
+        --radius-small: var(--radius-round);
+        /* Hidden from sight only. The example in the box does its job here. */
+        & .field-label {
+          position: absolute;
+          width: 1px;
+          height: 1px;
+          overflow: hidden;
+          clip-path: inset(50%);
+        }
         flex-direction: row;
         align-items: center;
+        gap: var(--space-1);
+        padding: var(--space-1);
+        border-radius: var(--radius-panel);
       }
     }
 

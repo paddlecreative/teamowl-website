@@ -9,6 +9,8 @@ interface CardStackOptions {
    * move with the pixels dragged, negative for up or left.
    */
   onDrag?: (current: number, distance: number, sideways: boolean) => void;
+  /** Makes a mouse drag sideways too, for when the cards move that way. */
+  sideways?: () => boolean;
   /** Whether letting go of a drag may move this way. Always, if omitted. */
   canGo?: (current: number, step: 1 | -1) => boolean;
 }
@@ -22,7 +24,7 @@ const FLICK_SPEED = 0.4;
 export function cardStack(
   root: HTMLElement,
   total: number,
-  { onChange, announce, onDrag, canGo }: CardStackOptions,
+  { onChange, announce, onDrag, canGo, sideways: across }: CardStackOptions,
 ) {
   const count = root.querySelector<HTMLElement>("[data-stack-count]");
   const status = root.querySelector<HTMLElement>("[data-stack-status]");
@@ -69,7 +71,7 @@ export function cardStack(
       if (pointer !== null || !event.isPrimary || event.button !== 0) return;
       if (!onDrag && event.pointerType === "mouse") return;
       pointer = event.pointerId;
-      sideways = event.pointerType !== "mouse";
+      sideways = event.pointerType !== "mouse" || (across?.() ?? false);
       startX = event.clientX;
       startY = event.clientY;
       lastTime = event.timeStamp;
@@ -82,8 +84,8 @@ export function cardStack(
       const y = event.clientY - startY;
       distance = sideways ? x : y;
       if (!dragging) {
-        const across = Math.abs(sideways ? y : x);
-        if (Math.abs(distance) < DRAG_START || Math.abs(distance) < across) {
+        const other = Math.abs(sideways ? y : x);
+        if (Math.abs(distance) < DRAG_START || Math.abs(distance) < other) {
           return;
         }
         dragging = true;
