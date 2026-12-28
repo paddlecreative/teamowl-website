@@ -79,15 +79,30 @@ on the bottom edge of the screen (`src/assets/logo/wordmark.svg`).
 Changed after review on 28 December 2026: the hole in the "o" winks once each time
 the end of the page comes into view. Off for reduced motion.
 
+### 01 Hero: the app, with callouts
+
+Redesigned on 28 December 2026 at Matt's request, so it no longer matches Figma.
+The headline, text and buttons are the same. They now sit on the left, on Indigo
+with a tone-on-tone owl shape. On the right a teacher high fives a young swimmer
+over a phone showing the app. The photo is F1 in the Figma photo library, cut out
+as in guidelines page 46, and is not used elsewhere on the page.
+
+The phone shows the real Today screen, drawn in code from the app's own layout with
+made-up names. Update it if that screen changes. The three callouts match the three
+promises in the headline: full, paid and safe. Each one gives the benefit, then the
+problem that goes away. Keep them clear of the teacher's face. They pop in once, and
+hold still for reduced motion. The hero and the ticker fit one screen on desktop.
+Built in `src/components/section/HeroHome.astro`.
+
 ### Hero: scroll effect
 
-Added after review on 23 December 2026. As the page scrolls, the hero photo
+Added after review on 23 December 2026. As the page scrolls, the hero
 narrows and its corners round off, with Lime behind it. Reference: lassie.ai.
 The movement is eased, so it starts and ends gently and trails the scroll a
 little. Page scrolling is smoothed too, with Lenis
 (`src/utils/smooth-scroll.ts`). Both are off for reduced motion.
 Built in `src/components/section/HeroHome.astro`.
-On 28 December 2026 the photo was set to narrow by less than half as much as before.
+On 28 December 2026 the hero was set to narrow by less than half as much as before.
 
 ### 09 Final call to action: full width photo
 

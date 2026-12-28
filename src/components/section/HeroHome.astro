@@ -1,11 +1,12 @@
 ---
 import Button from "@/components/Button.astro";
+import Icon from "@/components/media/Icon.astro";
 import Img from "@/components/media/Img.astro";
-import Heading from "@/components/typography/Heading.astro";
 import Paragraph from "@/components/typography/Paragraph.astro";
 import ButtonWrapper from "@/components/wrapper/ButtonWrapper.astro";
 import Section from "@/components/wrapper/Section.astro";
-import photo from "@/assets/images/hero-teacher-and-swimmer.jpg";
+import teacher from "@/assets/images/hero-teacher-high-five.png";
+import mark from "@/assets/logo/mark.svg";
 import { SIGN_UP_URL } from "@/consts.ts";
 
 interface Props {
@@ -14,42 +15,164 @@ interface Props {
 }
 
 const { render = true } = Astro.props;
+
+const lessons = [
+  {
+    time: "4pm",
+    level: "Stage 1",
+    teacher: "Priya",
+    status: "Done",
+    tone: "brand",
+  },
+  {
+    time: "4:30pm",
+    level: "Stage 2",
+    teacher: "Priya",
+    status: "5 of 8 marked",
+    tone: "accent",
+  },
+  {
+    time: "5pm",
+    level: "Stage 3",
+    teacher: "Tom",
+    status: "0 of 8 marked",
+    tone: "smoke",
+  },
+  {
+    time: "5:30pm",
+    level: "Stage 4",
+    teacher: "Tom",
+    status: "0 of 6 marked",
+    tone: "smoke",
+  },
+];
+
+const callouts = [
+  {
+    name: "full",
+    title: "Classes full",
+    text: "No empty places",
+    icon: "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75",
+  },
+  {
+    name: "paid",
+    title: "Fees paid",
+    text: "No chasing parents",
+    icon: "M18 7c0-5.33-8-5.33-8 0M10 7v14M6 21h12M6 13h10",
+  },
+  {
+    name: "safe",
+    title: "Safety sorted",
+    text: "No lost paperwork",
+    icon: "M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1zM9 12l2 2 4-4",
+  },
+];
 ---
 
 {render && (
   <div class="hero_wrap theme-brand">
     <div class="hero_frame">
-      <Section theme="dark" paddingTop="navoverlap" align="center" gap="0">
-        <Fragment slot="background">
-          <Img
-            src={photo}
-            fill={true}
-            position="60% 50%"
-            loading="eager"
-            fetchPriority="high"
-            quality="mid"
-          />
-          <div class="hero_overlay"></div>
-        </Fragment>
-        <div class="hero_content">
-          <Heading tag="h1" class="heading-accent">
-            Swim school software
-            <br />
-            <strong>that keeps every class full, paid and safe.</strong>
-          </Heading>
-          <Paragraph variant="large" maxWidth={64}>
-            Bookings, Direct Debit, teacher cover and safety paperwork for swim
-            schools, in one simple app.
-          </Paragraph>
-          <ButtonWrapper>
-            <Button href={SIGN_UP_URL}>Try for free</Button>
-            <Button href="#getting-started" emphasis="secondary">
-              See how it works
-            </Button>
-          </ButtonWrapper>
-          <Paragraph variant="small">
-            Free to try. We'll move your swimmers across for you.
-          </Paragraph>
+      <Section theme="accent" paddingTop="none" paddingBottom="none">
+        <div class="hero_layout">
+          <div class="hero_content">
+            <h1 class="hero_title text-style-h1 heading-accent">
+              Swim school software
+              <strong>that keeps every class full, paid and safe.</strong>
+            </h1>
+            <Paragraph variant="large" maxWidth={48}>
+              Bookings, Direct Debit, teacher cover and safety paperwork for
+              swim schools, in one simple app.
+            </Paragraph>
+            <ButtonWrapper>
+              <Button href={SIGN_UP_URL}>Try for free</Button>
+              <Button href="#getting-started" emphasis="secondary">
+                See how it works
+              </Button>
+            </ButtonWrapper>
+            <Paragraph variant="small">
+              Free to try. We'll move your swimmers across for you.
+            </Paragraph>
+          </div>
+          <div class="hero_stage">
+            <div class="hero_swoosh" aria-hidden="true"></div>
+            <div class="hero_teacher">
+              <Img
+                src={teacher}
+                alt="A smiling swim teacher high fives a young swimmer over the TeamOwl app."
+                variant="constrained"
+                sizes="(min-width: 64rem) 32rem, 75vw"
+                transparent={true}
+                loading="eager"
+                fetchPriority="high"
+              />
+            </div>
+            <div class="hero_phone" aria-hidden="true">
+              <div class="hero_screen theme-smoke">
+                <div class="hero_app-top theme-brand">
+                  <div class="hero_app-status">
+                    <span>15:52</span>
+                    <span class="hero_app-island"></span>
+                  </div>
+                  <div class="hero_app-school">
+                    <Icon src={mark} />
+                    Riverside Swim School
+                  </div>
+                  <p class="hero_app-title">
+                    <span>Hello Jo.</span>4 lessons today.
+                  </p>
+                </div>
+                <div class="hero_app-main">
+                  <p class="hero_app-heading">Needs you</p>
+                  <div class="hero_app-tiles">
+                    <div class="hero_app-tile theme-accent">
+                      <span>3</span>
+                      requests waiting
+                    </div>
+                    <div class="hero_app-tile theme-dark">
+                      <span>1</span>
+                      new message
+                    </div>
+                  </div>
+                  <p class="hero_app-heading">Today</p>
+                  <div class="hero_app-list theme-light">
+                    {lessons.map((lesson) => (
+                      <div class="hero_app-row">
+                        <span class="hero_app-time">{lesson.time}</span>
+                        <span class="hero_app-lesson">
+                          {lesson.level}
+                          <small>{lesson.teacher}</small>
+                        </span>
+                        <span class={`hero_app-badge theme-${lesson.tone}`}>
+                          {lesson.status}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+            <ul class="hero_callouts">
+              {callouts.map((callout) => (
+                <li class={`hero_callout theme-light ${callout.name}`}>
+                  <span class="hero_callout-icon theme-brand">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path
+                        d={callout.icon}
+                        stroke="currentColor"
+                        stroke-width="2.25"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </span>
+                  <span>
+                    <strong class="hero_callout-title">{callout.title}</strong>
+                    <span class="hero_callout-text">{callout.text}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </Section>
     </div>
@@ -105,7 +228,7 @@ const { render = true } = Astro.props;
 
 <style is:global>
   @layer components {
-    /* Scrolling away, the photo narrows and its corners round off. The lime
+    /* Scrolling away, the hero narrows and its corners round off. The lime
        wrapper shows behind it. */
     .hero_frame {
       --_progress: 0;
@@ -115,19 +238,308 @@ const { render = true } = Astro.props;
       );
     }
 
-    .hero_overlay {
-      background-color: color-mix(in srgb, var(--background) 45%, transparent);
+    .hero_swoosh {
+      position: absolute;
+      bottom: -34cqw;
+      left: -14cqw;
+      width: 135cqw;
+      aspect-ratio: 580 / 539;
+      background-color: color-mix(
+        in srgb,
+        var(--background-2) 20%,
+        transparent
+      );
+      mask: url("@/assets/graphics/swoosh-mask.svg") 0 0 / 100% 100% no-repeat;
+    }
+
+    .hero_layout {
+      position: relative;
+      display: grid;
+      gap: var(--space-5);
+      padding-top: calc(var(--nav-height) + var(--space-3));
+      @media (width >= 64rem) {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.32fr);
+        align-items: center;
+        gap: var(--space-5);
+        /* With the ticker below it, the hero fills one screen. */
+        min-height: min(calc(100svh - 5rem), 56rem);
+        padding-top: calc(var(--nav-height) + var(--space-6));
+      }
     }
 
     .hero_content {
       display: flex;
       flex-direction: column;
-      align-items: center;
-      gap: var(--space-6);
-      max-width: 65rem;
-      text-align: center;
+      gap: var(--space-4);
       & > * {
         margin-block: 0;
+      }
+      @media (width >= 64rem) {
+        gap: var(--space-5);
+        padding-bottom: var(--space-8);
+      }
+    }
+
+    .hero_title {
+      font-size: clamp(2.25rem, 1.1rem + 3.35vw, 4.25rem);
+      & strong {
+        display: block;
+      }
+    }
+
+    /* An artboard: everything inside is sized from its width. */
+    .hero_stage {
+      position: relative;
+      container-type: inline-size;
+      justify-self: center;
+      width: 100%;
+      max-width: 36rem;
+      aspect-ratio: 700 / 640;
+      @media (width >= 64rem) {
+        align-self: end;
+        justify-self: end;
+        width: min(100%, (100svh - 12rem) * 1.09);
+        max-width: 48rem;
+      }
+    }
+
+    .hero_teacher {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 66.3cqw;
+      & img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+    }
+
+    /* One unit is one pixel of the real app, which is 390 wide. */
+    .hero_phone {
+      --_u: 0.1062cqw;
+      position: absolute;
+      top: 15.5cqw;
+      bottom: 0;
+      left: 50.5cqw;
+      width: calc(var(--_u) * 414);
+      padding: calc(var(--_u) * 12) calc(var(--_u) * 12) 0;
+      border-radius: calc(var(--_u) * 62) calc(var(--_u) * 62) 0 0;
+      background-color: var(--dark-900);
+      box-shadow: var(--shadow-main);
+    }
+
+    .hero_screen {
+      height: 100%;
+      overflow: clip;
+      border-radius: calc(var(--_u) * 50) calc(var(--_u) * 50) 0 0;
+      font-size: calc(var(--_u) * 16);
+      line-height: var(--line-height-large);
+      & p {
+        margin: 0;
+      }
+    }
+
+    .hero_app-top {
+      padding: calc(var(--_u) * 14) calc(var(--_u) * 18) calc(var(--_u) * 22);
+    }
+
+    .hero_app-status {
+      position: relative;
+      display: flex;
+      padding-left: calc(var(--_u) * 18);
+      font-weight: var(--primary-bold);
+    }
+
+    .hero_app-island {
+      position: absolute;
+      left: 50%;
+      top: calc(var(--_u) * -4);
+      translate: -50% 0;
+      width: calc(var(--_u) * 112);
+      height: calc(var(--_u) * 30);
+      border-radius: var(--radius-round);
+      background-color: var(--dark-900);
+    }
+
+    .hero_app-school {
+      display: flex;
+      align-items: center;
+      gap: calc(var(--_u) * 10);
+      margin-block: calc(var(--_u) * 22) calc(var(--_u) * 14);
+      font-size: calc(var(--_u) * 18);
+      font-weight: var(--primary-medium);
+    }
+
+    .hero_app-title {
+      font-family: var(--heading-family);
+      font-size: calc(var(--_u) * 36);
+      font-weight: var(--heading-bold);
+      line-height: var(--line-height-medium);
+      letter-spacing: var(--letter-spacing-tight);
+      & span {
+        display: block;
+        color: var(--heading-accent);
+      }
+    }
+
+    .hero_app-main {
+      display: grid;
+      gap: calc(var(--_u) * 14);
+      padding: calc(var(--_u) * 24) calc(var(--_u) * 18);
+    }
+
+    .hero_app-heading {
+      font-family: var(--heading-family);
+      font-size: calc(var(--_u) * 24);
+      font-weight: var(--heading-bold);
+    }
+
+    .hero_app-tiles {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: calc(var(--_u) * 10);
+      margin-bottom: calc(var(--_u) * 10);
+    }
+
+    .hero_app-tile {
+      padding: calc(var(--_u) * 16);
+      border-radius: calc(var(--_u) * 16);
+      font-size: calc(var(--_u) * 18);
+      font-weight: var(--primary-medium);
+      & span {
+        display: block;
+        margin-bottom: calc(var(--_u) * 6);
+        font-family: var(--heading-family);
+        font-size: calc(var(--_u) * 48);
+        font-weight: var(--heading-bold);
+        line-height: var(--line-height-small);
+      }
+      &.theme-dark span {
+        color: var(--heading-accent);
+      }
+    }
+
+    .hero_app-list {
+      border-radius: calc(var(--_u) * 16);
+    }
+
+    .hero_app-row {
+      display: flex;
+      align-items: center;
+      gap: calc(var(--_u) * 10);
+      padding: calc(var(--_u) * 13) calc(var(--_u) * 14);
+      &:not(:last-child) {
+        border-bottom: var(--border-width-thin) solid var(--background-3);
+      }
+    }
+
+    .hero_app-time {
+      flex: none;
+      width: calc(var(--_u) * 68);
+      font-family: var(--heading-family);
+      font-size: calc(var(--_u) * 18);
+      font-weight: var(--heading-bold);
+    }
+
+    .hero_app-lesson {
+      flex-grow: 1;
+      font-size: calc(var(--_u) * 18);
+      font-weight: var(--primary-medium);
+      & small {
+        display: block;
+        font-size: calc(var(--_u) * 14);
+        font-weight: var(--primary-regular);
+      }
+    }
+
+    .hero_app-badge {
+      padding: 0.3em 0.75em;
+      border-radius: var(--radius-round);
+      font-size: calc(var(--_u) * 13);
+      font-weight: var(--primary-medium);
+      white-space: nowrap;
+    }
+
+    .hero_callouts {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .hero_callout {
+      --_delay: 300ms;
+      position: absolute;
+      display: flex;
+      align-items: center;
+      gap: 0.65em;
+      padding: 0.65em 1.1em 0.65em 0.7em;
+      border-radius: var(--radius-main);
+      box-shadow: var(--shadow-main);
+      font-size: clamp(0.8125rem, 2.35cqw, 1.0625rem);
+      line-height: var(--line-height-large);
+      white-space: nowrap;
+      animation: hero-callout 700ms var(--stack-ease) var(--_delay) backwards;
+      @media (prefers-reduced-motion: reduce) {
+        animation: none;
+      }
+      &.full {
+        top: 4%;
+        left: 0;
+        @media (width >= 64rem) {
+          top: 12%;
+          left: 3cqw;
+        }
+      }
+      &.paid {
+        --_delay: 550ms;
+        bottom: 16%;
+        left: -2cqw;
+        @media (width >= 64rem) {
+          bottom: 12%;
+          left: 17cqw;
+        }
+      }
+      &.safe {
+        --_delay: 800ms;
+        right: -2cqw;
+        bottom: 5%;
+        @media (width >= 64rem) {
+          right: -4cqw;
+        }
+      }
+    }
+
+    @keyframes hero-callout {
+      from {
+        opacity: 0;
+        transform: translateY(1.5rem) scale(0.92);
+      }
+    }
+
+    .hero_callout-icon {
+      display: grid;
+      place-items: center;
+      flex: none;
+      width: 2.6em;
+      height: 2.6em;
+      border-radius: var(--radius-round);
+      & svg {
+        width: 1.35em;
+      }
+    }
+
+    .hero_callout-title {
+      display: block;
+      font-family: var(--heading-family);
+      font-size: 1.15em;
+      font-weight: var(--heading-bold);
+    }
+
+    /* The smallest phones have room for the benefit only. */
+    .hero_callout-text {
+      @container (width < 19.5rem) {
+        display: none;
       }
     }
   }
