@@ -1,0 +1,133 @@
+---
+import Button from "@/components/Button.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+}
+
+const { render = true } = Astro.props;
+---
+
+{render && (
+  <section
+    class="cookie_wrap theme-light"
+    aria-labelledby="cookie-title"
+    tabindex="-1"
+    data-cookie-banner
+    hidden
+  >
+    <h2 class="cookie_title text-style-h6" id="cookie-title">
+      Can we count your visit?
+    </h2>
+    <Paragraph variant="small">
+      We'd like to use Google Analytics cookies to see which pages are useful,
+      so we can improve them. They stay off unless you accept. Read more in our{" "}
+      <a href="/privacy/#cookies">privacy policy</a>.
+    </Paragraph>
+    <p class="cookie_status text-style-small" data-cookie-status hidden></p>
+    {/* Both answers look the same on purpose: saying no has to be as easy as yes. */}
+    <div class="cookie_buttons">
+      <Button element="button" data-cookie-choice="rejected">
+        Reject
+      </Button>
+      <Button element="button" data-cookie-choice="accepted">
+        Accept
+      </Button>
+    </div>
+  </section>
+)}
+
+<script>
+  import {
+    deleteAnalyticsCookies,
+    getChoice,
+    saveChoice,
+    startAnalytics,
+  } from "@/utils/consent.ts";
+
+  const banner = document.querySelector<HTMLElement>("[data-cookie-banner]");
+  const status = document.querySelector<HTMLElement>("[data-cookie-status]");
+  const choice = getChoice();
+  let opener: HTMLElement | null = null;
+
+  if (choice === "accepted") startAnalytics();
+  else deleteAnalyticsCookies();
+
+  if (banner && status) {
+    banner.hidden = choice !== null;
+
+    for (const button of banner.querySelectorAll<HTMLElement>(
+      "[data-cookie-choice]",
+    )) {
+      button.addEventListener("click", () => {
+        banner.hidden = true;
+        opener?.focus();
+        saveChoice(
+          button.dataset.cookieChoice === "accepted" ? "accepted" : "rejected",
+        );
+      });
+    }
+
+    // "Cookie settings" links, in the footer and the privacy policy.
+    for (const link of document.querySelectorAll<HTMLElement>(
+      "[data-cookie-settings]",
+    )) {
+      link.addEventListener("click", () => {
+        const current = getChoice();
+        opener = link;
+        status.hidden = current === null;
+        status.textContent = `You've ${current} them at the moment.`;
+        banner.hidden = false;
+        banner.focus();
+      });
+    }
+  }
+</script>
+
+<style is:global>
+  @layer components {
+    .cookie_wrap {
+      position: fixed;
+      z-index: 90;
+      bottom: var(--space-4);
+      left: var(--space-4);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+      width: min(26rem, 100vw - 2 * var(--space-4));
+      max-height: calc(100dvh - 2 * var(--space-4));
+      padding: var(--space-5);
+      overflow-y: auto;
+      border-radius: var(--radius-main);
+      box-shadow: 0 0.5rem 2.5rem rgb(0 0 0 / 0.3);
+      /* On the right, clear of the hero's buttons. */
+      @media (width >= 48rem) {
+        right: var(--space-4);
+        left: auto;
+      }
+      &[hidden] {
+        display: none;
+      }
+      & > * {
+        margin-block: 0;
+      }
+    }
+
+    .cookie_buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-3);
+    }
+
+    .cookie_settings {
+      padding: 0;
+      border: 0;
+      background: none;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+    }
+  }
+</style>
