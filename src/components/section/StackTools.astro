@@ -246,8 +246,8 @@ const total = pad(tools.length);
       align-items: center;
       /* Wider than the usual 64rem, so the card has room for its two halves. */
       @media (width >= 75rem) {
-        grid-template-columns: minmax(0, 30rem) minmax(0, 1fr);
-        gap: var(--space-6);
+        grid-template-columns: minmax(0, 27rem) minmax(0, 1fr);
+        gap: clamp(4.5rem, 6.5vw, 6rem);
       }
     }
 
