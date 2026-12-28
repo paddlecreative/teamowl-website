@@ -16,9 +16,10 @@ export const CONTACT_EMAIL = "hello@teamowl.co.uk";
 export const COMPANY_NAME = "Wise Old Owls Ltd";
 /**
  * Google Search Console code: the `content` value from Google's "HTML tag"
- * option. While empty, no tag is added.
+ * option. Keep it here: Google rechecks it. While empty, no tag is added.
  */
-export const GOOGLE_SITE_VERIFICATION = "";
+export const GOOGLE_SITE_VERIFICATION =
+  "OF2ROyOkY-__nm4801R_SF5fnQz0fNkAu8bzJrOL3_I";
 /** Where links go while their own page doesn't exist yet. See `src/utils/links.ts`. */
 export const EARLY_ACCESS_URL = "/early-access/";
 /** Where every "Try for free" button lands. Point this at the app's sign-up page once the app is open. */
