@@ -5,7 +5,7 @@ import Img from "@/components/media/Img.astro";
 import Paragraph from "@/components/typography/Paragraph.astro";
 import ButtonWrapper from "@/components/wrapper/ButtonWrapper.astro";
 import Section from "@/components/wrapper/Section.astro";
-import teacher from "@/assets/images/hero-teacher-high-five.png";
+import highFive from "@/assets/images/hero-high-five.jpg";
 import mark from "@/assets/logo/mark.svg";
 import { SIGN_UP_URL } from "@/consts.ts";
 
@@ -16,52 +16,18 @@ interface Props {
 
 const { render = true } = Astro.props;
 
-const lessons = [
-  {
-    time: "4pm",
-    level: "Stage 1",
-    teacher: "Priya",
-    status: "Done",
-    tone: "brand",
-  },
-  {
-    time: "4:30pm",
-    level: "Stage 2",
-    teacher: "Priya",
-    status: "5 of 8 marked",
-    tone: "accent",
-  },
-  {
-    time: "5pm",
-    level: "Stage 3",
-    teacher: "Tom",
-    status: "0 of 8 marked",
-    tone: "smoke",
-  },
-  {
-    time: "5:30pm",
-    level: "Stage 4",
-    teacher: "Tom",
-    status: "0 of 6 marked",
-    tone: "smoke",
-  },
-];
-
 const callouts = [
   {
-    name: "full",
     title: "Classes full",
     text: "No empty places",
     icon: "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75",
   },
   {
-    name: "paid",
     title: "Fees paid",
     text: "No chasing parents",
     icon: "M18 7c0-5.33-8-5.33-8 0M10 7v14M6 21h12M6 13h10",
   },
   {
-    name: "safe",
     title: "Safety sorted",
     text: "No lost paperwork",
     icon: "M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1zM9 12l2 2 4-4",
@@ -72,7 +38,7 @@ const callouts = [
 {render && (
   <div class="hero_wrap theme-brand">
     <div class="hero_frame">
-      <Section theme="accent" paddingTop="none" paddingBottom="none">
+      <Section theme="dark" paddingTop="none" paddingBottom="none">
         <div class="hero_layout">
           <div class="hero_content">
             <h1 class="hero_title text-style-h1 heading-accent">
@@ -84,7 +50,9 @@ const callouts = [
               swim schools, in one simple app.
             </Paragraph>
             <ButtonWrapper>
-              <Button href={SIGN_UP_URL}>Try for free</Button>
+              <Button href={SIGN_UP_URL} emphasis="highlight">
+                Try for free
+              </Button>
               <Button href="#getting-started" emphasis="secondary">
                 See how it works
               </Button>
@@ -94,14 +62,12 @@ const callouts = [
             </Paragraph>
           </div>
           <div class="hero_stage">
-            <div class="hero_swoosh" aria-hidden="true"></div>
-            <div class="hero_teacher">
+            <div class="hero_photo">
               <Img
-                src={teacher}
-                alt="A smiling swim teacher high fives a young swimmer over the TeamOwl app."
+                src={highFive}
+                alt="A smiling swim teacher and a young swimmer high five by the pool."
                 variant="constrained"
-                sizes="(min-width: 64rem) 32rem, 75vw"
-                transparent={true}
+                sizes="(min-width: 64rem) 54rem, 100vw"
                 loading="eager"
                 fetchPriority="high"
               />
@@ -133,42 +99,28 @@ const callouts = [
                       new message
                     </div>
                   </div>
-                  <p class="hero_app-heading">Today</p>
-                  <div class="hero_app-list theme-light">
-                    {lessons.map((lesson) => (
-                      <div class="hero_app-row">
-                        <span class="hero_app-time">{lesson.time}</span>
-                        <span class="hero_app-lesson">
-                          {lesson.level}
-                          <small>{lesson.teacher}</small>
-                        </span>
-                        <span class={`hero_app-badge theme-${lesson.tone}`}>
-                          {lesson.status}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
                 </div>
               </div>
             </div>
             <ul class="hero_callouts">
-              {callouts.map((callout) => (
-                <li class={`hero_callout theme-light ${callout.name}`}>
-                  <span class="hero_callout-icon theme-brand">
-                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                      <path
-                        d={callout.icon}
-                        stroke="currentColor"
-                        stroke-width="2.25"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                      />
-                    </svg>
-                  </span>
-                  <span>
-                    <strong class="hero_callout-title">{callout.title}</strong>
-                    <span class="hero_callout-text">{callout.text}</span>
-                  </span>
+              {callouts.map((callout, index) => (
+                <li class="hero_callout theme-light" style={`--_i: ${index}`}>
+                  <svg
+                    class="hero_callout-icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d={callout.icon}
+                      stroke="currentColor"
+                      stroke-width="2.25"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                  <strong class="hero_callout-title">{callout.title}</strong>
+                  <span>{callout.text}</span>
                 </li>
               ))}
             </ul>
@@ -238,32 +190,22 @@ const callouts = [
       );
     }
 
-    .hero_swoosh {
-      position: absolute;
-      bottom: -34cqw;
-      left: -14cqw;
-      width: 135cqw;
-      aspect-ratio: 580 / 539;
-      background-color: color-mix(
-        in srgb,
-        var(--background-2) 20%,
-        transparent
-      );
-      mask: url("@/assets/graphics/swoosh-mask.svg") 0 0 / 100% 100% no-repeat;
-    }
-
     .hero_layout {
       position: relative;
       display: grid;
       gap: var(--space-5);
-      padding-top: calc(var(--nav-height) + var(--space-3));
+      padding-block: calc(var(--nav-height) + var(--space-3)) var(--space-5);
       @media (width >= 64rem) {
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1.32fr);
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
         align-items: center;
         gap: var(--space-5);
         /* With the ticker below it, the hero fills one screen. */
         min-height: min(calc(100svh - 5rem), 56rem);
+        padding-bottom: 0;
         padding-top: calc(var(--nav-height) + var(--space-6));
+      }
+      @media (width >= 80rem) {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
       }
     }
 
@@ -293,40 +235,53 @@ const callouts = [
       container-type: inline-size;
       justify-self: center;
       width: 100%;
-      max-width: 36rem;
-      aspect-ratio: 700 / 640;
+      max-width: 40rem;
+      aspect-ratio: 1.12;
+      overflow: clip;
+      border-radius: var(--radius-large);
       @media (width >= 64rem) {
-        align-self: end;
         justify-self: end;
-        width: min(100%, (100svh - 12rem) * 1.09);
-        max-width: 48rem;
+        width: min(100%, (100svh - 13rem) * 1.17);
+        max-width: 54rem;
+        aspect-ratio: 1.17;
       }
     }
 
-    .hero_teacher {
+    .hero_photo {
       position: absolute;
-      bottom: 0;
-      left: 0;
-      width: 66.3cqw;
+      inset: 0;
       & img {
         display: block;
         width: 100%;
-        height: auto;
+        height: 100%;
+        object-fit: cover;
       }
     }
 
-    /* One unit is one pixel of the real app, which is 390 wide. */
+    /* Sits under the high five, so both faces stay in view on either side.
+       One unit is one pixel of the real app, which is 390 wide. */
     .hero_phone {
-      --_u: 0.1062cqw;
+      --_u: 0.135cqw;
       position: absolute;
-      top: 15.5cqw;
+      top: 26cqw;
+      @container (width < 20rem) {
+        top: 17cqw;
+      }
       bottom: 0;
-      left: 50.5cqw;
+      left: 52cqw;
+      translate: -50% 0;
       width: calc(var(--_u) * 414);
       padding: calc(var(--_u) * 12) calc(var(--_u) * 12) 0;
       border-radius: calc(var(--_u) * 62) calc(var(--_u) * 62) 0 0;
       background-color: var(--dark-900);
-      box-shadow: var(--shadow-main);
+      box-shadow:
+        inset 0 0 0 calc(var(--_u) * 2)
+          color-mix(in srgb, var(--light-100) 35%, transparent),
+        0 0 6cqw color-mix(in srgb, var(--dark-900) 45%, transparent);
+      @container (width >= 36rem) {
+        --_u: 0.106cqw;
+        top: 21cqw;
+      }
     }
 
     .hero_screen {
@@ -384,9 +339,13 @@ const callouts = [
     }
 
     .hero_app-main {
-      display: grid;
-      gap: calc(var(--_u) * 14);
-      padding: calc(var(--_u) * 24) calc(var(--_u) * 18);
+      /* Small screens go straight from the greeting to the callouts. */
+      display: none;
+      @container (width >= 36rem) {
+        display: grid;
+      }
+      gap: calc(var(--_u) * 10);
+      padding: calc(var(--_u) * 18) calc(var(--_u) * 18);
     }
 
     .hero_app-heading {
@@ -403,15 +362,14 @@ const callouts = [
     }
 
     .hero_app-tile {
-      padding: calc(var(--_u) * 16);
+      padding: calc(var(--_u) * 12) calc(var(--_u) * 14);
       border-radius: calc(var(--_u) * 16);
-      font-size: calc(var(--_u) * 18);
+      font-size: calc(var(--_u) * 17);
       font-weight: var(--primary-medium);
       & span {
         display: block;
-        margin-bottom: calc(var(--_u) * 6);
         font-family: var(--heading-family);
-        font-size: calc(var(--_u) * 48);
+        font-size: calc(var(--_u) * 40);
         font-weight: var(--heading-bold);
         line-height: var(--line-height-small);
       }
@@ -420,127 +378,60 @@ const callouts = [
       }
     }
 
-    .hero_app-list {
-      border-radius: calc(var(--_u) * 16);
-    }
-
-    .hero_app-row {
-      display: flex;
-      align-items: center;
-      gap: calc(var(--_u) * 10);
-      padding: calc(var(--_u) * 13) calc(var(--_u) * 14);
-      &:not(:last-child) {
-        border-bottom: var(--border-width-thin) solid var(--background-3);
-      }
-    }
-
-    .hero_app-time {
-      flex: none;
-      width: calc(var(--_u) * 68);
-      font-family: var(--heading-family);
-      font-size: calc(var(--_u) * 18);
-      font-weight: var(--heading-bold);
-    }
-
-    .hero_app-lesson {
-      flex-grow: 1;
-      font-size: calc(var(--_u) * 18);
-      font-weight: var(--primary-medium);
-      & small {
-        display: block;
-        font-size: calc(var(--_u) * 14);
-        font-weight: var(--primary-regular);
-      }
-    }
-
-    .hero_app-badge {
-      padding: 0.3em 0.75em;
-      border-radius: var(--radius-round);
-      font-size: calc(var(--_u) * 13);
-      font-weight: var(--primary-medium);
-      white-space: nowrap;
-    }
-
+    /* The callouts are cards from the app that spill over the phone's edges. */
     .hero_callouts {
+      position: absolute;
+      bottom: 3.5cqw;
+      @container (width >= 36rem) {
+        bottom: 5.5cqw;
+      }
+      left: 52cqw;
+      translate: -50% 0;
+      display: grid;
+      gap: 0.45em;
+      width: max(55cqw, 15.5rem);
       margin: 0;
       padding: 0;
       list-style: none;
+      font-size: clamp(0.75rem, 1.95cqw, 1rem);
+      line-height: var(--line-height-large);
     }
 
     .hero_callout {
-      --_delay: 300ms;
-      position: absolute;
       display: flex;
       align-items: center;
       gap: 0.65em;
-      padding: 0.65em 1.1em 0.65em 0.7em;
-      border-radius: var(--radius-main);
+      padding: 0.55em 1em;
+      @container (width >= 36rem) {
+        padding-block: 0.85em;
+      }
+      border-radius: var(--radius-small);
       box-shadow: var(--shadow-main);
-      font-size: clamp(0.8125rem, 2.35cqw, 1.0625rem);
-      line-height: var(--line-height-large);
-      white-space: nowrap;
-      animation: hero-callout 700ms var(--stack-ease) var(--_delay) backwards;
+      animation: hero-callout 700ms var(--stack-ease)
+        calc(300ms + var(--_i) * 180ms) backwards;
       @media (prefers-reduced-motion: reduce) {
         animation: none;
-      }
-      &.full {
-        top: 4%;
-        left: 0;
-        @media (width >= 64rem) {
-          top: 12%;
-          left: 3cqw;
-        }
-      }
-      &.paid {
-        --_delay: 550ms;
-        bottom: 16%;
-        left: -2cqw;
-        @media (width >= 64rem) {
-          bottom: 12%;
-          left: 17cqw;
-        }
-      }
-      &.safe {
-        --_delay: 800ms;
-        right: -2cqw;
-        bottom: 5%;
-        @media (width >= 64rem) {
-          right: -4cqw;
-        }
       }
     }
 
     @keyframes hero-callout {
       from {
         opacity: 0;
-        transform: translateY(1.5rem) scale(0.92);
+        transform: translateY(1rem) scale(0.8);
       }
     }
 
     .hero_callout-icon {
-      display: grid;
-      place-items: center;
       flex: none;
-      width: 2.6em;
-      height: 2.6em;
-      border-radius: var(--radius-round);
-      & svg {
-        width: 1.35em;
-      }
+      width: 1.4em;
+      color: var(--heading-accent);
     }
 
     .hero_callout-title {
-      display: block;
+      flex-grow: 1;
       font-family: var(--heading-family);
-      font-size: 1.15em;
+      font-size: 1.1em;
       font-weight: var(--heading-bold);
-    }
-
-    /* The smallest phones have room for the benefit only. */
-    .hero_callout-text {
-      @container (width < 19.5rem) {
-        display: none;
-      }
     }
   }
 </style>

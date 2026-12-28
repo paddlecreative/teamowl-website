@@ -91,16 +91,17 @@ the end of the page comes into view. Off for reduced motion.
 ### 01 Hero: the app, with callouts
 
 Redesigned on 28 December 2026 at Matt's request, so it no longer matches Figma.
-The headline, text and buttons are the same. They now sit on the left, on Indigo
-with a tone-on-tone owl shape. On the right a teacher high fives a young swimmer
-over a phone showing the app. The photo is F1 in the Figma photo library, cut out
-as in guidelines page 46, and is not used elsewhere on the page.
+The headline, text and buttons are the same. They sit on the left, on Prussian. On
+the right is one uncut photo of a teacher and a young swimmer sharing a high five,
+with the app on a phone between them. The photo is F1 in the Figma photo library and
+is not used elsewhere on the page. Keep both faces clear of the phone.
 
-The phone shows the real Today screen, drawn in code from the app's own layout with
-made-up names. Update it if that screen changes. The three callouts match the three
+The top of the phone follows the app's real Today screen, drawn in code with made-up
+names. Update it if that screen changes. The three callouts are plain white rows that
+spill over the phone's edges, so they read as part of the app. They match the three
 promises in the headline: full, paid and safe. Each one gives the benefit, then the
-problem that goes away. Keep them clear of the teacher's face. They pop in once, and
-hold still for reduced motion. The hero and the ticker fit one screen on desktop.
+problem that goes away. Lime stays off them, so the button stands out. They pop in
+once, and hold still for reduced motion.
 Built in `src/components/section/HeroHome.astro`.
 
 ### Hero: scroll effect
