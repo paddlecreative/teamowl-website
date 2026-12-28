@@ -5,7 +5,7 @@ import Img from "@/components/media/Img.astro";
 import Paragraph from "@/components/typography/Paragraph.astro";
 import ButtonWrapper from "@/components/wrapper/ButtonWrapper.astro";
 import Section from "@/components/wrapper/Section.astro";
-import lesson from "@/assets/images/hero-first-lesson.jpg";
+import swimmers from "@/assets/images/hero-swimmers-laughing.jpg";
 import mark from "@/assets/logo/mark.svg";
 import { SIGN_UP_URL } from "@/consts.ts";
 
@@ -122,8 +122,8 @@ const stroke = {
           <div class="hero_stage">
             <div class="hero_photo">
               <Img
-                src={lesson}
-                alt="A teacher steadies a young swimmer on a float from the side of the pool."
+                src={swimmers}
+                alt="Young swimmers in caps and towels laugh together after a lesson."
                 variant="constrained"
                 sizes="(min-width: 64rem) 46rem, 100vw"
                 loading="eager"
@@ -341,7 +341,7 @@ const stroke = {
         width: 100%;
         height: 100%;
         object-fit: cover;
-        object-position: 80% 50%;
+        object-position: 100% 50%;
       }
     }
 
@@ -588,7 +588,7 @@ const stroke = {
       line-height: var(--line-height-medium);
       letter-spacing: var(--letter-spacing-tight);
       &.full {
-        top: 31%;
+        top: 9%;
         left: 45cqw;
       }
       &.paid {

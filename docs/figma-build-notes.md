@@ -92,9 +92,10 @@ the end of the page comes into view. Off for reduced motion.
 
 Redesigned on 28 December 2026 at Matt's request, so it no longer matches Figma.
 The headline, text and buttons are the same. They sit on the left, on Prussian. On
-the right is one photo of a teacher helping a young swimmer, with a phone in front.
-The photo is S9 in the Figma photo library, chosen because it looks natural rather
-than posed, and is not used elsewhere on the page. Keep both faces clear of the phone.
+the right is one bright photo of young swimmers laughing, with a phone in front. The
+photo is S4 in the Figma photo library, chosen because it looks natural and happy
+rather than posed or dark, and is not used elsewhere on the page. Keep the faces on
+the right clear of the phone and the callouts.
 
 The phone shows the app's real Today screen in full, drawn in code from the app's own
 layout and icons, with made-up names. Update it if that screen changes. It stands
