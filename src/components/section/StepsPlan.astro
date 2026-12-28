@@ -1,8 +1,12 @@
 ---
 import Button from "@/components/Button.astro";
+import Img from "@/components/media/Img.astro";
 import Heading from "@/components/typography/Heading.astro";
 import Paragraph from "@/components/typography/Paragraph.astro";
 import Section from "@/components/wrapper/Section.astro";
+import teacherAndHandsUp from "@/assets/images/steps-teacher-and-hands-up.jpg";
+import teacherBesideSwimmer from "@/assets/images/steps-teacher-beside-swimmer.jpg";
+import swimmerArmsUp from "@/assets/images/steps-swimmer-arms-up.jpg";
 import { SIGN_UP_URL } from "@/consts.ts";
 
 interface Props {
@@ -16,82 +20,260 @@ const steps = [
   {
     title: "Try it free",
     text: "Sign up in two minutes. No setup fee.",
-    theme: "brand",
+    photo: teacherAndHandsUp,
+    alt: "A smiling swim teacher kneels to talk to a row of children, one with a hand up.",
+    position: "100% 50%",
+    note: "Riverside Swim School",
+    done: ["Account ready"],
   },
   {
     title: "We move you across",
     text: "Send us your spreadsheet. We set up your classes, swimmers and pools with you.",
-    theme: "brand",
+    photo: teacherBesideSwimmer,
+    alt: "A swim teacher in the water beside a grinning child in yellow goggles.",
+    position: "76% 50%",
+    note: "Your spreadsheet",
+    done: ["Classes", "Swimmers", "Pools"],
   },
   {
     title: "Run everything from one place",
     text: "Bookings, payments, cover and paperwork, sorted.",
-    theme: "accent",
+    photo: swimmerArmsUp,
+    alt: "A young swimmer grins at the side of the pool with both arms in the air.",
+    position: "82% 50%",
+    note: "Saturday morning",
+    done: ["Booked", "Paid", "Covered"],
   },
 ];
 ---
 
-<Section render={render} theme="smoke" align="center" id="getting-started">
-  <Heading variant="h3" class="heading-accent alignment-center">
-    <strong>Getting started</strong>
-    <br />
-    is simple.
-  </Heading>
-  <ol class="steps_list">
-    {steps.map((step, index) => (
-      <li class="steps_card theme-light">
-        <span
-          class:list={["steps_number", `theme-${step.theme}`]}
-          aria-hidden="true"
-        >
-          {index + 1}
-        </span>
-        <Heading tag="h3" variant="h6">
-          {step.title}
-        </Heading>
-        <Paragraph variant="small" class="color-faded">
-          {step.text}
-        </Paragraph>
-      </li>
-    ))}
-  </ol>
-  <Button href={SIGN_UP_URL}>Try for free</Button>
+<Section render={render} theme="smoke" id="getting-started">
+  <div class="steps_wrap" data-steps>
+    <Heading class="heading-accent">
+      <strong>Getting started</strong>
+      <br />
+      is simple.
+    </Heading>
+    <ol class="steps_list">
+      {steps.map((step, index) => (
+        <li class="steps_item" style={`--_index: ${index}`}>
+          <div class="steps_photo">
+            <Img
+              src={step.photo}
+              alt={step.alt}
+              variant="constrained"
+              sizes="(min-width: 64rem) 40rem, 150vw"
+              position={step.position}
+              fill={true}
+            />
+            <div class="steps_note theme-light" aria-hidden="true">
+              <p class="steps_note_title">{step.note}</p>
+              <ul class="steps_note_list">
+                {step.done.map((item) => (
+                  <li class="steps_note_item theme-brand">
+                    <svg viewBox="0 0 12 10" fill="none">
+                      <path
+                        d="M1 5l3.5 3.5L11 1.5"
+                        stroke="currentColor"
+                        stroke-width="2"
+                      />
+                    </svg>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+          <div class="steps_marker" aria-hidden="true">
+            <span class="steps_number theme-accent">{index + 1}</span>
+          </div>
+          <div class="steps_content">
+            <Heading tag="h3" variant="h5">
+              {step.title}
+            </Heading>
+            <Paragraph class="color-faded">{step.text}</Paragraph>
+          </div>
+        </li>
+      ))}
+    </ol>
+    <div class="steps_action">
+      <Button href={SIGN_UP_URL}>Try for free</Button>
+    </div>
+  </div>
 </Section>
+
+<script>
+  const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  for (const root of document.querySelectorAll<HTMLElement>("[data-steps]")) {
+    if (motion.matches) break;
+    const items = root.querySelectorAll<HTMLElement>(".steps_item");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.classList.remove("waiting");
+          observer.unobserve(entry.target);
+        }
+      },
+      { threshold: 0.4 },
+    );
+    for (const item of items) {
+      // Steps already on screen or above it stay as they are.
+      if (item.getBoundingClientRect().top < window.innerHeight) continue;
+      item.classList.add("waiting");
+      observer.observe(item);
+    }
+  }
+</script>
 
 <style is:global>
   @layer components {
-    .steps_list {
+    .steps_wrap {
       display: grid;
-      gap: var(--site-gutter);
+      gap: var(--space-6);
       width: 100%;
+      & > * {
+        margin-block: 0;
+      }
       @media (width >= 64rem) {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: end;
       }
     }
 
-    .steps_card {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: var(--space-4);
-      padding: var(--space-5);
+    .steps_list {
+      display: grid;
+      gap: var(--space-7);
+      @media (width >= 64rem) {
+        grid-row: 2;
+        grid-column: 1 / -1;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: var(--site-gutter);
+      }
+    }
+
+    .steps_item {
+      --_delay: 0ms;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-3);
+      align-content: start;
+      min-width: 0;
+      @media (width >= 64rem) {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: var(--space-4);
+        --_delay: calc(var(--_index) * 250ms);
+      }
+    }
+
+    .steps_photo {
+      position: relative;
+      grid-column: 1 / -1;
+      container-type: inline-size;
+      aspect-ratio: 11 / 10;
       border-radius: var(--radius-main);
-      text-align: start;
+      overflow: clip;
+      @media (48rem <= width < 64rem) {
+        aspect-ratio: 16 / 9;
+      }
+    }
+
+    .steps_note {
+      position: absolute;
+      bottom: var(--space-2);
+      left: var(--space-2);
+      max-width: calc(100% - var(--space-2) * 2);
+      padding: var(--space-2) var(--space-3) var(--space-3);
+      border-radius: var(--radius-main);
+      box-shadow: var(--shadow-small);
+      line-height: var(--line-height-large);
+      transition: translate 700ms var(--stack-ease) var(--_delay);
+      .waiting & {
+        translate: 0 calc(100% + var(--space-4));
+      }
+    }
+
+    .steps_note_title {
+      font-size: var(--text-small);
+      font-weight: var(--primary-bold);
+    }
+
+    .steps_note_list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-1);
+      font-size: var(--text-caption);
+      margin-top: var(--space-2);
+      /* Keeps three ticks on one line, clear of the faces, on small photos. */
+      @container (width < 19rem) {
+        gap: 0.25rem;
+        font-size: 0.6875rem;
+      }
+    }
+
+    .steps_note_item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-1);
+      padding: 0.25em 0.6em;
+      border-radius: var(--radius-round);
+      font-weight: var(--primary-medium);
+      white-space: nowrap;
+      & svg {
+        flex: none;
+        width: 0.75em;
+      }
+    }
+
+    /* The line runs from this number to the next one, across the gap. */
+    .steps_marker {
+      position: relative;
+      @media (width >= 64rem) {
+        .steps_item:not(:last-child) &::before {
+          content: "";
+          position: absolute;
+          top: 50%;
+          left: 0;
+          width: calc(100% + var(--site-gutter));
+          height: var(--border-width);
+          background-color: var(--heading-accent);
+          transform-origin: left;
+          transition: scale 700ms var(--stack-ease) var(--_delay);
+        }
+        .steps_item.waiting:not(:last-child) &::before {
+          scale: 0 1;
+        }
+      }
+    }
+
+    .steps_number {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 3rem;
+      height: 3rem;
+      border-radius: var(--radius-round);
+      font-family: var(--heading-family);
+      font-size: var(--h6);
+      font-weight: var(--heading-bold);
+      line-height: var(--line-height-small);
+    }
+
+    .steps_content {
+      display: grid;
+      gap: var(--space-4);
+      align-content: start;
       & > * {
         margin-block: 0;
       }
     }
 
-    .steps_number {
-      display: grid;
-      place-items: center;
-      width: 4rem;
-      height: 4rem;
-      border-radius: var(--radius-round);
-      font-family: var(--heading-family);
-      font-size: var(--h5);
-      font-weight: var(--heading-bold);
-      line-height: var(--line-height-small);
+    .steps_action {
+      @media (width >= 64rem) {
+        grid-row: 1;
+        grid-column: 2;
+      }
     }
   }
 </style>
