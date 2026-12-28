@@ -22,8 +22,13 @@ export const COMPANY_NUMBER = "17561430";
  */
 export const GOOGLE_SITE_VERIFICATION =
   "OF2ROyOkY-__nm4801R_SF5fnQz0fNkAu8bzJrOL3_I";
-/** Google Tag Manager container. While empty, Tag Manager isn't loaded. */
+/** Its registered office. UK company websites have to show it, so it's on the privacy policy. */
+export const COMPANY_ADDRESS =
+  "8 Balmoral Court, Hemington, Derby, England, DE74 2PX";
+/** Google Tag Manager container. Loaded by `src/utils/consent.ts` once a visitor accepts cookies. */
 export const GTM_ID = "GTM-TB3693DT";
+/** Google Analytics stream. Its tag is set up in Tag Manager; this names its cookies. */
+export const GA4_ID = "G-0LFBTQ9QPJ";
 /** Where links go while their own page doesn't exist yet. See `src/utils/links.ts`. */
 export const EARLY_ACCESS_URL = "/early-access/";
 /** Where every "Try for free" button lands. Point this at the app's sign-up page once the app is open. */
