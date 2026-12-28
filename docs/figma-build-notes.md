@@ -93,8 +93,10 @@ On 28 December 2026 the photo was set to narrow by less than half as much as bef
 
 Changed after review on 28 December 2026, so it no longer matches Figma. One photo
 fills the width with rounded corners and the same space on every side. Reference:
-lassie.ai. The headline sits above the faces and the buttons below them. The photo
-is F9 in the Figma photo library and is not used elsewhere on the page.
+lassie.ai. The owl, headline and buttons sit together in the middle, with a Lime main
+button. The photo is blurred and darkened behind them and sharp at the edges. The
+section never fills more than one screen. The photo is A3 in the Figma photo library
+and is not used elsewhere on the page.
 Built in `src/components/section/CtaBillboard.astro`.
 
 ## Behavior notes from the build brief
