@@ -1,8 +1,12 @@
 ---
 import Button from "@/components/Button.astro";
+import Img from "@/components/media/Img.astro";
 import Heading from "@/components/typography/Heading.astro";
 import Paragraph from "@/components/typography/Paragraph.astro";
 import Section from "@/components/wrapper/Section.astro";
+import teacherAndClass from "@/assets/images/problem-teacher-and-class.jpg";
+import teacherFocused from "@/assets/images/problem-teacher-focused.jpg";
+import teacherTalking from "@/assets/images/problem-teacher-talking.jpg";
 
 interface Props {
   /** Set to `false` to omit the component. */
@@ -28,10 +32,9 @@ const problems = [
 
 /** The last cell of each row is the one that needs chasing. */
 const sheet = [
-  ["Ava", "Tue 4:30", "Check bank app"],
+  ["Ava", "Tue 4:30", "Bank app?"],
   ["Leo", "Tue 5:00", "On WhatsApp?"],
-  ["Isla", "Thu 4:30", "See other sheet"],
-  ["Noah", "Thu 5:00", "???"],
+  ["Isla", "Thu 4:30", "Other sheet"],
 ];
 
 const alerts = [
@@ -80,8 +83,9 @@ const files = [
       </div>
     </div>
 
-    {/* Drawn as other people's software on purpose: system font, plain greys
-        and no brand colours, so the mess never looks like TeamOwl. */}
+    {/* Real people from the brand photo library, with the problem on top. The
+        problem is drawn as other people's software on purpose: system font,
+        plain greys and no brand colours, so the mess never looks like TeamOwl. */}
     <div class="problem_stage">
       <div class="problem_top">
         <p class="problem_label">Without TeamOwl</p>
@@ -97,12 +101,19 @@ const files = [
       </div>
       <div class="problem_scenes" aria-hidden="true">
         <div class="problem_scene is-active">
+          <div class="problem_photo">
+            <Img
+              src={teacherAndClass}
+              alt=""
+              variant="constrained"
+              sizes="(width >= 64rem) 72rem, 60rem"
+              fill
+              position="90% 0%"
+            />
+          </div>
           <div class="mock_window">
             <p class="mock_bar">bookings_FINAL_v3.xlsx</p>
             <div class="mock_sheet">
-              {["", "A", "B", "C"].map((letter) => (
-                <span class="mock_axis">{letter}</span>
-              ))}
               <span class="mock_axis">1</span>
               {["Swimmer", "Class", "Paid?"].map((name) => (
                 <span class="mock_head">{name}</span>
@@ -120,17 +131,21 @@ const files = [
                 </Fragment>
               ))}
             </div>
-            <p class="mock_tabs">
-              <span>Bookings</span>
-              <span>Registers</span>
-              <span>Payments</span>
-            </p>
           </div>
         </div>
 
         <div class="problem_scene">
+          <div class="problem_photo">
+            <Img
+              src={teacherFocused}
+              alt=""
+              variant="constrained"
+              sizes="(width >= 64rem) 72rem, 60rem"
+              fill
+              position="60% 0%"
+            />
+          </div>
           <div class="mock_phone">
-            <p class="mock_day">Friday</p>
             <p class="mock_clock">23:47</p>
             {alerts.map(({ app, text }, i) => (
               <div class="mock_alert mock_pop" style={`--_i: ${i * 2}`}>
@@ -145,8 +160,17 @@ const files = [
         </div>
 
         <div class="problem_scene">
+          <div class="problem_photo">
+            <Img
+              src={teacherTalking}
+              alt=""
+              variant="constrained"
+              sizes="(width >= 64rem) 72rem, 60rem"
+              fill
+              position="75% 0%"
+            />
+          </div>
           <div class="mock_window">
-            <p class="mock_bar">Documents</p>
             <p class="mock_search">risk assessment</p>
             <div class="mock_files">
               {files.map(({ name, note }, i) => (
@@ -202,7 +226,7 @@ const files = [
       if (!list || list.clientWidth === width) return;
       width = list.clientWidth;
       list.style.removeProperty("--_copy");
-      const tallest = Math.max(...copies.map((copy) => copy.scrollHeight));
+      const tallest = Math.max(...copies.map((copy) => copy.offsetHeight));
       list.style.setProperty("--_copy", `${tallest}px`);
     };
 
@@ -256,7 +280,7 @@ const files = [
     --mock-shadow: 0 1rem 2.5rem #00000024;
     --mock-text: 0.8125rem;
     --mock-text-wide: 1rem;
-    --mock-clock: 3.5rem;
+    --mock-clock: 2.5rem;
     --mock-radius: 0.5rem;
     --mock-radius-page: 0.125rem;
   }
@@ -321,29 +345,24 @@ const files = [
       }
     }
 
+    /* One opens exactly as fast as the other closes, and both to the same
+       height, so the list never changes size. */
     .problem_more {
-      display: grid;
-      grid-template-rows: 1fr;
-      transition: grid-template-rows 400ms var(--open-ease);
+      height: var(--_copy, auto);
+      overflow: hidden;
+      transition:
+        height 400ms var(--open-ease),
+        visibility 400ms;
       .ready .problem_item:not(.is-active) & {
-        grid-template-rows: 0fr;
+        height: 0;
         visibility: hidden;
       }
     }
 
-    /* Every description takes the same room, so the page below never moves. */
     .problem_copy {
-      overflow: hidden;
       margin: 0;
+      padding-bottom: var(--space-4);
       text-box: normal;
-      &::after {
-        content: "";
-        display: block;
-        height: var(--space-4);
-      }
-      .problem_item.is-active & {
-        min-height: var(--_copy, 0);
-      }
     }
 
     .problem_time {
@@ -363,24 +382,23 @@ const files = [
 
     .problem_stage {
       position: relative;
-      display: flex;
-      flex-direction: column;
       min-width: 0;
-      height: 23rem;
+      height: 25rem;
       padding: var(--space-4);
       background-color: var(--mock-stage);
       border-radius: var(--radius-large);
       overflow: clip;
       @media (width >= 48rem) {
-        height: 30rem;
+        height: 32rem;
       }
     }
 
     .problem_top {
+      position: relative;
+      z-index: 1;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      min-height: 2.75rem;
     }
 
     .problem_label {
@@ -396,16 +414,14 @@ const files = [
 
     .problem_toggle {
       display: none;
+      background-color: var(--mock-paper);
+      border-radius: var(--radius-round);
       .motion & {
         display: block;
       }
     }
 
     .problem_scenes {
-      display: grid;
-      grid-template: minmax(0, 1fr) / minmax(0, 1fr);
-      flex: 1;
-      min-height: 0;
       color: var(--mock-ink);
       font-family: var(--mock-font);
       font-size: var(--mock-text);
@@ -420,12 +436,12 @@ const files = [
     }
 
     .problem_scene {
-      display: grid;
-      grid-area: 1 / 1;
-      grid-template-columns: minmax(0, 1fr);
-      place-items: center;
-      min-width: 0;
-      min-height: 0;
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: end;
+      justify-content: center;
+      padding: var(--space-4);
       opacity: 0;
       visibility: hidden;
       transition:
@@ -437,9 +453,15 @@ const files = [
       }
     }
 
+    .problem_photo {
+      position: absolute;
+      inset: 0;
+    }
+
     .mock_window {
+      position: relative;
       width: 100%;
-      max-width: 33rem;
+      max-width: 30rem;
       background-color: var(--mock-paper);
       border-radius: var(--mock-radius);
       box-shadow: var(--mock-shadow);
@@ -488,47 +510,25 @@ const files = [
       }
     }
 
-    .mock_tabs {
-      display: flex;
-      gap: var(--space-3);
-      padding: var(--space-1) var(--space-3);
-      background-color: var(--mock-chrome);
-      border-top: var(--border-width) solid var(--mock-line);
-      color: var(--mock-quiet);
-      font-size: 0.875em;
-      & > :first-child {
-        color: var(--mock-sheet);
-      }
-    }
-
     .mock_phone {
-      align-self: end;
+      position: relative;
       display: flex;
       flex-direction: column;
       gap: var(--space-2);
       width: 100%;
       max-width: 21rem;
-      height: calc(100% + var(--space-4) - var(--space-3));
       margin-bottom: calc(var(--space-4) * -1);
-      padding: var(--space-4) var(--space-2) 0;
+      padding: var(--space-3) var(--space-2) var(--space-4);
       background-color: var(--mock-night);
       border-radius: var(--radius-large) var(--radius-large) 0 0;
       box-shadow: var(--mock-shadow);
       color: var(--mock-paper);
-      @media (width >= 48rem) {
-        padding-top: var(--space-6);
-      }
-    }
-
-    .mock_day,
-    .mock_clock {
-      text-align: center;
     }
 
     .mock_clock {
-      margin-bottom: var(--space-2);
       font-size: var(--mock-clock);
-      line-height: var(--line-height-small);
+      line-height: var(--line-height-medium);
+      text-align: center;
     }
 
     .mock_alert {

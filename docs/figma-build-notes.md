@@ -25,6 +25,10 @@ The drawings must not look like TeamOwl. They use a system font and plain greys,
 with no brand colours, brand fonts or stickers, so the mess is clearly other
 tools. Built in `src/components/section/SplitProblem.astro`.
 
+Each drawing sits on a photo of real swim teachers, added on 28 December 2026 at
+Matt's request. The photos come from the Figma photo library and are not used
+elsewhere on the page. Keep the faces clear of the drawing and the label.
+
 ### 04 What you get: tool card slider
 
 > Slider: six tool cards (Bookings, Direct Debit, Teacher rota, Badges,
