@@ -4,6 +4,7 @@ import Sticker from "@/components/item/Sticker.astro";
 import ToolMockup from "@/components/item/ToolMockup.astro";
 import Heading from "@/components/typography/Heading.astro";
 import Paragraph from "@/components/typography/Paragraph.astro";
+import { pageHref } from "@/utils/links.ts";
 import Section from "@/components/wrapper/Section.astro";
 import type { Tool } from "@/data/home.ts";
 
@@ -68,7 +69,11 @@ const total = pad(tools.length);
             <Paragraph variant="large" maxWidth={32}>
               {tool.text}
             </Paragraph>
-            <a class="tools_link" href={tool.href} tabindex={index ? -1 : 0}>
+            <a
+              class="tools_link"
+              href={pageHref(tool.href)}
+              tabindex={index ? -1 : 0}
+            >
               Learn more
               <span class="sr-only">
                 about {`${tool.title} ${tool.titleAccent}`}
@@ -121,7 +126,7 @@ const total = pad(tools.length);
           data-tools-progress
         ></div>
       </div>
-      <Button href="/tools" emphasis="secondary">
+      <Button href={pageHref("/tools")} emphasis="secondary">
         See all tools
       </Button>
       <p class="sr-only" role="status" data-stack-status></p>

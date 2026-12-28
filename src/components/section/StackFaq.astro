@@ -2,6 +2,7 @@
 import Button from "@/components/Button.astro";
 import Heading from "@/components/typography/Heading.astro";
 import Section from "@/components/wrapper/Section.astro";
+import { pageHref } from "@/utils/links.ts";
 import type { Faq } from "@/data/home.ts";
 
 interface Props {
@@ -34,7 +35,11 @@ const total = String(faqs.length).padStart(2, "0");
           <Heading tag="h3">{faq.question}</Heading>
           <p class="faq_answer">{faq.answer}</p>
           {faq.link && (
-            <a class="faq_link" href={faq.link.href} tabindex={index ? -1 : 0}>
+            <a
+              class="faq_link"
+              href={pageHref(faq.link.href)}
+              tabindex={index ? -1 : 0}
+            >
               {faq.link.label}
             </a>
           )}
@@ -68,7 +73,7 @@ const total = String(faqs.length).padStart(2, "0");
       <br />
       We are happy to talk it through.
     </p>
-    <Button href="/contact" emphasis="secondary">
+    <Button href={pageHref("/contact")} emphasis="secondary">
       Contact us
     </Button>
   </div>

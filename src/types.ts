@@ -6,6 +6,8 @@ export interface SeoProps {
   description?: string;
   /** Social image. Defaults to `/og-image.jpg`. */
   image?: string;
+  /** Alt text for the social image. */
+  imageAlt?: string;
   /** Open Graph type. */
   type?: "website" | "article";
   /** Override `NOINDEX_ROUTES` for this page's robots tag. */
@@ -29,7 +31,7 @@ export interface SeoProps {
   /**
    * Advanced override for the extra information search engines read about the
    * page. Leave it out to use the automatic version. An object adds to or
-   * replaces parts of it, an array replaces it, and `false` turns it off.
+   * replaces parts of it, an array adds more items beside it, and `false` turns it off.
    * Skipped on noindex pages.
    */
   schema?: Record<string, unknown> | Record<string, unknown>[] | false;
