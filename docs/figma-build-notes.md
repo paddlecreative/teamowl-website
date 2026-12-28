@@ -92,16 +92,14 @@ the end of the page comes into view. Off for reduced motion.
 
 Redesigned on 28 December 2026 at Matt's request, so it no longer matches Figma.
 The headline, text and buttons are the same. They sit on the left, on Prussian. On
-the right is one uncut photo of a teacher and a young swimmer sharing a high five,
-with the app on a phone between them. The photo is F1 in the Figma photo library and
-is not used elsewhere on the page. Keep both faces clear of the phone.
+the right is one photo of a teacher helping a young swimmer, with a phone in front.
+The photo is S9 in the Figma photo library, chosen because it looks natural rather
+than posed, and is not used elsewhere on the page. Keep both faces clear of the phone.
 
-The top of the phone follows the app's real Today screen, drawn in code with made-up
-names. Update it if that screen changes. The three callouts are plain white rows that
-spill over the phone's edges, so they read as part of the app. They match the three
-promises in the headline: full, paid and safe. Each one gives the benefit, then the
-problem that goes away. Lime stays off them, so the button stands out. They pop in
-once, and hold still for reduced motion.
+The phone is a simplified version of the app's Today screen, drawn in code with a
+made-up name. The three callouts are a short list on that screen, not separate cards,
+so there is only one thing to look at. They match the three promises in the headline:
+full, paid and safe. Each one gives the benefit, then the problem that goes away.
 Built in `src/components/section/HeroHome.astro`.
 
 ### Hero: scroll effect

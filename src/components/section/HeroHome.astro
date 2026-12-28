@@ -1,12 +1,10 @@
 ---
 import Button from "@/components/Button.astro";
-import Icon from "@/components/media/Icon.astro";
 import Img from "@/components/media/Img.astro";
 import Paragraph from "@/components/typography/Paragraph.astro";
 import ButtonWrapper from "@/components/wrapper/ButtonWrapper.astro";
 import Section from "@/components/wrapper/Section.astro";
-import highFive from "@/assets/images/hero-high-five.jpg";
-import mark from "@/assets/logo/mark.svg";
+import lesson from "@/assets/images/hero-first-lesson.jpg";
 import { SIGN_UP_URL } from "@/consts.ts";
 
 interface Props {
@@ -17,21 +15,9 @@ interface Props {
 const { render = true } = Astro.props;
 
 const callouts = [
-  {
-    title: "Classes full",
-    text: "No empty places",
-    icon: "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75",
-  },
-  {
-    title: "Fees paid",
-    text: "No chasing parents",
-    icon: "M18 7c0-5.33-8-5.33-8 0M10 7v14M6 21h12M6 13h10",
-  },
-  {
-    title: "Safety sorted",
-    text: "No lost paperwork",
-    icon: "M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1zM9 12l2 2 4-4",
-  },
+  { title: "Classes full", text: "No empty places" },
+  { title: "Fees paid", text: "No chasing parents" },
+  { title: "Safety sorted", text: "No lost paperwork" },
 ];
 ---
 
@@ -64,66 +50,53 @@ const callouts = [
           <div class="hero_stage">
             <div class="hero_photo">
               <Img
-                src={highFive}
-                alt="A smiling swim teacher and a young swimmer high five by the pool."
+                src={lesson}
+                alt="A teacher steadies a young swimmer on a float from the side of the pool."
                 variant="constrained"
-                sizes="(min-width: 64rem) 54rem, 100vw"
+                sizes="(min-width: 64rem) 46rem, 100vw"
                 loading="eager"
                 fetchPriority="high"
               />
             </div>
-            <div class="hero_phone" aria-hidden="true">
+            <div class="hero_phone">
               <div class="hero_screen theme-smoke">
-                <div class="hero_app-top theme-brand">
+                <div class="hero_app-top theme-brand" aria-hidden="true">
                   <div class="hero_app-status">
                     <span>15:52</span>
                     <span class="hero_app-island"></span>
-                  </div>
-                  <div class="hero_app-school">
-                    <Icon src={mark} />
-                    Riverside Swim School
                   </div>
                   <p class="hero_app-title">
                     <span>Hello Jo.</span>4 lessons today.
                   </p>
                 </div>
-                <div class="hero_app-main">
-                  <p class="hero_app-heading">Needs you</p>
-                  <div class="hero_app-tiles">
-                    <div class="hero_app-tile theme-accent">
-                      <span>3</span>
-                      requests waiting
-                    </div>
-                    <div class="hero_app-tile theme-dark">
-                      <span>1</span>
-                      new message
-                    </div>
-                  </div>
-                </div>
+                <ul class="hero_callouts theme-light">
+                  {callouts.map((callout) => (
+                    <li class="hero_callout">
+                      <svg
+                        class="hero_callout-icon"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M20 6 9 17l-5-5"
+                          stroke="currentColor"
+                          stroke-width="3"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                      <span>
+                        <strong class="hero_callout-title">
+                          {callout.title}
+                        </strong>
+                        {callout.text}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
-            <ul class="hero_callouts">
-              {callouts.map((callout, index) => (
-                <li class="hero_callout theme-light" style={`--_i: ${index}`}>
-                  <svg
-                    class="hero_callout-icon"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d={callout.icon}
-                      stroke="currentColor"
-                      stroke-width="2.25"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    />
-                  </svg>
-                  <strong class="hero_callout-title">{callout.title}</strong>
-                  <span>{callout.text}</span>
-                </li>
-              ))}
-            </ul>
           </div>
         </div>
       </Section>
@@ -198,14 +171,14 @@ const callouts = [
       @media (width >= 64rem) {
         grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
         align-items: center;
-        gap: var(--space-5);
+        gap: clamp(3rem, 7.5vw, 8rem);
         /* With the ticker below it, the hero fills one screen. */
         min-height: min(calc(100svh - 5rem), 56rem);
         padding-bottom: 0;
         padding-top: calc(var(--nav-height) + var(--space-6));
       }
       @media (width >= 80rem) {
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
       }
     }
 
@@ -236,14 +209,16 @@ const callouts = [
       justify-self: center;
       width: 100%;
       max-width: 40rem;
-      aspect-ratio: 1.12;
+      aspect-ratio: 0.95;
+      @media (width >= 40rem) {
+        aspect-ratio: 1.06;
+      }
       overflow: clip;
       border-radius: var(--radius-large);
       @media (width >= 64rem) {
         justify-self: end;
-        width: min(100%, (100svh - 13rem) * 1.17);
-        max-width: 54rem;
-        aspect-ratio: 1.17;
+        width: min(100%, (100svh - 13rem) * 1.06);
+        max-width: 46rem;
       }
     }
 
@@ -258,29 +233,23 @@ const callouts = [
       }
     }
 
-    /* Sits under the high five, so both faces stay in view on either side.
-       One unit is one pixel of the real app, which is 390 wide. */
+    /* Stands at the poolside, clear of both faces. One unit is one pixel of the
+       real app, which is 390 wide. */
     .hero_phone {
-      --_u: 0.135cqw;
+      --_u: 0.123cqw;
       position: absolute;
-      top: 26cqw;
-      @container (width < 20rem) {
-        top: 17cqw;
-      }
+      top: 34cqw;
       bottom: 0;
-      left: 52cqw;
-      translate: -50% 0;
+      left: 5cqw;
       width: calc(var(--_u) * 414);
       padding: calc(var(--_u) * 12) calc(var(--_u) * 12) 0;
       border-radius: calc(var(--_u) * 62) calc(var(--_u) * 62) 0 0;
       background-color: var(--dark-900);
-      box-shadow:
-        inset 0 0 0 calc(var(--_u) * 2)
-          color-mix(in srgb, var(--light-100) 35%, transparent),
-        0 0 6cqw color-mix(in srgb, var(--dark-900) 45%, transparent);
+      box-shadow: 0 0 6cqw color-mix(in srgb, var(--dark-900) 45%, transparent);
       @container (width >= 36rem) {
-        --_u: 0.106cqw;
-        top: 21cqw;
+        --_u: 0.1cqw;
+        top: 36cqw;
+        left: 7cqw;
       }
     }
 
@@ -317,16 +286,8 @@ const callouts = [
       background-color: var(--dark-900);
     }
 
-    .hero_app-school {
-      display: flex;
-      align-items: center;
-      gap: calc(var(--_u) * 10);
-      margin-block: calc(var(--_u) * 22) calc(var(--_u) * 14);
-      font-size: calc(var(--_u) * 18);
-      font-weight: var(--primary-medium);
-    }
-
     .hero_app-title {
+      padding-top: calc(var(--_u) * 26);
       font-family: var(--heading-family);
       font-size: calc(var(--_u) * 36);
       font-weight: var(--heading-bold);
@@ -338,100 +299,41 @@ const callouts = [
       }
     }
 
-    .hero_app-main {
-      /* Small screens go straight from the greeting to the callouts. */
-      display: none;
-      @container (width >= 36rem) {
-        display: grid;
-      }
-      gap: calc(var(--_u) * 10);
-      padding: calc(var(--_u) * 18) calc(var(--_u) * 18);
-    }
-
-    .hero_app-heading {
-      font-family: var(--heading-family);
-      font-size: calc(var(--_u) * 24);
-      font-weight: var(--heading-bold);
-    }
-
-    .hero_app-tiles {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: calc(var(--_u) * 10);
-      margin-bottom: calc(var(--_u) * 10);
-    }
-
-    .hero_app-tile {
-      padding: calc(var(--_u) * 12) calc(var(--_u) * 14);
-      border-radius: calc(var(--_u) * 16);
-      font-size: calc(var(--_u) * 17);
-      font-weight: var(--primary-medium);
-      & span {
-        display: block;
-        font-family: var(--heading-family);
-        font-size: calc(var(--_u) * 40);
-        font-weight: var(--heading-bold);
-        line-height: var(--line-height-small);
-      }
-      &.theme-dark span {
-        color: var(--heading-accent);
-      }
-    }
-
-    /* The callouts are cards from the app that spill over the phone's edges. */
     .hero_callouts {
-      position: absolute;
-      bottom: 3.5cqw;
-      @container (width >= 36rem) {
-        bottom: 5.5cqw;
-      }
-      left: 52cqw;
-      translate: -50% 0;
-      display: grid;
-      gap: 0.45em;
-      width: max(55cqw, 15.5rem);
-      margin: 0;
+      margin: calc(var(--_u) * 16);
       padding: 0;
       list-style: none;
-      font-size: clamp(0.75rem, 1.95cqw, 1rem);
-      line-height: var(--line-height-large);
+      border-radius: calc(var(--_u) * 20);
+      font-size: max(0.6875rem, var(--_u) * 21);
+      white-space: nowrap;
     }
 
     .hero_callout {
       display: flex;
-      align-items: center;
-      gap: 0.65em;
-      padding: 0.55em 1em;
+      gap: 0.6em;
+      padding: 0.55em 0.9em;
       @container (width >= 36rem) {
-        padding-block: 0.85em;
+        padding-block: 0.8em;
       }
-      border-radius: var(--radius-small);
-      box-shadow: var(--shadow-main);
-      animation: hero-callout 700ms var(--stack-ease)
-        calc(300ms + var(--_i) * 180ms) backwards;
-      @media (prefers-reduced-motion: reduce) {
-        animation: none;
-      }
-    }
-
-    @keyframes hero-callout {
-      from {
-        opacity: 0;
-        transform: translateY(1rem) scale(0.8);
+      &:not(:last-child) {
+        border-bottom: var(--border-width-thin) solid var(--background-3);
       }
     }
 
     .hero_callout-icon {
       flex: none;
-      width: 1.4em;
+      width: 1.3em;
+      height: 1.3em;
+      margin-top: 0.1em;
       color: var(--heading-accent);
     }
 
     .hero_callout-title {
-      flex-grow: 1;
+      display: block;
       font-family: var(--heading-family);
-      font-size: 1.1em;
+      font-size: 1.2em;
       font-weight: var(--heading-bold);
+      line-height: var(--line-height-medium);
     }
   }
 </style>
