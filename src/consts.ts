@@ -3,7 +3,7 @@ export const SITE_NAME = "TeamOwl";
 /** Fallback meta description for pages that don't set their own. */
 export const SITE_DESCRIPTION =
   "Swim school software that keeps every class full, paid and safe.";
-/** Canonical origin. Resolves canonical URLs, social images, and the sitemap. To confirm before launch. */
+/** Canonical origin. Resolves canonical URLs, social images, and the sitemap. */
 export const SITE_URL = "https://teamowl.co.uk";
 /** BCP 47 locale tag used to format dates and numbers. */
 export const SITE_LOCALE = "en-GB";

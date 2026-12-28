@@ -1,5 +1,5 @@
 # Keeps the workers.dev test addresses out of search results. This has no effect
-# on the real domain once it is connected.
+# on teamowl.co.uk.
 https://:worker.:account.workers.dev/*
   X-Robots-Tag: noindex
 

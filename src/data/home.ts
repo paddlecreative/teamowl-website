@@ -166,7 +166,10 @@ export const faqs: Faq[] = [
   },
 ];
 
-/** Placeholder. Swap for a real quote after the beta. */
+/**
+ * Placeholder, so not shown on the page. Once there is a real quote, add it here
+ * and pass `quote={guideQuote}` to `SplitGuide` in `src/pages/index.astro`.
+ */
 export const guideQuote = {
   text: "Quote from a beta swim school owner about the time they've saved.",
   name: "Name, swim school, town",

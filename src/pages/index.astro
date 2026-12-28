@@ -10,7 +10,7 @@ import StackFaq from "@/components/section/StackFaq.astro";
 import StackTools from "@/components/section/StackTools.astro";
 import StepsPlan from "@/components/section/StepsPlan.astro";
 import TickerBand from "@/components/section/TickerBand.astro";
-import { faqs, guideQuote, tools } from "@/data/home.ts";
+import { faqs, tools } from "@/data/home.ts";
 ---
 
 <Layout
@@ -25,7 +25,7 @@ import { faqs, guideQuote, tools } from "@/data/home.ts";
   {/* 02 Problem */}
   <SplitProblem />
   {/* 03 Guide */}
-  <SplitGuide quote={guideQuote} />
+  <SplitGuide />
   {/* 04 What you get */}
   <StackTools tools={tools} />
   {/* 05 Plan */}
