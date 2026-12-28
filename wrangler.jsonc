@@ -11,8 +11,15 @@
     "not_found_handling": "404-page",
   },
 
-  // The main branch answers on a workers.dev address until the real domain is
-  // added. Every other branch, including staging, gets its own preview address.
+  // The live addresses. Cloudflare creates the DNS records and certificates for
+  // these when main is published. Other branches never publish here.
+  "routes": [
+    { "pattern": "teamowl.co.uk", "custom_domain": true },
+    { "pattern": "www.teamowl.co.uk", "custom_domain": true },
+  ],
+
+  // The main branch also answers on its workers.dev address. Every other branch,
+  // including staging, gets its own preview address.
   "workers_dev": true,
   "preview_urls": true,
   "previews": {},
