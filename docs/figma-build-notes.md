@@ -13,6 +13,15 @@ build, so they need a design review.
 These are the annotations from the Figma frame, word for word, with where each
 one is built. The notes themselves are not shown on the site.
 
+### 02 Problem: three animated scenes
+
+Redesigned on 28 December 2026 at Matt's request, so it no longer matches Figma.
+The copy is the same. Each card now shows its problem: a messy desk (its windows
+can be moved with a mouse), a phone filling up with alerts at 11:47pm, and a
+search for a lost document. Each scene plays once as it scrolls into view and
+again after it has been off screen. Reduced motion shows the finished picture.
+Built in `src/components/section/BentoProblem.astro`.
+
 ### 04 What you get: tool card slider
 
 > Slider: six tool cards (Bookings, Direct Debit, Teacher rota, Badges,

@@ -1,0 +1,676 @@
+---
+import Sticker from "@/components/item/Sticker.astro";
+import Heading from "@/components/typography/Heading.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
+import Section from "@/components/wrapper/Section.astro";
+
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+}
+
+const { render = true } = Astro.props;
+
+const sheet = [
+  ["Ava, 6", "Tue 4:30", "Moved?"],
+  ["Leo, 7", "Tue 4:30", "Ask Dad"],
+  ["Isla, 5", "Thu 5:00", "Paid??"],
+  ["Noah, 6", "", "See other tab"],
+];
+
+const register = [
+  ["Ava", "✓", "✓", "?"],
+  ["Leo", "✓", "", "✓"],
+  ["Isla", "", "?", ""],
+];
+
+const chat = [
+  "Can Leo move to Thursday?",
+  "Is it on this week?",
+  "Did you get my payment?",
+];
+
+/** Newest first, as on a real phone. */
+const alerts = [
+  { from: "Reminder", tone: "brand", text: "Print Saturday's registers" },
+  { from: "Ava's mum", tone: "accent", text: "Did my payment go through?" },
+  { from: "Saturday cover", tone: "dark", text: "Seen by 6. No replies." },
+  { from: "Reminder", tone: "brand", text: "Work out who hasn't paid" },
+  {
+    from: "Saturday cover",
+    tone: "dark",
+    text: "Can anyone take the 9am class?",
+  },
+  {
+    from: "Priya, teacher",
+    tone: "accent",
+    text: "So sorry, I can't do Saturday",
+  },
+  { from: "Leo's dad", tone: "accent", text: "Is it on this week?" },
+];
+
+const files = [
+  { name: "NOP_old.pdf", note: "Out of date" },
+  { name: "NOP (1) (1).docx", note: "Won't open" },
+  { name: "scan0047.pdf", note: "Could be it?" },
+  { name: "Copy of NOP_old.pdf", note: "Same one" },
+];
+---
+
+<Section render={render}>
+  <ContentWrapper centered={true}>
+    <Heading variant="h3" class="heading-accent">
+      <strong>Running a swim school</strong>
+      <br />
+      shouldn't be this hard.
+    </Heading>
+    <Paragraph variant="large" class="color-faded" maxWidth={64}>
+      You started a swim school to teach children to swim. Somewhere along the
+      way, the admin took over.
+    </Paragraph>
+  </ContentWrapper>
+
+  <div class="problem_grid">
+    <article class="problem_card problem_card-admin theme-accent">
+      <div class="problem_text">
+        <Heading tag="h3" variant="h4" class="heading-accent">
+          <strong>Admin everywhere.</strong>
+        </Heading>
+        <Paragraph>
+          Bookings in one spreadsheet, registers in another, and payments in
+          your bank app and WhatsApp.
+        </Paragraph>
+      </div>
+      <div
+        class="problem_scene problem_desk"
+        data-problem-scene
+        aria-hidden="true"
+      >
+        <div class="problem_window problem_window-sheet theme-light">
+          <p class="problem_bar">Bookings_FINAL_v3.xlsx</p>
+          <div class="problem_cells">
+            {sheet.flat().map((cell) => (
+              <span>{cell}</span>
+            ))}
+          </div>
+        </div>
+        <div class="problem_window problem_window-register theme-light">
+          <p class="problem_bar">Register_USE THIS ONE.xlsx</p>
+          <div class="problem_cells four">
+            {register.flat().map((cell) => (
+              <span>{cell}</span>
+            ))}
+          </div>
+        </div>
+        <div class="problem_window problem_window-bank theme-dark">
+          <p class="problem_bar">Bank</p>
+          <div class="problem_pay">
+            <p class="problem_strong">Payment in</p>
+            <p>Reference: SWIMMING</p>
+            <p>From: A Smith. Which one?</p>
+          </div>
+        </div>
+        <div class="problem_window problem_window-chat theme-smoke">
+          <p class="problem_bar">Tuesday parents</p>
+          <div class="problem_chat">
+            {chat.map((text) => (
+              <p class="theme-light">{text}</p>
+            ))}
+          </div>
+        </div>
+        <div class="problem_window problem_window-sticker">
+          <Sticker variant="small">4 spreadsheets.</Sticker>
+        </div>
+      </div>
+    </article>
+
+    <article class="problem_card problem_card-night theme-dark">
+      <div class="problem_text">
+        <Heading tag="h3" variant="h4" class="heading-accent">
+          <strong>Always on call.</strong>
+        </Heading>
+        <Paragraph>
+          Lying awake wondering who has paid, or who is covering Saturday's 9am
+          class.
+        </Paragraph>
+      </div>
+      <div
+        class="problem_scene problem_night"
+        data-problem-scene
+        aria-hidden="true"
+      >
+        <div class="problem_phone">
+          <p>Thursday</p>
+          <p class="problem_clock">11:47pm</p>
+          <div class="problem_alerts">
+            {alerts.map((alert, index) => (
+              <div
+                class="problem_alert"
+                style={`--_order: ${alerts.length - 1 - index}`}
+              >
+                <div class="problem_alert_body theme-light">
+                  <span
+                    class:list={["problem_alert_dot", `theme-${alert.tone}`]}
+                  >
+                    {alert.from[0]}
+                  </span>
+                  <div>
+                    <p class="problem_strong">{alert.from}</p>
+                    <p class="problem_alert_text">{alert.text}</p>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div class="problem_night_sticker">
+          <Sticker>Still checking.</Sticker>
+        </div>
+      </div>
+    </article>
+
+    <article class="problem_card problem_card-paper theme-smoke">
+      <div class="problem_text">
+        <Heading tag="h3" variant="h4" class="heading-accent">
+          <strong>Paperwork worries.</strong>
+        </Heading>
+        <Paragraph>
+          When a pool or parent asks for your risk assessments, you have to hunt
+          for them.
+        </Paragraph>
+      </div>
+      <div
+        class="problem_scene problem_paper"
+        data-problem-scene
+        aria-hidden="true"
+      >
+        <div class="problem_finder theme-light">
+          <div class="problem_search theme-smoke">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor">
+              <circle cx="8.5" cy="8.5" r="5.5" stroke-width="2"></circle>
+              <path
+                d="m13 13 5 5"
+                stroke-width="2"
+                stroke-linecap="round"
+              ></path>
+            </svg>
+            <span class="problem_typed">Where is the NOP?</span>
+          </div>
+          {files.map((file, index) => (
+            <div class="problem_file" style={`--_order: ${index}`}>
+              <span class="problem_strong">{file.name}</span>
+              <span class="problem_file_note theme-smoke">{file.note}</span>
+            </div>
+          ))}
+        </div>
+        <div class="problem_paper_sticker">
+          <Sticker>Not again.</Sticker>
+        </div>
+      </div>
+    </article>
+  </div>
+</Section>
+
+<script>
+  const scenes = document.querySelectorAll<HTMLElement>("[data-problem-scene]");
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  if (!still.matches) {
+    // Plays when a good part of the scene is showing, and gets ready to play
+    // again once it is fully off screen.
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const { target, intersectionRatio, isIntersecting } of entries) {
+          if (intersectionRatio >= 0.35) target.classList.add("playing");
+          else if (!isIntersecting) target.classList.remove("playing");
+        }
+      },
+      { threshold: [0, 0.35] },
+    );
+    scenes.forEach((scene) => {
+      scene.classList.add("ready");
+      observer.observe(scene);
+    });
+  }
+
+  // A mouse can pick up the windows on the desk and move them about.
+  const desk = document.querySelector<HTMLElement>(".problem_desk");
+  let top = 10;
+  desk?.querySelectorAll<HTMLElement>(".problem_window").forEach((item) => {
+    let x = 0;
+    let y = 0;
+    item.addEventListener("pointerdown", (event) => {
+      if (event.pointerType !== "mouse" || event.button !== 0) return;
+      item.setPointerCapture(event.pointerId);
+      item.classList.add("held");
+      item.style.zIndex = String(++top);
+    });
+    item.addEventListener("pointermove", (event) => {
+      if (!item.hasPointerCapture(event.pointerId)) return;
+      const area = desk.getBoundingClientRect();
+      const inside =
+        event.clientX > area.left &&
+        event.clientX < area.right &&
+        event.clientY > area.top &&
+        event.clientY < area.bottom;
+      // Stops at the edge, so nothing can be dropped out of reach.
+      if (!inside) return;
+      x += event.movementX;
+      y += event.movementY;
+      item.style.translate = `${x}px ${y}px`;
+    });
+    item.addEventListener("lostpointercapture", () => {
+      item.classList.remove("held");
+    });
+  });
+</script>
+
+<style is:global>
+  @layer components {
+    .problem_grid {
+      display: grid;
+      gap: var(--site-gutter);
+      width: 100%;
+      @media (width >= 64rem) {
+        grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+        grid-template-rows: repeat(2, minmax(31rem, auto));
+      }
+    }
+
+    .problem_card {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      border-radius: var(--radius-large);
+      overflow: clip;
+    }
+
+    .problem_card-night {
+      @media (width >= 64rem) {
+        grid-column: 2;
+        grid-row: 1 / span 2;
+      }
+    }
+
+    .problem_text {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+      max-width: 32rem;
+      padding: var(--space-6) var(--space-5) 0;
+      & > * {
+        margin-block: 0;
+      }
+      @media (width >= 64rem) {
+        padding: var(--space-6) var(--space-6) 0;
+      }
+    }
+
+    /* Small print inside the drawings. All of it is hidden from screen readers. */
+    .problem_scene {
+      position: relative;
+      flex-grow: 1;
+      min-height: 19rem;
+      font-size: var(--text-label);
+      line-height: var(--line-height-large);
+      user-select: none;
+      & p {
+        margin: 0;
+        text-box: normal;
+      }
+    }
+
+    .problem_strong {
+      font-weight: var(--primary-bold);
+    }
+
+    /* 1. Desk */
+    .problem_window {
+      position: absolute;
+      rotate: var(--_tilt, 0deg);
+      border-radius: var(--radius-small);
+      box-shadow: var(--shadow-main);
+      overflow: clip;
+      cursor: grab;
+      transition: scale var(--hover-duration) var(--hover-ease);
+      &.held {
+        scale: 1.04;
+        cursor: grabbing;
+      }
+    }
+
+    .problem_bar {
+      padding: var(--space-2) var(--space-3);
+      border-bottom: var(--border-width-thin) solid var(--border);
+      font-weight: var(--primary-bold);
+      white-space: nowrap;
+    }
+
+    .problem_desk {
+      min-height: 26rem;
+      margin-top: var(--space-5);
+      @media (width >= 48rem) {
+        min-height: 21rem;
+      }
+    }
+
+    .problem_window-sheet {
+      --_tilt: -4deg;
+      top: 3%;
+      left: 4%;
+      width: 18rem;
+      @media (width >= 48rem) {
+        top: 6%;
+        width: 22rem;
+      }
+    }
+
+    .problem_window-register {
+      --_tilt: 5deg;
+      --_order: 1;
+      top: 31%;
+      right: 3%;
+      width: 15rem;
+      @media (width >= 48rem) {
+        top: -1%;
+        width: 17rem;
+      }
+    }
+
+    .problem_window-bank {
+      --_tilt: -3deg;
+      --_order: 2;
+      bottom: 13%;
+      left: 4%;
+      width: 13rem;
+      @media (width >= 48rem) {
+        bottom: 4%;
+        left: 34%;
+        width: 14rem;
+      }
+    }
+
+    .problem_window-chat {
+      --_tilt: 3deg;
+      --_order: 3;
+      right: 3%;
+      bottom: -8%;
+      width: 14rem;
+      @media (width >= 48rem) {
+        bottom: -3%;
+        width: 15rem;
+      }
+    }
+
+    .problem_window-sticker {
+      --_tilt: -6deg;
+      --_order: 4;
+      bottom: 4%;
+      left: 4%;
+      border-radius: var(--radius-round);
+      @media (width >= 48rem) {
+        bottom: 10%;
+      }
+    }
+
+    .problem_cells {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      & > span {
+        min-height: 2.25rem;
+        padding: var(--space-1) var(--space-2);
+        border-right: var(--border-width-thin) solid var(--background-3);
+        border-bottom: var(--border-width-thin) solid var(--background-3);
+        white-space: nowrap;
+      }
+      &.four {
+        grid-template-columns: 2fr repeat(3, 1fr);
+      }
+    }
+
+    .problem_pay {
+      display: grid;
+      gap: var(--space-1);
+      padding: var(--space-3);
+    }
+
+    .problem_chat {
+      display: grid;
+      justify-items: start;
+      gap: var(--space-1);
+      padding: var(--space-3);
+      & > p {
+        padding: var(--space-1) var(--space-2);
+        border-radius: var(--radius-small);
+      }
+    }
+
+    /* 2. Phone */
+    .problem_night {
+      display: flex;
+      justify-content: center;
+      height: 29rem;
+      margin-top: var(--space-6);
+      @media (width >= 64rem) {
+        height: auto;
+      }
+    }
+
+    .problem_phone {
+      position: absolute;
+      inset: 0 auto -2rem;
+      width: min(88%, 25rem);
+      padding: var(--space-6) var(--space-3) 0;
+      border: calc(var(--border-width) * 4) solid var(--background-3);
+      border-bottom: 0;
+      border-radius: var(--radius-panel) var(--radius-panel) 0 0;
+      background-color: var(--background-2);
+      font-size: var(--text-main);
+      text-align: center;
+      overflow: clip;
+    }
+
+    .problem_clock {
+      padding-bottom: var(--space-3);
+      color: var(--heading-accent);
+      font-family: var(--heading-family);
+      font-size: var(--h1);
+      font-weight: var(--heading-bold);
+      line-height: var(--line-height-large);
+      letter-spacing: var(--letter-spacing-tight);
+    }
+
+    .problem_alert {
+      padding-bottom: var(--space-2);
+      text-align: left;
+    }
+
+    .problem_alert_body {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      padding: var(--space-3);
+      border-radius: var(--radius-main);
+      & > div {
+        min-width: 0;
+      }
+    }
+
+    .problem_alert_text {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .problem_alert_dot {
+      flex: none;
+      display: grid;
+      place-items: center;
+      width: 2.5rem;
+      aspect-ratio: 1;
+      font-family: var(--heading-family);
+      font-weight: var(--heading-bold);
+      border-radius: var(--radius-small);
+    }
+
+    .problem_night_sticker {
+      position: absolute;
+      right: 4%;
+      bottom: 6%;
+      rotate: 5deg;
+    }
+
+    /* 3. Files */
+    .problem_paper {
+      min-height: 20rem;
+      margin-top: var(--space-5);
+    }
+
+    .problem_finder {
+      position: absolute;
+      inset: 0 var(--space-5) -1rem;
+      padding: var(--space-3);
+      border-radius: var(--radius-main) var(--radius-main) 0 0;
+      box-shadow: var(--shadow-main);
+      font-size: var(--text-small);
+      @media (width >= 64rem) {
+        inset-inline: var(--space-6);
+      }
+    }
+
+    .problem_search {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      margin-bottom: var(--space-1);
+      padding: var(--space-3) var(--space-4);
+      border-radius: var(--radius-round);
+      font-size: var(--text-large);
+      font-weight: var(--primary-medium);
+      & svg {
+        flex: none;
+        width: 1.25rem;
+      }
+    }
+
+    .problem_typed {
+      white-space: nowrap;
+    }
+
+    .problem_file {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+      padding: var(--space-2);
+      border-bottom: var(--border-width-thin) solid var(--background-3);
+    }
+
+    .problem_file_note {
+      padding: var(--space-1) var(--space-2);
+      border-radius: var(--radius-round);
+      font-size: var(--text-caption);
+      white-space: nowrap;
+    }
+
+    .problem_paper_sticker {
+      position: absolute;
+      right: 7%;
+      bottom: 6%;
+      rotate: -5deg;
+    }
+
+    /* Before a scene plays, its moving parts wait out of sight. */
+    .ready:not(.playing)
+      :is(
+        .problem_window,
+        .problem_alert,
+        .problem_file,
+        .problem_typed,
+        .problem_night_sticker,
+        .problem_paper_sticker
+      ) {
+      opacity: 0;
+    }
+
+    .ready.playing {
+      & .problem_window {
+        animation: problem-drop 700ms var(--stack-ease) both;
+        animation-delay: calc(var(--_order, 0) * 220ms);
+      }
+      & .problem_alerts {
+        animation: problem-queue 5.6s var(--stack-ease) both;
+      }
+      & .problem_alert {
+        animation: problem-pop 500ms var(--stack-ease) both;
+        animation-delay: calc(var(--_order) * 800ms + 50ms);
+      }
+      & .problem_typed {
+        animation: problem-type 1.1s steps(17) 300ms both;
+      }
+      & .problem_file {
+        animation: problem-pop 500ms var(--stack-ease) both;
+        animation-delay: calc(var(--_order) * 300ms + 1.6s);
+      }
+      & .problem_night_sticker {
+        animation: problem-drop 700ms var(--stack-ease) 5.6s both;
+      }
+      & .problem_paper_sticker {
+        animation: problem-drop 700ms var(--stack-ease) 2.9s both;
+      }
+    }
+
+    @keyframes problem-drop {
+      from {
+        opacity: 0;
+        transform: translateY(5rem) rotate(8deg) scale(0.8);
+      }
+    }
+
+    @keyframes problem-pop {
+      from {
+        opacity: 0;
+        transform: translateY(-1rem) scale(0.92);
+      }
+    }
+
+    @keyframes problem-type {
+      from {
+        clip-path: inset(0 100% 0 0);
+      }
+    }
+
+    /* Seven alerts. Each new one takes the top place and moves the rest down. */
+    @keyframes problem-queue {
+      0%,
+      14% {
+        transform: translateY(calc(-100% * 6 / 7));
+      }
+      22%,
+      28% {
+        transform: translateY(calc(-100% * 5 / 7));
+      }
+      36%,
+      42% {
+        transform: translateY(calc(-100% * 4 / 7));
+      }
+      50%,
+      57% {
+        transform: translateY(calc(-100% * 3 / 7));
+      }
+      64%,
+      71% {
+        transform: translateY(calc(-100% * 2 / 7));
+      }
+      78%,
+      85% {
+        transform: translateY(calc(-100% * 1 / 7));
+      }
+      93%,
+      100% {
+        transform: none;
+      }
+    }
+  }
+</style>
