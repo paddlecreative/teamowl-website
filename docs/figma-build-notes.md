@@ -29,6 +29,15 @@ they move. The next card rises from below, as in the note above. A mouse drags
 up and down. On touch screens a sideways swipe moves the cards up and down, so
 that an up or down swipe still scrolls the page.
 
+### 05 Plan: three steps with photos
+
+Redesigned on 28 December 2026 at Matt's request, so it no longer matches Figma.
+The step copy is the same. Each step has a photo from the Figma photo library
+(S6, S11 and F11, not used elsewhere on the page), a small card showing what is
+done, and a numbered line joining the steps. The cards slide up once as the
+section arrives. Reduced motion shows everything in place. Keep faces clear of
+the cards. Built in `src/components/section/StepsPlan.astro`.
+
 ### 08 FAQ: card stack
 
 > Cards sit in a fanned stack. Click the card or the arrows and the front card
