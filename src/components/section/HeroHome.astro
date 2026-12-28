@@ -123,7 +123,7 @@ const stroke = {
             <div class="hero_photo">
               <Img
                 src={swimmers}
-                alt="Young swimmers in caps and towels laugh together after a lesson."
+                alt="Two young swimmers in blue caps and towels, one of them smiling, after a lesson."
                 variant="constrained"
                 sizes="(min-width: 64rem) 46rem, 100vw"
                 loading="eager"
@@ -313,7 +313,7 @@ const stroke = {
     }
 
     /* An artboard: everything inside is sized from its width. The phone stands
-       taller than the photo and hangs over its left edge. */
+       taller than the photo and leans over its right edge. */
     .hero_stage {
       position: relative;
       container-type: inline-size;
@@ -333,7 +333,7 @@ const stroke = {
 
     .hero_photo {
       position: absolute;
-      inset: 5cqw 0 5cqw 9cqw;
+      inset: 5cqw 9cqw 5cqw 0;
       overflow: clip;
       border-radius: var(--radius-large);
       & img {
@@ -341,18 +341,19 @@ const stroke = {
         width: 100%;
         height: 100%;
         object-fit: cover;
-        object-position: 100% 50%;
+        object-position: 0 50%;
       }
     }
 
     /* One unit is one pixel of the real app, which is 390 by 844. */
     .hero_phone {
-      --_u: 0.1207cqw;
+      --_u: 0.115cqw;
       --_frame: color-mix(in srgb, var(--dark-900) 60%, black);
       position: absolute;
       top: 50%;
-      left: 0;
+      right: 2cqw;
       translate: 0 -50%;
+      rotate: 4deg;
       padding: calc(var(--_u) * 12);
       border-radius: calc(var(--_u) * 66);
       background-color: var(--_frame);
@@ -362,7 +363,7 @@ const stroke = {
         0 calc(var(--_u) * 30) calc(var(--_u) * 80)
           color-mix(in srgb, black 45%, transparent);
       @container (width >= 36rem) {
-        --_u: 0.108cqw;
+        --_u: 0.103cqw;
       }
     }
 
@@ -588,26 +589,27 @@ const stroke = {
       line-height: var(--line-height-medium);
       letter-spacing: var(--letter-spacing-tight);
       &.full {
-        top: 9%;
-        left: 45cqw;
+        top: 2%;
+        right: 44cqw;
       }
       &.paid {
-        top: 76%;
-        left: 45cqw;
+        top: 54%;
+        right: 46cqw;
       }
       &.safe {
-        top: 80%;
-        left: -0.5rem;
-        @media (width >= 80rem) {
-          top: 83%;
-          left: auto;
-          right: 96cqw;
-        }
+        top: 79%;
+        right: 47cqw;
       }
       @container (width >= 36rem) {
-        &.full,
+        &.full {
+          top: 5.5%;
+          right: 41cqw;
+        }
         &.paid {
-          left: 41cqw;
+          right: 42cqw;
+        }
+        &.safe {
+          right: 43cqw;
         }
       }
     }
