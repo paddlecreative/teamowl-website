@@ -49,6 +49,10 @@ Built in `src/components/section/StackTools.astro`. Card content is in
 `src/data/home.ts`. Two blank cards (Indigo and Prussian) sit behind card 1, as
 drawn, and drop away as real cards stack up.
 
+Each card has its own picture of the app, drawn in
+`src/components/item/ToolMockup.astro` with the app's own parts and colours. The
+names and numbers in them are made up.
+
 Changed after review on 23 December 2026: cards can be dragged and stay solid while
 they move. The next card rises from below, as in the note above. A mouse drags
 up and down. On touch screens a sideways swipe moves the cards up and down, so
