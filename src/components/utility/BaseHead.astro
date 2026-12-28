@@ -1,6 +1,11 @@
 ---
 import { Font } from "astro:assets";
-import { SITE_NAME, SITE_DESCRIPTION, SITE_URL } from "@/consts.ts";
+import {
+  GOOGLE_SITE_VERIFICATION,
+  SITE_NAME,
+  SITE_DESCRIPTION,
+} from "@/consts.ts";
+import { organization, website } from "@/data/schema.ts";
 import { isNoindexRoute } from "@/utils/seo.ts";
 import type { SeoProps } from "@/types.ts";
 
@@ -10,6 +15,7 @@ const {
   title,
   description = SITE_DESCRIPTION,
   image = "/og-image.jpg",
+  imageAlt = "A swim teacher kneeling at the poolside to talk to a young swimmer, with the words: Swim school software that keeps every class full, paid and safe.",
   type = "website",
   noindex,
   schemaType = "WebPage",
@@ -25,26 +31,25 @@ const socialImage = new URL(image, Astro.site);
 const isArticle = schemaType === "Article" || schemaType === "BlogPosting";
 
 const defaultSchema = {
-  "@context": "https://schema.org",
   "@type": schemaType,
   name: title ?? SITE_NAME,
   description,
   url: canonical.href,
-  isPartOf: {
-    "@type": "WebSite",
-    name: SITE_NAME,
-    url: new URL("/", Astro.site ?? SITE_URL).href,
-  },
+  inLanguage: "en-GB",
+  isPartOf: { "@id": website["@id"] },
   ...(isArticle && { headline: title ?? SITE_NAME, image: socialImage.href }),
 };
 const schemaItems =
   schema === false || isNoindex
     ? []
     : Array.isArray(schema)
-      ? schema.map((item) => ({ "@context": "https://schema.org", ...item }))
-      : [{ ...defaultSchema, ...schema }];
+      ? [organization, website, defaultSchema, ...schema]
+      : [organization, website, { ...defaultSchema, ...schema }];
 const jsonLd = schemaItems.map((item) =>
-  JSON.stringify(item).replace(/</g, "\\u003c"),
+  JSON.stringify({ "@context": "https://schema.org", ...item }).replace(
+    /</g,
+    "\\u003c",
+  ),
 );
 ---
 
@@ -66,12 +71,18 @@ const jsonLd = schemaItems.map((item) =>
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonical} />
 <meta property="og:image" content={socialImage} />
+<meta property="og:image:alt" content={imageAlt} />
 
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={pageTitle} />
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={socialImage} />
+<meta name="twitter:image:alt" content={imageAlt} />
 
+<link rel="sitemap" href="/sitemap-index.xml" />
+{GOOGLE_SITE_VERIFICATION && (
+  <meta name="google-site-verification" content={GOOGLE_SITE_VERIFICATION} />
+)}
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="icon" href="/favicon.ico" />
 {jsonLd.map((json) => (

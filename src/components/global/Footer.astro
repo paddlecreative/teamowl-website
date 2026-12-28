@@ -1,6 +1,8 @@
 ---
+import { COMPANY_NAME } from "@/consts.ts";
 import Icon from "@/components/media/Icon.astro";
 import band from "@/assets/graphics/swoosh-band.svg";
+import { pageHref } from "@/utils/links.ts";
 import wordmark from "@/assets/logo/wordmark.svg";
 
 interface Props {
@@ -52,7 +54,7 @@ const columns: { title: string; links: FooterLink[] }[] = [
   },
 ];
 
-const legal: FooterLink[] = [
+const legal: Required<FooterLink>[] = [
   { label: "Privacy", href: "/privacy" },
   { label: "Cookies", href: "/cookies" },
   { label: "Terms", href: "/terms" },
@@ -75,7 +77,7 @@ const legal: FooterLink[] = [
                   {column.links.map(({ label, href }) => (
                     <li>
                       {href ? (
-                        <a class="footer_link" href={href}>
+                        <a class="footer_link" href={pageHref(href)}>
                           {label}
                         </a>
                       ) : (
@@ -90,11 +92,11 @@ const legal: FooterLink[] = [
         </div>
         <p class="footer_line">Everything in view.</p>
         <div class="footer_bottom">
-          <p>&copy; 2027 Wise Old Owls Ltd</p>
+          <p>&copy; 2027 {COMPANY_NAME}</p>
           <ul class="footer_legal">
             {legal.map(({ label, href }) => (
               <li>
-                <a class="footer_link" href={href}>
+                <a class="footer_link" href={pageHref(href)}>
                   {label}
                 </a>
               </li>

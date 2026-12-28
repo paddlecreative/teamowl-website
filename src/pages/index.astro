@@ -11,12 +11,14 @@ import StackTools from "@/components/section/StackTools.astro";
 import StepsPlan from "@/components/section/StepsPlan.astro";
 import TickerBand from "@/components/section/TickerBand.astro";
 import { faqs, tools } from "@/data/home.ts";
+import { faqPage, software } from "@/data/schema.ts";
 ---
 
 <Layout
   title="Swim school software"
   description="Bookings, Direct Debit, teacher cover and safety paperwork for swim schools, in one simple app. Free to try, and we'll move your swimmers across for you."
   navOverlap={true}
+  schema={[software, faqPage(faqs)]}
 >
   {/* 01 Hero */}
   <HeroHome />

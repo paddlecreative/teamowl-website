@@ -4,10 +4,15 @@
   "name": "teamowl-website",
   "compatibility_date": "2026-12-17",
 
-  // The built site. There is no `main`, so Cloudflare serves the files and no
-  // script runs per request.
+  // Sends teamowl.co.uk to www.teamowl.co.uk, then hands over to the built site.
+  "main": "worker/index.ts",
+
+  // The built site. The script above runs first for everything except the
+  // fingerprinted files in `_astro`, which Cloudflare serves directly.
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/*", "!/_astro/*"],
     "not_found_handling": "404-page",
   },
 

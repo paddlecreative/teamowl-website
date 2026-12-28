@@ -1,5 +1,6 @@
 ---
 import type { HTMLAttributes } from "astro/types";
+import { pageHref } from "@/utils/links.ts";
 import { slotContent } from "@/utils/slots.ts";
 
 type Props = HTMLAttributes<"a"> & {
@@ -24,7 +25,7 @@ const content = await slotContent(Astro.slots);
   <li>
     <a
       class:list={["nav_link", className]}
-      href={href}
+      href={pageHref(href)}
       aria-current={current}
       {...rest}
     >

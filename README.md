@@ -45,7 +45,7 @@ The settings are in `wrangler.jsonc`.
 
 | Branch    | What it is for                      | Address                                         |
 | --------- | ----------------------------------- | ----------------------------------------------- |
-| `main`    | The live site                       | `teamowl.co.uk` and `www.teamowl.co.uk`         |
+| `main`    | The live site                       | `www.teamowl.co.uk`                             |
 | `staging` | Testing changes before they go live | `staging-teamowl-website.<account>.workers.dev` |
 
 To make a change: put it on `staging`, check the staging address, then open a
