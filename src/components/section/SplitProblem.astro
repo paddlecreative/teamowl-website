@@ -34,7 +34,6 @@ const problems = [
 const sheet = [
   ["Ava", "Tue 4:30", "Bank app?"],
   ["Leo", "Tue 5:00", "On WhatsApp?"],
-  ["Isla", "Thu 4:30", "Other sheet"],
 ];
 
 const alerts = [
@@ -51,12 +50,14 @@ const files = [
 
 <Section render={render}>
   <div class="problem_split">
-    <div class="problem_words">
-      <Heading variant="h3" class="heading-accent">
+    <div class="problem_heading">
+      <Heading class="heading-accent">
         <strong>Running a swim school</strong>
         <br />
         shouldn't be this hard.
       </Heading>
+    </div>
+    <div class="problem_words">
       <Paragraph class="color-faded">
         You started a swim school to teach children to swim. Somewhere along the
         way, the admin took over.
@@ -293,7 +294,14 @@ const files = [
       width: 100%;
       @media (width >= 64rem) {
         grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-        gap: var(--space-8);
+        gap: var(--space-6) var(--space-8);
+      }
+    }
+
+    .problem_heading {
+      grid-column: 1 / -1;
+      & > * {
+        margin-block: 0;
       }
     }
 
@@ -390,6 +398,9 @@ const files = [
       overflow: clip;
       @media (width >= 48rem) {
         height: 32rem;
+      }
+      @media (width >= 64rem) {
+        height: 30rem;
       }
     }
 
