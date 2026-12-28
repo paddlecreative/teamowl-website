@@ -1,0 +1,635 @@
+---
+import Button from "@/components/Button.astro";
+import Img from "@/components/media/Img.astro";
+import Heading from "@/components/typography/Heading.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+import Section from "@/components/wrapper/Section.astro";
+import teacherAndClass from "@/assets/images/problem-teacher-and-class.jpg";
+import teacherFocused from "@/assets/images/problem-teacher-focused.jpg";
+import teacherTalking from "@/assets/images/problem-teacher-talking.jpg";
+
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+}
+
+const { render = true } = Astro.props;
+
+const problems = [
+  {
+    title: "Admin everywhere.",
+    text: "Bookings in one spreadsheet, registers in another, and payments in your bank app and WhatsApp.",
+  },
+  {
+    title: "Always on call.",
+    text: "Lying awake wondering who has paid, or who is covering Saturday's 9am class.",
+  },
+  {
+    title: "Paperwork worries.",
+    text: "When a pool or parent asks for your risk assessments, you have to hunt for them.",
+  },
+];
+
+/** The last cell of each row is the one that needs chasing. */
+const sheet = [
+  ["Ava", "Tue 4:30", "Bank app?"],
+  ["Leo", "Tue 5:00", "On WhatsApp?"],
+];
+
+const alerts = [
+  { app: "Messages", text: "Sorry, I can't teach the 9am class tomorrow" },
+  { app: "Bank", text: "Payment received from A SMITH. Ref: SWIMMING" },
+];
+
+const files = [
+  { name: "Risk assessment OLD.docx", note: "3 years ago" },
+  { name: "Risk assessment (1) copy.docx", note: "2 years ago" },
+  { name: "scan_0047.pdf", note: "No preview" },
+];
+---
+
+<Section render={render}>
+  <div class="problem_split">
+    <div class="problem_heading">
+      <Heading class="heading-accent">
+        <strong>Running a swim school</strong>
+        <br />
+        shouldn't be this hard.
+      </Heading>
+    </div>
+    <div class="problem_words">
+      <Paragraph class="color-faded">
+        You started a swim school to teach children to swim. Somewhere along the
+        way, the admin took over.
+      </Paragraph>
+      <div class="problem_list">
+        {problems.map(({ title, text }, i) => (
+          <div class:list={["problem_item", i === 0 && "is-active"]}>
+            <h3 class="problem_title">
+              <button
+                class="problem_button"
+                type="button"
+                aria-expanded={i === 0 ? "true" : "false"}
+                aria-controls={`problem-${i}`}
+              >
+                {title}
+              </button>
+            </h3>
+            <div class="problem_more" id={`problem-${i}`}>
+              <p class="problem_copy">{text}</p>
+            </div>
+            <span class="problem_time" aria-hidden="true" />
+          </div>
+        ))}
+      </div>
+    </div>
+
+    {/* Real people from the brand photo library, with the problem on top. The
+        problem is drawn as other people's software on purpose: system font,
+        plain greys and no brand colours, so the mess never looks like TeamOwl. */}
+    <div class="problem_stage">
+      <div class="problem_top">
+        <p class="problem_label">Without TeamOwl</p>
+        <div class="problem_toggle">
+          <Button
+            variant="play"
+            emphasis="secondary"
+            element="button"
+            label="Pause the examples"
+            pressed
+          />
+        </div>
+      </div>
+      <div class="problem_scenes" aria-hidden="true">
+        <div class="problem_scene is-active">
+          <div class="problem_photo">
+            <Img
+              src={teacherAndClass}
+              alt=""
+              variant="constrained"
+              sizes="(width >= 64rem) 72rem, 60rem"
+              fill
+              position="90% 0%"
+            />
+          </div>
+          <div class="mock_window">
+            <p class="mock_bar">bookings_FINAL_v3.xlsx</p>
+            <div class="mock_sheet">
+              <span class="mock_axis">1</span>
+              {["Swimmer", "Class", "Paid?"].map((name) => (
+                <span class="mock_head">{name}</span>
+              ))}
+              {sheet.map(([name, time, paid], row) => (
+                <Fragment>
+                  <span class="mock_axis">{row + 2}</span>
+                  <span>{name}</span>
+                  <span>{time}</span>
+                  <span class="mock_flag">
+                    <span class="mock_pop" style={`--_i: ${row}`}>
+                      {paid}
+                    </span>
+                  </span>
+                </Fragment>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div class="problem_scene">
+          <div class="problem_photo">
+            <Img
+              src={teacherFocused}
+              alt=""
+              variant="constrained"
+              sizes="(width >= 64rem) 72rem, 60rem"
+              fill
+              position="60% 0%"
+            />
+          </div>
+          <div class="mock_phone">
+            <p class="mock_clock">23:47</p>
+            {alerts.map(({ app, text }, i) => (
+              <div class="mock_alert mock_pop" style={`--_i: ${i * 2}`}>
+                <p class="mock_app">
+                  <span>{app}</span>
+                  <span>now</span>
+                </p>
+                <p>{text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div class="problem_scene">
+          <div class="problem_photo">
+            <Img
+              src={teacherTalking}
+              alt=""
+              variant="constrained"
+              sizes="(width >= 64rem) 72rem, 60rem"
+              fill
+              position="75% 0%"
+            />
+          </div>
+          <div class="mock_window">
+            <p class="mock_search">risk assessment</p>
+            <div class="mock_files">
+              {files.map(({ name, note }, i) => (
+                <p class="mock_file mock_pop" style={`--_i: ${i}`}>
+                  <span class="mock_page"></span>
+                  <span class="mock_name">{name}</span>
+                  <span class="mock_note">{note}</span>
+                </p>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</Section>
+
+<script>
+  const split = document.querySelector<HTMLElement>(".problem_split");
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (split) {
+    const items = [...split.querySelectorAll<HTMLElement>(".problem_item")];
+    const scenes = [...split.querySelectorAll<HTMLElement>(".problem_scene")];
+    const toggle = split.querySelector<HTMLButtonElement>(
+      ".problem_toggle button",
+    );
+
+    const show = (next: number) => {
+      items.forEach((item, i) => {
+        item.classList.toggle("is-active", i === next);
+        scenes[i].classList.toggle("is-active", i === next);
+        item
+          .querySelector("button")
+          ?.setAttribute("aria-expanded", String(i === next));
+      });
+    };
+
+    const pause = (paused: boolean) => {
+      split.classList.toggle("paused", paused);
+      toggle?.setAttribute("aria-pressed", String(!paused));
+      toggle?.setAttribute(
+        "aria-label",
+        paused ? "Play the examples" : "Pause the examples",
+      );
+    };
+
+    // Every description gets the height of the tallest one.
+    const copies = [...split.querySelectorAll<HTMLElement>(".problem_copy")];
+    const list = split.querySelector<HTMLElement>(".problem_list");
+    let width = 0;
+    const measure = () => {
+      if (!list || list.clientWidth === width) return;
+      width = list.clientWidth;
+      list.style.removeProperty("--_copy");
+      const tallest = Math.max(...copies.map((copy) => copy.offsetHeight));
+      list.style.setProperty("--_copy", `${tallest}px`);
+    };
+
+    split.classList.add("ready");
+    if (list) new ResizeObserver(measure).observe(list);
+    document.fonts.ready.then(() => {
+      width = 0;
+      measure();
+    });
+    items.forEach((item, i) => {
+      // Choosing one yourself stops them moving on by themselves.
+      item.querySelector("button")?.addEventListener("click", () => {
+        show(i);
+        pause(true);
+      });
+      // The line under the open item is the timer, so pausing it pauses all.
+      item
+        .querySelector(".problem_time")
+        ?.addEventListener("animationend", () => show((i + 1) % items.length));
+    });
+
+    if (!still) {
+      split.classList.add("motion");
+      toggle?.addEventListener("click", () =>
+        pause(!split.classList.contains("paused")),
+      );
+      new IntersectionObserver(
+        ([{ intersectionRatio, isIntersecting }]) => {
+          if (intersectionRatio >= 0.35) split.classList.add("seen", "running");
+          else if (!isIntersecting) split.classList.remove("running");
+        },
+        { threshold: [0, 0.35] },
+      ).observe(split);
+    }
+  }
+</script>
+
+<style is:global>
+  :root {
+    --mock-font: system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+    --mock-stage: #e4e4e4;
+    --mock-paper: #ffffff;
+    --mock-chrome: #f1f1f1;
+    --mock-line: #d9d9d9;
+    --mock-ink: #333333;
+    --mock-quiet: #666666;
+    --mock-flag: #fff3c4;
+    --mock-sheet: #1e7145;
+    --mock-night: #232323;
+    --mock-alert: #3a3a3a;
+    --mock-shadow: 0 1rem 2.5rem #00000024;
+    --mock-text: 0.8125rem;
+    --mock-text-wide: 1rem;
+    --mock-clock: 2.5rem;
+    --mock-radius: 0.5rem;
+    --mock-radius-page: 0.125rem;
+  }
+
+  @layer components {
+    .problem_split {
+      display: grid;
+      gap: var(--space-6);
+      align-items: center;
+      width: 100%;
+      @media (width >= 64rem) {
+        grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+        gap: var(--space-6) var(--space-8);
+      }
+    }
+
+    .problem_heading {
+      grid-column: 1 / -1;
+      & > * {
+        margin-block: 0;
+      }
+    }
+
+    .problem_words {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-5);
+      min-width: 0;
+      & > * {
+        margin-block: 0;
+      }
+    }
+
+    .problem_list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .problem_item {
+      position: relative;
+      border-bottom: var(--border-width) solid var(--border);
+    }
+
+    .problem_title {
+      margin: 0;
+      font-size: var(--text-large);
+    }
+
+    .problem_button {
+      display: block;
+      width: 100%;
+      padding-block: var(--space-4);
+      background: none;
+      border: 0;
+      color: inherit;
+      font: inherit;
+      text-align: start;
+      cursor: pointer;
+      .ready .is-active & {
+        color: var(--heading-accent);
+      }
+      .ready .problem_item:not(.is-active) & {
+        color: var(--text-2);
+      }
+      @media (hover: hover) {
+        .ready .problem_item:not(.is-active) &:hover {
+          color: var(--text);
+        }
+      }
+    }
+
+    /* One opens exactly as fast as the other closes, and both to the same
+       height, so the list never changes size. */
+    .problem_more {
+      height: var(--_copy, auto);
+      overflow: hidden;
+      transition:
+        height 400ms var(--open-ease),
+        visibility 400ms;
+      .ready .problem_item:not(.is-active) & {
+        height: 0;
+        visibility: hidden;
+      }
+    }
+
+    .problem_copy {
+      margin: 0;
+      padding-bottom: var(--space-4);
+      text-box: normal;
+    }
+
+    .problem_time {
+      position: absolute;
+      inset: auto 0 0;
+      height: 0.125rem;
+      background-color: var(--heading-accent);
+      transform-origin: left;
+      scale: 0 1;
+      .ready .is-active & {
+        scale: 1 1;
+      }
+      .motion.running:not(.paused) .is-active & {
+        animation: problem-time 7s linear both;
+      }
+    }
+
+    .problem_stage {
+      position: relative;
+      min-width: 0;
+      height: 25rem;
+      padding: var(--space-4);
+      background-color: var(--mock-stage);
+      border-radius: var(--radius-large);
+      overflow: clip;
+      @media (width >= 48rem) {
+        height: 32rem;
+      }
+      @media (width >= 64rem) {
+        height: 30rem;
+      }
+    }
+
+    .problem_top {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .problem_label {
+      margin: 0;
+      padding: var(--space-3) var(--space-4);
+      background-color: var(--mock-paper);
+      border-radius: var(--radius-round);
+      color: var(--mock-ink);
+      font-family: var(--heading-family);
+      font-size: var(--text-small);
+      font-weight: var(--heading-bold);
+    }
+
+    .problem_toggle {
+      display: none;
+      background-color: var(--mock-paper);
+      border-radius: var(--radius-round);
+      .motion & {
+        display: block;
+      }
+    }
+
+    .problem_scenes {
+      color: var(--mock-ink);
+      font-family: var(--mock-font);
+      font-size: var(--mock-text);
+      line-height: var(--line-height-huge);
+      & p {
+        margin: 0;
+        text-box: normal;
+      }
+      @media (width >= 48rem) {
+        font-size: var(--mock-text-wide);
+      }
+    }
+
+    .problem_scene {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: end;
+      justify-content: center;
+      padding: var(--space-4);
+      opacity: 0;
+      visibility: hidden;
+      transition:
+        opacity 400ms var(--open-ease),
+        visibility 400ms;
+      &.is-active {
+        opacity: 1;
+        visibility: visible;
+      }
+    }
+
+    .problem_photo {
+      position: absolute;
+      inset: 0;
+    }
+
+    .mock_window {
+      position: relative;
+      width: 100%;
+      max-width: 30rem;
+      background-color: var(--mock-paper);
+      border-radius: var(--mock-radius);
+      box-shadow: var(--mock-shadow);
+      overflow: clip;
+    }
+
+    .mock_bar {
+      padding: var(--space-2) var(--space-3);
+      background-color: var(--mock-chrome);
+      color: var(--mock-quiet);
+      font-size: 0.875em;
+      text-align: center;
+    }
+
+    .mock_sheet {
+      display: grid;
+      grid-template-columns: 1.5rem auto auto 1fr;
+      @media (width >= 48rem) {
+        grid-template-columns: 2rem 1fr 1fr 1.5fr;
+      }
+      & > span {
+        padding: var(--space-1);
+        border-top: var(--border-width) solid var(--mock-line);
+        border-left: var(--border-width) solid var(--mock-line);
+        white-space: nowrap;
+        @media (width >= 48rem) {
+          padding-inline: var(--space-2);
+        }
+      }
+      & > .mock_axis {
+        padding-inline: 0;
+        background-color: var(--mock-chrome);
+        border-left: 0;
+        color: var(--mock-quiet);
+        text-align: center;
+      }
+      & > .mock_head {
+        background-color: var(--mock-sheet);
+        color: var(--mock-paper);
+      }
+      & > .mock_flag {
+        background-color: var(--mock-flag);
+      }
+      & .mock_pop {
+        display: block;
+      }
+    }
+
+    .mock_phone {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+      width: 100%;
+      max-width: 21rem;
+      margin-bottom: calc(var(--space-4) * -1);
+      padding: var(--space-3) var(--space-2) var(--space-4);
+      background-color: var(--mock-night);
+      border-radius: var(--radius-large) var(--radius-large) 0 0;
+      box-shadow: var(--mock-shadow);
+      color: var(--mock-paper);
+    }
+
+    .mock_clock {
+      font-size: var(--mock-clock);
+      line-height: var(--line-height-medium);
+      text-align: center;
+    }
+
+    .mock_alert {
+      padding: var(--space-2) var(--space-3);
+      background-color: var(--mock-alert);
+      border-radius: var(--radius-main);
+    }
+
+    .mock_app {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.875em;
+      opacity: 0.75;
+    }
+
+    .mock_search {
+      padding: var(--space-1) var(--space-2);
+      border: var(--border-width) solid var(--mock-quiet);
+      border-radius: var(--mock-radius);
+      .problem_scenes & {
+        margin: var(--space-3);
+      }
+    }
+
+    .mock_files {
+      padding: 0 var(--space-3) var(--space-3);
+    }
+
+    .mock_file {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      padding-block: var(--space-2);
+      border-top: var(--border-width) solid var(--mock-line);
+    }
+
+    .mock_page {
+      flex: none;
+      width: 1.125rem;
+      height: 1.375rem;
+      background-color: var(--mock-chrome);
+      border: var(--border-width) solid var(--mock-quiet);
+      border-radius: var(--mock-radius-page);
+    }
+
+    .mock_name {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .mock_note {
+      display: none;
+      flex: none;
+      @media (width >= 48rem) {
+        display: block;
+      }
+      color: var(--mock-quiet);
+      font-size: 0.875em;
+    }
+
+    .motion .mock_pop {
+      opacity: 0;
+    }
+
+    .motion.seen .is-active .mock_pop {
+      animation: mock-pop 400ms calc(400ms + var(--_i) * 500ms) var(--open-ease)
+        forwards;
+    }
+
+    @keyframes problem-time {
+      from {
+        scale: 0 1;
+      }
+      to {
+        scale: 1 1;
+      }
+    }
+
+    @keyframes mock-pop {
+      from {
+        opacity: 0;
+        translate: 0 0.5rem;
+      }
+      to {
+        opacity: 1;
+        translate: 0 0;
+      }
+    }
+  }
+</style>
