@@ -13,14 +13,17 @@ build, so they need a design review.
 These are the annotations from the Figma frame, word for word, with where each
 one is built. The notes themselves are not shown on the site.
 
-### 02 Problem: three animated scenes
+### 02 Problem: one problem at a time
 
 Redesigned on 28 December 2026 at Matt's request, so it no longer matches Figma.
-The copy is the same. Each card now shows its problem: a messy desk (its windows
-can be moved with a mouse), a phone filling up with alerts at 11:47pm, and a
-search for a lost document. Each scene plays once as it scrolls into view and
-again after it has been off screen. Reduced motion shows the finished picture.
-Built in `src/components/section/BentoProblem.astro`.
+The copy is the same, plus a "Without TeamOwl" label. The three problems are a
+short list, with one open at a time and one drawing beside it: a spreadsheet, a
+phone at 23:47 and a file search. They move on every 7 seconds, with a pause
+button, and stop when someone picks one. Reduced motion never moves on by itself.
+
+The drawings must not look like TeamOwl. They use a system font and plain greys,
+with no brand colours, brand fonts or stickers, so the mess is clearly other
+tools. Built in `src/components/section/SplitProblem.astro`.
 
 ### 04 What you get: tool card slider
 
