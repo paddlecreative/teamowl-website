@@ -1,0 +1,541 @@
+---
+export type ToolMockupName =
+  "bookings" | "payments" | "cover" | "badges" | "checks" | "safety";
+
+interface Props {
+  /** Which tool to draw. Each one copies how the app looks. */
+  name: ToolMockupName;
+}
+
+const { name } = Astro.props;
+
+/** The icons the app uses, as single paths. */
+const icons = {
+  tick: "M20 6 9 17l-5-5",
+  file: "M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7zM14 2v4a2 2 0 0 0 2 2h4M16 13H8M16 17H8",
+  bell: "M10.268 21a2 2 0 0 0 3.464 0M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326",
+  award:
+    "m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526M12 14a6 6 0 1 0 0-12 6 6 0 0 0 0 12",
+  download: "M12 15V3M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5",
+};
+
+const stroke = {
+  viewBox: "0 0 24 24",
+  fill: "none",
+  stroke: "currentColor",
+  "stroke-width": 2.25,
+  "stroke-linecap": "round",
+  "stroke-linejoin": "round",
+} as const;
+
+/** The top of each screen. All names and numbers are made up. */
+const heads = {
+  bookings: { tone: "accent", first: "Stage 2", second: "Tuesdays, 4:30pm" },
+  payments: { tone: "brand", first: "November", second: "lesson fees" },
+  cover: { tone: "dark", first: "Stage 1", second: "Saturday, 9am" },
+  badges: { tone: "accent", first: "Ava", second: "Stage 2" },
+  checks: { tone: "brand", first: "Your team's", second: "checks" },
+  safety: { tone: "accent", first: "Riverside Pool", second: "Safety file" },
+};
+
+const queue = [
+  { name: "Ava, 6", note: "Said yes today", status: "Booked", tone: "brand" },
+  { name: "Isla, 5", note: "Since 3 Nov", status: "Next", tone: "smoke" },
+  { name: "Noah, 6", note: "Since 9 Nov", status: "2nd", tone: "smoke" },
+];
+
+const fees = [
+  { name: "Ava's family", note: "£40", status: "Paid", tone: "brand" },
+  { name: "Leo's family", note: "£40", status: "Paid", tone: "brand" },
+  {
+    name: "Isla's family",
+    note: "£40",
+    status: "Retry Friday",
+    tone: "dark",
+  },
+];
+
+const replies = [
+  { name: "Tom", text: "Yes, I can do it", yes: true },
+  { name: "Beth", text: "Sorry, I'm away" },
+  { name: "Sam", text: "No reply yet" },
+];
+
+const skills = [
+  "Jump in safely",
+  "Float on my back",
+  "Push and glide",
+  "Swim 5 metres",
+];
+
+const team = [
+  { name: "Priya", checks: [true, true, true] },
+  { name: "Tom", checks: [true, true, false] },
+  { name: "Beth", checks: [true, true, true] },
+  { name: "Sam", checks: [true, true, true] },
+];
+
+const documents = [
+  { name: "NOP", note: "In date" },
+  { name: "EAP", note: "In date" },
+  { name: "Risk assessments", note: "4 in date" },
+  { name: "Pool hire", note: "Signed" },
+];
+
+const AVATARS = ["theme-brand", "theme-accent", "theme-dark"];
+const head = heads[name];
+---
+
+{/* A picture of the app, so it is hidden from screen readers. */}
+<div class="mockup_wrap" aria-hidden="true">
+  <div class="mockup_screen theme-smoke">
+    <div class={`mockup_head theme-${head.tone}`}>
+      <p class="mockup_title">
+        <span>{head.first}</span>
+        {head.second}
+      </p>
+      {name === "bookings" && (
+        <div class="mockup_meter">
+          <span class="mockup_bar" style="--_done: 1" />8 of 8 taken
+        </div>
+      )}
+      {name === "payments" && (
+        <>
+          <p class="mockup_total">£2,480</p>
+          <div class="mockup_meter">
+            <span class="mockup_bar" style="--_done: 0.97" />
+            62 of 64 paid
+          </div>
+        </>
+      )}
+      {name === "badges" && (
+        <>
+          <div class="mockup_meter">
+            <span class="mockup_bar" style="--_done: 1" />
+            10 of 10 done
+          </div>
+          <span class="mockup_award theme-brand">
+            <svg {...stroke}>
+              <path d={icons.award} />
+            </svg>
+          </span>
+        </>
+      )}
+    </div>
+
+    <div class="mockup_body">
+      {name === "bookings" && (
+        <>
+          <p class="mockup_heading">Waiting list</p>
+          <div class="mockup_list theme-light">
+            {queue.map((row, index) => (
+              <div class="mockup_row">
+                <span class={`mockup_avatar ${AVATARS[index]}`}>
+                  {row.name[0]}
+                </span>
+                <span class="mockup_name">
+                  {row.name}
+                  <small>{row.note}</small>
+                </span>
+                <span class={`mockup_badge theme-${row.tone}`}>
+                  {row.status}
+                </span>
+              </div>
+            ))}
+          </div>
+        </>
+      )}
+
+      {name === "payments" && (
+        <div class="mockup_list theme-light">
+          {fees.map((row) => (
+            <div class="mockup_row">
+              <span class="mockup_name">
+                {row.name}
+                <small>{row.note}</small>
+              </span>
+              <span class={`mockup_badge theme-${row.tone}`}>{row.status}</span>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {name === "cover" && (
+        <>
+          <div class="mockup_swap theme-light">
+            <span class="mockup_name mockup_off">Priya</span>
+            <span class="mockup_badge theme-smoke">Off sick</span>
+          </div>
+          <p class="mockup_heading">Who can cover?</p>
+          <div class="mockup_replies">
+            {replies.map((reply, index) => (
+              <div class="mockup_reply">
+                <span class={`mockup_avatar ${AVATARS[index]}`}>
+                  {reply.name[0]}
+                </span>
+                <span
+                  class:list={[
+                    "mockup_bubble",
+                    reply.yes ? "theme-accent" : "theme-light",
+                  ]}
+                >
+                  <small>{reply.name}</small>
+                  {reply.text}
+                </span>
+              </div>
+            ))}
+          </div>
+        </>
+      )}
+
+      {name === "badges" && (
+        <>
+          <div class="mockup_list theme-light">
+            {skills.map((skill) => (
+              <div class="mockup_row">
+                <span class="mockup_check theme-accent">
+                  <svg {...stroke}>
+                    <path d={icons.tick} />
+                  </svg>
+                </span>
+                <span class="mockup_name">{skill}</span>
+              </div>
+            ))}
+          </div>
+          <p class="mockup_notice theme-brand">Ready for Stage 3</p>
+        </>
+      )}
+
+      {name === "checks" && (
+        <>
+          <div class="mockup_table theme-light">
+            <span></span>
+            <small>Award</small>
+            <small>DBS</small>
+            <small>First aid</small>
+            {team.map((person) => (
+              <>
+                <span class="mockup_name">{person.name}</span>
+                {person.checks.map((ok) => (
+                  <span
+                    class:list={[
+                      "mockup_check",
+                      ok ? "theme-brand" : "theme-dark",
+                    ]}
+                  >
+                    <svg {...stroke}>
+                      <path d={ok ? icons.tick : "M12 5v8M12 18.5v.01"} />
+                    </svg>
+                  </span>
+                ))}
+              </>
+            ))}
+          </div>
+          <div class="mockup_notice theme-dark">
+            <svg {...stroke}>
+              <path d={icons.bell} />
+            </svg>
+            <span>
+              Tom's first aid
+              <small>Runs out in 30 days</small>
+            </span>
+          </div>
+        </>
+      )}
+
+      {name === "safety" && (
+        <>
+          <div class="mockup_files">
+            {documents.map((document) => (
+              <div class="mockup_file theme-light">
+                <svg {...stroke}>
+                  <path d={icons.file} />
+                </svg>
+                <span class="mockup_name">
+                  {document.name}
+                  <small>{document.note}</small>
+                </span>
+              </div>
+            ))}
+          </div>
+          <p class="mockup_button theme-accent">
+            <svg {...stroke}>
+              <path d={icons.download} />
+            </svg>
+            Download the pack
+          </p>
+        </>
+      )}
+    </div>
+  </div>
+</div>
+
+<style is:global>
+  @layer components {
+    /* Drawn 280 units wide, then scaled as one piece like a picture. */
+    .mockup_wrap {
+      container-type: inline-size;
+      width: 100%;
+    }
+
+    .mockup_screen {
+      --_u: calc(100cqw / 280);
+      display: flex;
+      flex-direction: column;
+      min-height: calc(var(--_u) * 390);
+      border-radius: calc(var(--_u) * 24);
+      box-shadow: var(--shadow-main);
+      font-size: calc(var(--_u) * 16);
+      font-weight: var(--primary-medium);
+      line-height: var(--line-height-large);
+      overflow: clip;
+      & p {
+        margin: 0;
+      }
+      & svg {
+        display: block;
+        flex: none;
+        width: calc(var(--_u) * 20);
+      }
+      & small {
+        display: block;
+        font-size: calc(var(--_u) * 13);
+        font-weight: var(--primary-regular);
+      }
+    }
+
+    .mockup_head {
+      position: relative;
+      padding: calc(var(--_u) * 20) calc(var(--_u) * 18);
+    }
+
+    .mockup_title {
+      font-family: var(--heading-family);
+      font-size: calc(var(--_u) * 25);
+      font-weight: var(--heading-bold);
+      line-height: var(--line-height-medium);
+      letter-spacing: var(--letter-spacing-tight);
+      & span {
+        display: block;
+      }
+      .mockup_head:not(.theme-brand) & {
+        color: var(--heading-accent);
+        & span {
+          color: var(--text);
+        }
+      }
+      .mockup_head.theme-brand & span {
+        color: var(--heading-accent);
+      }
+    }
+
+    .mockup_total {
+      padding-top: calc(var(--_u) * 14);
+      font-family: var(--heading-family);
+      font-size: calc(var(--_u) * 48);
+      font-weight: var(--heading-bold);
+      line-height: var(--line-height-small);
+      letter-spacing: var(--letter-spacing-tight);
+    }
+
+    .mockup_meter {
+      display: flex;
+      align-items: center;
+      gap: calc(var(--_u) * 10);
+      margin-top: calc(var(--_u) * 14);
+      font-size: calc(var(--_u) * 14);
+      font-weight: var(--primary-bold);
+      white-space: nowrap;
+    }
+
+    .mockup_bar {
+      flex: 1;
+      height: calc(var(--_u) * 8);
+      border-radius: var(--radius-round);
+      background: linear-gradient(var(--heading-accent), var(--heading-accent))
+        0 0 / calc(var(--_done) * 100%) 100% no-repeat var(--border);
+    }
+
+    .mockup_award {
+      position: absolute;
+      top: calc(var(--_u) * 16);
+      right: calc(var(--_u) * 16);
+      display: grid;
+      place-items: center;
+      width: calc(var(--_u) * 60);
+      aspect-ratio: 1;
+      border-radius: var(--radius-round);
+      rotate: 8deg;
+      .mockup_screen & svg {
+        width: calc(var(--_u) * 34);
+      }
+    }
+
+    .mockup_body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: calc(var(--_u) * 10);
+      /* Room at the end for the sticker, so it never covers a word. */
+      padding: calc(var(--_u) * 14) calc(var(--_u) * 12) calc(var(--_u) * 40);
+    }
+
+    .mockup_heading {
+      font-family: var(--heading-family);
+      font-size: calc(var(--_u) * 18);
+      font-weight: var(--heading-bold);
+    }
+
+    .mockup_list {
+      border-radius: calc(var(--_u) * 14);
+    }
+
+    .mockup_row {
+      display: flex;
+      align-items: center;
+      gap: calc(var(--_u) * 10);
+      padding: calc(var(--_u) * 9) calc(var(--_u) * 12);
+      &:not(:last-child) {
+        border-bottom: var(--border-width-thin) solid var(--background-3);
+      }
+      &:has(small) {
+        padding-block: calc(var(--_u) * 14);
+      }
+    }
+
+    .mockup_name {
+      flex: 1;
+      min-width: 0;
+      line-height: var(--line-height-medium);
+    }
+
+    .mockup_avatar {
+      flex: none;
+      display: grid;
+      place-items: center;
+      width: calc(var(--_u) * 36);
+      aspect-ratio: 1;
+      border-radius: var(--radius-round);
+      font-family: var(--heading-family);
+      font-weight: var(--heading-bold);
+      &.theme-dark {
+        color: var(--heading-accent);
+      }
+    }
+
+    .mockup_badge {
+      flex: none;
+      padding: 0.3em 0.75em;
+      border-radius: var(--radius-round);
+      font-size: calc(var(--_u) * 13);
+      white-space: nowrap;
+      &.theme-dark {
+        color: var(--heading-accent);
+      }
+    }
+
+    .mockup_swap {
+      display: flex;
+      align-items: center;
+      padding: calc(var(--_u) * 10) calc(var(--_u) * 12);
+      border-radius: calc(var(--_u) * 14);
+    }
+
+    .mockup_off {
+      text-decoration: line-through;
+    }
+
+    .mockup_replies {
+      display: grid;
+      gap: calc(var(--_u) * 8);
+    }
+
+    .mockup_reply {
+      display: flex;
+      align-items: end;
+      gap: calc(var(--_u) * 8);
+    }
+
+    .mockup_bubble {
+      padding: calc(var(--_u) * 7) calc(var(--_u) * 14);
+      border-radius: calc(var(--_u) * 16);
+      border-bottom-left-radius: calc(var(--_u) * 4);
+      line-height: var(--line-height-medium);
+    }
+
+    .mockup_check {
+      display: grid;
+      place-items: center;
+      width: calc(var(--_u) * 26);
+      aspect-ratio: 1;
+      border-radius: var(--radius-round);
+      &.theme-dark {
+        color: var(--heading-accent);
+      }
+      .mockup_row & {
+        border-radius: calc(var(--_u) * 7);
+      }
+      .mockup_screen & svg {
+        width: calc(var(--_u) * 16);
+      }
+    }
+
+    .mockup_notice {
+      display: flex;
+      align-items: center;
+      gap: calc(var(--_u) * 10);
+      padding: calc(var(--_u) * 10) calc(var(--_u) * 14);
+      border-radius: calc(var(--_u) * 14);
+      line-height: var(--line-height-medium);
+      &.theme-dark svg {
+        color: var(--heading-accent);
+      }
+    }
+
+    .mockup_table {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr 1.2fr;
+      align-items: center;
+      justify-items: center;
+      gap: calc(var(--_u) * 9) calc(var(--_u) * 4);
+      padding: calc(var(--_u) * 12);
+      border-radius: calc(var(--_u) * 14);
+      white-space: nowrap;
+      & .mockup_name {
+        justify-self: start;
+      }
+    }
+
+    .mockup_files {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: calc(var(--_u) * 8);
+    }
+
+    .mockup_file {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: calc(var(--_u) * 10);
+      min-height: calc(var(--_u) * 98);
+      padding: calc(var(--_u) * 12);
+      border-radius: calc(var(--_u) * 14);
+      & svg {
+        color: var(--heading-accent);
+      }
+      & .mockup_name {
+        flex: none;
+      }
+    }
+
+    .mockup_button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: calc(var(--_u) * 8);
+      padding: calc(var(--_u) * 11);
+      border-radius: var(--radius-round);
+      font-weight: var(--primary-bold);
+    }
+  }
+</style>

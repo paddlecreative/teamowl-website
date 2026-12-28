@@ -1,11 +1,10 @@
 ---
 import Button from "@/components/Button.astro";
 import Sticker from "@/components/item/Sticker.astro";
-import Icon from "@/components/media/Icon.astro";
+import ToolMockup from "@/components/item/ToolMockup.astro";
 import Heading from "@/components/typography/Heading.astro";
 import Paragraph from "@/components/typography/Paragraph.astro";
 import Section from "@/components/wrapper/Section.astro";
-import mark from "@/assets/logo/mark.svg";
 import type { Tool } from "@/data/home.ts";
 
 interface Props {
@@ -115,27 +114,11 @@ const total = pad(tools.length);
             </a>
           </div>
           <div class="tools_visual">
-            <div class="tools_screen theme-light">
-              <div class="tools_screen_top">
-                <Icon src={mark} />
-                <div>
-                  <p class="tools_screen_title">{tool.screen.title}</p>
-                  <p class="tools_screen_detail">{tool.screen.detail}</p>
-                </div>
-              </div>
-              <ul>
-                {tool.screen.rows.map((row) => (
-                  <li class="tools_row">
-                    <span>{row.name}</span>
-                    <span class:list={["tools_status", `theme-${row.tone}`]}>
-                      {row.status}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            <ToolMockup name={tool.mockup} />
             <div class="tools_sticker">
-              <Sticker color="prussian">{tool.sticker}</Sticker>
+              <Sticker color="prussian" variant="small">
+                {tool.sticker}
+              </Sticker>
             </div>
           </div>
         </article>
@@ -333,6 +316,7 @@ const total = pad(tools.length);
         visibility var(--stack-duration);
       @media (width >= 48rem) {
         flex-direction: row;
+        gap: var(--space-4);
         min-height: 31.25rem;
         padding: var(--space-6);
       }
@@ -386,66 +370,20 @@ const total = pad(tools.length);
 
     .tools_visual {
       position: relative;
-      align-self: stretch;
-      padding-bottom: var(--space-5);
+      align-self: center;
+      width: 100%;
+      max-width: 17rem;
+      padding-bottom: var(--space-4);
       @media (width >= 48rem) {
-        flex: 0 0 43%;
-        align-self: flex-start;
-        margin-top: var(--space-4);
+        max-width: 20rem;
+        flex: 0 0 48%;
       }
-    }
-
-    .tools_screen {
-      padding: var(--space-4);
-      border-radius: var(--radius-main);
-      box-shadow: var(--shadow-small);
-      line-height: var(--line-height-large);
-    }
-
-    .tools_screen_top {
-      display: flex;
-      align-items: center;
-      gap: var(--space-2);
-      padding-bottom: var(--space-3);
-    }
-
-    .tools_screen_title {
-      font-weight: var(--primary-bold);
-      font-size: var(--text-small);
-    }
-
-    .tools_screen_detail {
-      margin-top: var(--space-1);
-      color: var(--text-2);
-      font-size: var(--text-caption);
-    }
-
-    .tools_row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-1);
-      padding-block: var(--space-2);
-      border-top: var(--border-width-thin) solid var(--background-2);
-      font-size: var(--text-small);
-      font-weight: var(--primary-medium);
-      &:last-child {
-        padding-bottom: 0;
-      }
-    }
-
-    .tools_status {
-      padding: var(--space-1) var(--space-2);
-      border-radius: var(--radius-round);
-      font-size: var(--text-caption);
-      white-space: nowrap;
     }
 
     .tools_sticker {
       position: absolute;
       bottom: 0;
-      left: 50%;
-      translate: -40% 0;
+      right: calc(var(--space-3) * -1);
       white-space: nowrap;
     }
   }
