@@ -108,6 +108,12 @@ kept level. They sit across the phone's edge, so they are clearly about the app.
 and safe. Only the words are Lime, so the button stands out.
 Built in `src/components/section/HeroHome.astro`.
 
+The photo is now the fallback. Most visitors see a silent background video in its
+place, played by SuperMoo at Matt's request. To change the video, swap `VIDEO_ID` in
+that file. The photo shows instead for reduced motion, or if SuperMoo can't be
+reached. The frame is taller than it is wide and stops just behind the phone, so only
+the middle of a wide clip is seen.
+
 ### Hero: scroll effect
 
 Added after review on 23 December 2026. As the page scrolls, the hero

@@ -16,6 +16,10 @@ interface Props {
 
 const { render = true } = Astro.props;
 
+/** The hero video, hosted on SuperMoo. To change it, swap this id. */
+const VIDEO_ID = "32687c4c-3ea7-40d8-874c-9e483e4f9cc3";
+const VIDEO_POSTER = `https://app.supermoo.co/api/embed/poster/${VIDEO_ID}`;
+
 /** The icons the app uses, as single paths. */
 const icons = {
   today:
@@ -126,9 +130,38 @@ const stroke = {
                 alt="A teacher laughing in the pool with two young swimmers in blue caps."
                 variant="constrained"
                 sizes="(min-width: 64rem) 46rem, 100vw"
-                loading="eager"
-                fetchPriority="high"
               />
+              {/* The SuperMoo background player. It is decoration, so it is inert. */}
+              <div
+                class="hero_video"
+                data-supermoo-bg={VIDEO_ID}
+                style={`background-image: url("${VIDEO_POSTER}")`}
+                inert
+              />
+              {/* Runs before the player starts. Shows the photo instead of the video
+                  for reduced motion, or if SuperMoo can't be reached. */}
+              <script is:inline define:vars={{ poster: VIDEO_POSTER }}>
+                (() => {
+                  const frame = document.querySelector(".hero_photo");
+                  const video = frame.querySelector(".hero_video");
+                  const showPhoto = () => {
+                    video.remove();
+                    frame.classList.add("is-photo");
+                  };
+                  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+                    showPhoto();
+                    return;
+                  }
+                  const test = new Image();
+                  test.onerror = showPhoto;
+                  test.src = poster;
+                })();
+              </script>
+              <script
+                is:inline
+                defer
+                src="https://app.supermoo.co/embed/bg.js"
+              ></script>
             </div>
             <div class="hero_phone" aria-hidden="true">
               <div class="hero_screen theme-smoke">
@@ -346,6 +379,26 @@ const stroke = {
         object-fit: cover;
         object-position: 0 0;
       }
+      /* With the video, the frame stops just behind the phone, so the middle of
+         the clip is what people see. */
+      &:not(.is-photo) {
+        right: 38cqw;
+        @container (width >= 36rem) {
+          right: 33cqw;
+        }
+        & img {
+          display: none;
+        }
+      }
+    }
+
+    .hero_video {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background-color: var(--dark-800);
+      background-position: center;
+      background-size: cover;
     }
 
     /* One unit is one pixel of the real app, which is 390 by 844. */
