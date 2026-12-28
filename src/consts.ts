@@ -10,8 +10,10 @@ export const SITE_LOCALE = "en-GB";
 /** Routes excluded from search and the sitemap. Surrounding slashes are ignored. */
 export const NOINDEX_ROUTES: string[] = ["/404"];
 
-/** Where every "Try for free" button lands. Point this at the app once its address is confirmed. */
-export const SIGN_UP_URL = "/sign-up";
+/** Where swim schools' emails go. Shown on the early access page. */
+export const CONTACT_EMAIL = "hello@teamowl.co.uk";
+/** Where every "Try for free" button lands. Point this at the app's sign-up page once the app is open. */
+export const SIGN_UP_URL = "/early-access";
 /** Where "Log in" lands. Point this at the app once its address is confirmed. */
 export const LOG_IN_URL = "/log-in";
 /** Email provider endpoint for the safety checklist form. While empty, nothing is sent or saved. */
