@@ -14,6 +14,8 @@ export const NOINDEX_ROUTES: string[] = ["/404"];
 export const CONTACT_EMAIL = "hello@teamowl.co.uk";
 /** The company behind TeamOwl. */
 export const COMPANY_NAME = "Wise Old Owls Ltd";
+/** Its number at Companies House. */
+export const COMPANY_NUMBER = "17561430";
 /**
  * Google Search Console code: the `content` value from Google's "HTML tag"
  * option. Keep it here: Google rechecks it. While empty, no tag is added.

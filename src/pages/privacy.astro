@@ -1,0 +1,229 @@
+---
+import Layout from "@/layouts/BaseLayout.astro";
+import Heading from "@/components/typography/Heading.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+import RichText from "@/components/typography/RichText.astro";
+import FormattedDate from "@/components/utility/FormattedDate.astro";
+import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
+import Section from "@/components/wrapper/Section.astro";
+import { COMPANY_NAME, COMPANY_NUMBER, CONTACT_EMAIL } from "@/consts.ts";
+
+/** Change this whenever the wording below changes. */
+const updated = new Date("2026-12-28");
+const mailto = `mailto:${CONTACT_EMAIL}`;
+---
+
+<Layout
+  title="Privacy policy"
+  description="What personal information the TeamOwl website collects, why we need it, who helps us look after it, how long we keep it, and the rights you have over it."
+  navOverlap={true}
+>
+  {/* Title */}
+  <Section theme="dark" paddingTop="navoverlap" paddingBottom="medium">
+    <ContentWrapper>
+      <Heading tag="h1" variant="h1" class="heading-accent">
+        Your privacy,
+        <br />
+        <strong>in plain English.</strong>
+      </Heading>
+      <Paragraph variant="large" maxWidth={52}>
+        What we collect when you visit this website or email us, what we do with
+        it, and the choices you have.
+      </Paragraph>
+      <Paragraph>
+        Last updated <FormattedDate date={updated} />
+      </Paragraph>
+    </ContentWrapper>
+  </Section>
+
+  {/* Policy */}
+  <Section theme="light">
+    <RichText maxWidth={68}>
+      <h2 class="text-style-h4">The short version</h2>
+      <ul>
+        <li>
+          We collect very little: what you email us, and the technical details
+          needed to show you the website.
+        </li>
+        <li>
+          We don't show adverts, and we don't follow you around other websites.
+        </li>
+        <li>We never sell your information.</li>
+        <li>You can ask to see, correct or delete what we hold at any time.</li>
+      </ul>
+
+      <h2 class="text-style-h4">Who we are</h2>
+      <p>
+        TeamOwl is run by {COMPANY_NAME}, company number {COMPANY_NUMBER},
+        registered in England and Wales. We decide how the information described
+        here is used, which makes us the "controller" in data protection law.
+      </p>
+      <p>
+        For anything about your privacy, email{" "}
+        <a href={mailto}>{CONTACT_EMAIL}</a>.
+      </p>
+
+      <h2 class="text-style-h4">What this policy covers</h2>
+      <p>
+        This policy covers this website and the emails you send us. The TeamOwl
+        app isn't open yet. It will have its own privacy information, including
+        how swim schools' records are looked after.
+      </p>
+
+      <h2 class="text-style-h4">What we collect and why</h2>
+      <h3 class="text-style-h6">When you email us</h3>
+      <p>
+        We receive your name, your email address and whatever you choose to tell
+        us, such as your swim school's name, town and size. We use it to reply
+        and to talk to you about early access.
+      </p>
+      <p>
+        Our legal reason is "legitimate interests": you've contacted us, and we
+        need these details to answer. You don't have to give us anything, but we
+        can't reply without an email address.
+      </p>
+      <p>
+        Please don't send us details about your swimmers, especially children or
+        anyone's health. We don't need them.
+      </p>
+
+      <h3 class="text-style-h6">When you visit the website</h3>
+      <p>
+        Your browser sends technical details, such as your IP address (the
+        number that identifies your internet connection), the page you asked
+        for, and your browser and device type. These are used to deliver the
+        page and to protect the website from attacks.
+      </p>
+      <p>
+        Our legal reason is "legitimate interests": we need a website that works
+        and is secure.
+      </p>
+
+      <h3 class="text-style-h6">When the home page video plays</h3>
+      <p>
+        The video comes from a hosting service called SuperMoo, so your browser
+        connects to it when you open the home page. SuperMoo and its video
+        supplier, Mux, receive your IP address, your browser and device type,
+        the page you came from, and details of how the video played. SuperMoo
+        says that IP addresses are shortened before they are stored, and that
+        viewing records are kept for no more than 100 days.
+      </p>
+      <p>
+        Our legal reason is "legitimate interests": showing you what TeamOwl is
+        about with a video that plays reliably.
+      </p>
+
+      <h3 class="text-style-h6">The safety checklist form</h3>
+      <p>
+        The checklist isn't available yet. If you enter your email address in
+        that form today, it isn't sent to us or saved. We'll update this policy
+        before that changes.
+      </p>
+
+      <h2 class="text-style-h4">Cookies</h2>
+      <p>
+        Our own pages don't set any cookies. SuperMoo says its video player
+        doesn't either, though it may save your sound on or off choice in your
+        browser.
+      </p>
+
+      <h2 class="text-style-h4">Who we share it with</h2>
+      <p>We only share information with companies that help us run TeamOwl:</p>
+      <ul>
+        <li>
+          <strong>Cloudflare</strong> hosts and protects the website.
+        </li>
+        <li>
+          <strong>SuperMoo</strong> hosts the home page video, using Mux to
+          stream it and Vercel to run its player.
+        </li>
+        <li>
+          <strong>Our email provider</strong> stores the emails you send us.
+        </li>
+      </ul>
+      <p>
+        We may also have to share information if the law requires it, or with a
+        new owner if the business is ever sold.
+      </p>
+
+      <h2 class="text-style-h4">Information that leaves the UK</h2>
+      <p>
+        Some of these companies handle information outside the UK, including in
+        the United States and the European Union. Cloudflare, Mux and Vercel
+        rely on the UK Extension to the EU-US Data Privacy Framework, a scheme
+        the UK government has approved for sending information to the United
+        States, with standard data protection contracts as a back-up. Email us
+        if you'd like to know more about these protections.
+      </p>
+
+      <h2 class="text-style-h4">How long we keep it</h2>
+      <ul>
+        <li>
+          <strong>Emails about early access:</strong> up to 24 months after we
+          last heard from you, then we delete them. If you become a customer,
+          we'll keep what we need to run your account.
+        </li>
+        <li>
+          <strong>Privacy requests and complaints:</strong> up to 6 years, so we
+          can show how we dealt with them.
+        </li>
+        <li>
+          <strong>Technical details from website visits:</strong> we don't keep
+          our own copy. The companies above keep them for limited periods under
+          their own policies.
+        </li>
+      </ul>
+
+      <h2 class="text-style-h4">Your rights</h2>
+      <p>You can ask us to:</p>
+      <ul>
+        <li>give you a copy of the information we hold about you</li>
+        <li>correct anything that's wrong or incomplete</li>
+        <li>delete your information</li>
+        <li>limit how we use it while a question is sorted out</li>
+        <li>
+          pass it to you or another company in a format that's easy to reuse, in
+          some cases
+        </li>
+      </ul>
+      <p>
+        <strong>You can also object to how we use your information</strong>,
+        because we rely on legitimate interests. We'll stop unless we have a
+        very strong reason not to. If you just want us to stop emailing you,
+        tell us and we will.
+      </p>
+      <p>
+        It's free to ask. Email <a href={mailto}>{CONTACT_EMAIL}</a> and we'll
+        reply within one month. We may need to check who you are first. If a
+        request is complicated we may need up to two more months, and we'll tell
+        you if so.
+      </p>
+      <p>
+        We don't make any decisions about you using automated systems alone.
+      </p>
+
+      <h2 class="text-style-h4">If you're not happy</h2>
+      <p>
+        You have the right to complain to us about how we've used your
+        information. Email <a href={mailto}>{CONTACT_EMAIL}</a> with "Privacy
+        complaint" in the subject line. We'll confirm we've received it within
+        30 days, look into it without delay, and tell you the outcome.
+      </p>
+      <p>
+        You can also complain to the Information Commissioner's Office, the UK's
+        data protection regulator, at
+        <a href="https://ico.org.uk/make-a-complaint/">
+          ico.org.uk/make-a-complaint
+        </a>
+        .
+      </p>
+
+      <h2 class="text-style-h4">Changes to this policy</h2>
+      <p>
+        We'll update this page when things change, such as when the app or the
+        checklist opens, and change the date at the top. If a change affects
+        information you've already given us, we'll email you.
+      </p>
+    </RichText>
+  </Section>
+</Layout>
