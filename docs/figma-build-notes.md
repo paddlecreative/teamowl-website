@@ -88,15 +88,41 @@ on the bottom edge of the screen (`src/assets/logo/wordmark.svg`).
 Changed after review on 28 December 2026: the hole in the "o" winks once each time
 the end of the page comes into view. Off for reduced motion.
 
+### 01 Hero: the app, with callouts
+
+Redesigned on 28 December 2026 at Matt's request, so it no longer matches Figma.
+The headline, text and buttons are the same. They sit on the left, on Prussian. On
+the right is one bright photo of a teacher laughing in the pool with two young
+swimmers, with a phone in front. The photo is S8 in the Figma photo library, chosen
+because Matt asked for a teacher and child in the water. It used to be in the
+checklist section, which now has S4, so no photo repeats on the page. Keep the faces
+clear of the phone and the callouts.
+
+The phone shows the app's real Today screen in full, drawn in code from the app's own
+layout and icons, with made-up names. Update it if that screen changes. It stands
+taller than the photo and leans over its right edge at a slight angle, so the photo
+and some space sit between it and the text.
+
+The three callouts use the dark pill sticker from page 47 of the brand guidelines,
+kept level. They sit across the phone's edge, so they are clearly about the app. They match the three promises in the headline: full, paid
+and safe. Only the words are Lime, so the button stands out.
+Built in `src/components/section/HeroHome.astro`.
+
+The photo is now the fallback. Most visitors see a silent background video in its
+place, played by SuperMoo at Matt's request. To change the video, swap `VIDEO_ID` in
+that file. The photo shows instead for reduced motion, or if SuperMoo can't be
+reached. The frame is taller than it is wide and stops just behind the phone, so only
+the middle of a wide clip is seen.
+
 ### Hero: scroll effect
 
-Added after review on 23 December 2026. As the page scrolls, the hero photo
+Added after review on 23 December 2026. As the page scrolls, the hero
 narrows and its corners round off, with Lime behind it. Reference: lassie.ai.
 The movement is eased, so it starts and ends gently and trails the scroll a
 little. Page scrolling is smoothed too, with Lenis
 (`src/utils/smooth-scroll.ts`). Both are off for reduced motion.
 Built in `src/components/section/HeroHome.astro`.
-On 28 December 2026 the photo was set to narrow by less than half as much as before.
+On 28 December 2026 the hero was set to narrow by less than half as much as before.
 
 ### 09 Final call to action: full width photo
 

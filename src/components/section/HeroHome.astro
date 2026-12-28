@@ -1,11 +1,12 @@
 ---
 import Button from "@/components/Button.astro";
+import Icon from "@/components/media/Icon.astro";
 import Img from "@/components/media/Img.astro";
-import Heading from "@/components/typography/Heading.astro";
 import Paragraph from "@/components/typography/Paragraph.astro";
 import ButtonWrapper from "@/components/wrapper/ButtonWrapper.astro";
 import Section from "@/components/wrapper/Section.astro";
-import photo from "@/assets/images/hero-teacher-and-swimmer.jpg";
+import lesson from "@/assets/images/hero-teacher-in-pool-with-swimmers.jpg";
+import mark from "@/assets/logo/mark.svg";
 import { SIGN_UP_URL } from "@/consts.ts";
 
 interface Props {
@@ -14,42 +15,232 @@ interface Props {
 }
 
 const { render = true } = Astro.props;
+
+/** The hero video, hosted on SuperMoo. To change it, swap this id. */
+const VIDEO_ID = "32687c4c-3ea7-40d8-874c-9e483e4f9cc3";
+const VIDEO_POSTER = `https://app.supermoo.co/api/embed/poster/${VIDEO_ID}`;
+
+/** The icons the app uses, as single paths. */
+const icons = {
+  today:
+    "M9 2h6a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M12 11h4M12 16h4M8 11h.01M8 16h.01",
+  timetable:
+    "M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01",
+  swimmers:
+    "M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1",
+  team: "M18 21a8 8 0 0 0-16 0M10 13a5 5 0 1 0 0-10 5 5 0 0 0 0 10M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3",
+  more: "M4 12h16M4 6h16M4 18h16",
+  requests:
+    "M22 12h-6l-2 3h-4l-2-3H2M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z",
+  messages: "M7.9 20A9 9 0 1 0 4 16.1L2 22Z",
+  venue:
+    "M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0M12 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6",
+  next: "m9 18 6-6-6-6",
+};
+
+const tiles = [
+  { icon: icons.requests, count: 3, label: "requests waiting", tone: "accent" },
+  { icon: icons.messages, count: 1, label: "new message", tone: "dark" },
+];
+
+const lessons = [
+  {
+    time: "4pm",
+    level: "Stage 1",
+    teacher: "Priya",
+    status: "Done",
+    tone: "brand",
+  },
+  {
+    time: "4:30pm",
+    level: "Stage 2",
+    teacher: "Priya",
+    status: "5 of 8 marked",
+    tone: "accent",
+  },
+  {
+    time: "5pm",
+    level: "Stage 3",
+    teacher: "Tom",
+    status: "0 of 8 marked",
+    tone: "smoke",
+  },
+  {
+    time: "5:30pm",
+    level: "Stage 4",
+    teacher: "Tom",
+    status: "0 of 6 marked",
+    tone: "smoke",
+  },
+];
+
+const tabs = [
+  { icon: icons.today, label: "Today" },
+  { icon: icons.timetable, label: "Timetable" },
+  { icon: icons.swimmers, label: "Swimmers" },
+  { icon: icons.team, label: "Team" },
+  { icon: icons.more, label: "More" },
+];
+
+const callouts = [
+  { name: "full", text: "Every place filled" },
+  { name: "paid", text: "Fees paid on time" },
+  { name: "safe", text: "Safety checks done" },
+];
+
+const stroke = {
+  fill: "none",
+  stroke: "currentColor",
+  "stroke-width": 2,
+  "stroke-linecap": "round",
+  "stroke-linejoin": "round",
+} as const;
 ---
 
 {render && (
   <div class="hero_wrap theme-brand">
     <div class="hero_frame">
-      <Section theme="dark" paddingTop="navoverlap" align="center" gap="0">
-        <Fragment slot="background">
-          <Img
-            src={photo}
-            fill={true}
-            position="60% 50%"
-            loading="eager"
-            fetchPriority="high"
-            quality="mid"
-          />
-          <div class="hero_overlay"></div>
-        </Fragment>
-        <div class="hero_content">
-          <Heading tag="h1" class="heading-accent">
-            Swim school software
-            <br />
-            <strong>that keeps every class full, paid and safe.</strong>
-          </Heading>
-          <Paragraph variant="large" maxWidth={64}>
-            Bookings, Direct Debit, teacher cover and safety paperwork for swim
-            schools, in one simple app.
-          </Paragraph>
-          <ButtonWrapper>
-            <Button href={SIGN_UP_URL}>Try for free</Button>
-            <Button href="#getting-started" emphasis="secondary">
-              See how it works
-            </Button>
-          </ButtonWrapper>
-          <Paragraph variant="small">
-            Free to try. We'll move your swimmers across for you.
-          </Paragraph>
+      <Section theme="dark" paddingTop="none" paddingBottom="none">
+        <div class="hero_layout">
+          <div class="hero_content">
+            <h1 class="hero_title text-style-h1 heading-accent">
+              Swim school software
+              <strong>that keeps every class full, paid and safe.</strong>
+            </h1>
+            <Paragraph variant="large" maxWidth={48}>
+              Bookings, Direct Debit, teacher cover and safety paperwork for
+              swim schools, in one simple app.
+            </Paragraph>
+            <ButtonWrapper>
+              <Button href={SIGN_UP_URL} emphasis="highlight">
+                Try for free
+              </Button>
+              <Button href="#getting-started" emphasis="secondary">
+                See how it works
+              </Button>
+            </ButtonWrapper>
+            <Paragraph variant="small">
+              Free to try. We'll move your swimmers across for you.
+            </Paragraph>
+          </div>
+          <div class="hero_stage">
+            <div class="hero_photo">
+              <Img
+                src={lesson}
+                alt="A teacher laughing in the pool with two young swimmers in blue caps."
+                variant="constrained"
+                sizes="(min-width: 64rem) 46rem, 100vw"
+              />
+              {/* The SuperMoo background player. It is decoration, so it is inert. */}
+              <div
+                class="hero_video"
+                data-supermoo-bg={VIDEO_ID}
+                style={`background-image: url("${VIDEO_POSTER}")`}
+                inert
+              />
+              {/* Runs before the player starts. Shows the photo instead of the video
+                  for reduced motion, or if SuperMoo can't be reached. */}
+              <script is:inline define:vars={{ poster: VIDEO_POSTER }}>
+                (() => {
+                  const frame = document.querySelector(".hero_photo");
+                  const video = frame.querySelector(".hero_video");
+                  const showPhoto = () => {
+                    video.remove();
+                    frame.classList.add("is-photo");
+                  };
+                  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+                    showPhoto();
+                    return;
+                  }
+                  const test = new Image();
+                  test.onerror = showPhoto;
+                  test.src = poster;
+                })();
+              </script>
+              <script
+                is:inline
+                defer
+                src="https://app.supermoo.co/embed/bg.js"
+              ></script>
+            </div>
+            <div class="hero_phone" aria-hidden="true">
+              <div class="hero_screen theme-smoke">
+                <div class="hero_app-top theme-brand">
+                  <div class="hero_app-status">
+                    <span>15:52</span>
+                    <span class="hero_app-island"></span>
+                    <span class="hero_app-battery"></span>
+                  </div>
+                  <div class="hero_app-school">
+                    <Icon src={mark} />
+                    Riverside Swim School
+                  </div>
+                  <p class="hero_app-title">
+                    <span>Hello Jo.</span>4 lessons today.
+                  </p>
+                </div>
+                <div class="hero_app-main">
+                  <p class="hero_app-heading">Needs you</p>
+                  <div class="hero_app-tiles">
+                    {tiles.map((tile) => (
+                      <div class={`hero_app-tile theme-${tile.tone}`}>
+                        <div class="hero_app-tile-icons">
+                          <svg viewBox="0 0 24 24" {...stroke}>
+                            <path d={tile.icon} />
+                          </svg>
+                          <svg viewBox="0 0 24 24" {...stroke}>
+                            <path d={icons.next} />
+                          </svg>
+                        </div>
+                        <span class="hero_app-count">{tile.count}</span>
+                        {tile.label}
+                      </div>
+                    ))}
+                  </div>
+                  <div>
+                    <p class="hero_app-heading">Today</p>
+                    <p class="hero_app-venue">
+                      <svg viewBox="0 0 24 24" {...stroke}>
+                        <path d={icons.venue} />
+                      </svg>
+                      Riverside Leisure Centre
+                    </p>
+                  </div>
+                  <div class="hero_app-list theme-light">
+                    {lessons.map((lesson) => (
+                      <div class="hero_app-row">
+                        <span class="hero_app-time">{lesson.time}</span>
+                        <span class="hero_app-lesson">
+                          {lesson.level}
+                          <small>{lesson.teacher}</small>
+                        </span>
+                        <span class={`hero_app-badge theme-${lesson.tone}`}>
+                          {lesson.status}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+                <div class="hero_app-tabs theme-light">
+                  {tabs.map((tab) => (
+                    <div class="hero_app-tab">
+                      <span>
+                        <svg viewBox="0 0 24 24" {...stroke}>
+                          <path d={tab.icon} />
+                        </svg>
+                      </span>
+                      {tab.label}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+            <ul class="hero_callouts">
+              {callouts.map((callout) => (
+                <li class={`hero_callout ${callout.name}`}>{callout.text}</li>
+              ))}
+            </ul>
+          </div>
         </div>
       </Section>
     </div>
@@ -105,7 +296,7 @@ const { render = true } = Astro.props;
 
 <style is:global>
   @layer components {
-    /* Scrolling away, the photo narrows and its corners round off. The lime
+    /* Scrolling away, the hero narrows and its corners round off. The lime
        wrapper shows behind it. */
     .hero_frame {
       --_progress: 0;
@@ -115,19 +306,367 @@ const { render = true } = Astro.props;
       );
     }
 
-    .hero_overlay {
-      background-color: color-mix(in srgb, var(--background) 45%, transparent);
+    .hero_layout {
+      position: relative;
+      display: grid;
+      gap: var(--space-5);
+      padding-block: calc(var(--nav-height) + var(--space-3)) var(--space-5);
+      @media (width >= 64rem) {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+        align-items: center;
+        gap: clamp(3rem, 7.5vw, 8rem);
+        /* With the ticker below it, the hero fills one screen. */
+        min-height: min(calc(100svh - 5rem), 56rem);
+        padding-bottom: var(--space-3);
+        padding-top: calc(var(--nav-height) + var(--space-6));
+      }
+      @media (width >= 80rem) {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      }
     }
 
     .hero_content {
       display: flex;
       flex-direction: column;
-      align-items: center;
-      gap: var(--space-6);
-      max-width: 65rem;
-      text-align: center;
+      gap: var(--space-4);
       & > * {
         margin-block: 0;
+      }
+      @media (width >= 64rem) {
+        gap: var(--space-5);
+        padding-bottom: var(--space-8);
+      }
+    }
+
+    .hero_title {
+      font-size: clamp(2.25rem, 1.1rem + 3.35vw, 4.25rem);
+      & strong {
+        display: block;
+      }
+    }
+
+    /* An artboard: everything inside is sized from its width. The phone stands
+       taller than the photo and leans over its right edge. */
+    .hero_stage {
+      position: relative;
+      container-type: inline-size;
+      justify-self: center;
+      width: 100%;
+      max-width: 36rem;
+      aspect-ratio: 0.95;
+      @media (width >= 40rem) {
+        aspect-ratio: 1.06;
+      }
+      @media (width >= 64rem) {
+        justify-self: end;
+        width: min(100%, (100svh - 14rem) * 1.06);
+        max-width: 46rem;
+      }
+    }
+
+    .hero_photo {
+      position: absolute;
+      inset: 8cqw 31cqw 8cqw 0;
+      @container (width >= 36rem) {
+        inset: 5cqw 27cqw 5cqw 0;
+      }
+      overflow: clip;
+      border-radius: var(--radius-large);
+      & img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 0 0;
+      }
+      /* With the video, the frame stops just behind the phone, so the middle of
+         the clip is what people see. */
+      &:not(.is-photo) {
+        right: 38cqw;
+        @container (width >= 36rem) {
+          right: 33cqw;
+        }
+        & img {
+          display: none;
+        }
+      }
+    }
+
+    .hero_video {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background-color: var(--dark-800);
+      background-position: center;
+      background-size: cover;
+    }
+
+    /* One unit is one pixel of the real app, which is 390 by 844. */
+    .hero_phone {
+      --_u: 0.115cqw;
+      --_frame: color-mix(in srgb, var(--dark-900) 60%, black);
+      position: absolute;
+      top: 50%;
+      right: 2cqw;
+      translate: 0 -50%;
+      rotate: 4deg;
+      padding: calc(var(--_u) * 12);
+      border-radius: calc(var(--_u) * 66);
+      background-color: var(--_frame);
+      box-shadow:
+        inset 0 0 0 calc(var(--_u) * 3)
+          color-mix(in srgb, var(--light-100) 55%, var(--dark-900)),
+        0 calc(var(--_u) * 30) calc(var(--_u) * 80)
+          color-mix(in srgb, black 45%, transparent);
+      @container (width >= 36rem) {
+        --_u: 0.103cqw;
+      }
+    }
+
+    .hero_screen {
+      position: relative;
+      width: calc(var(--_u) * 390);
+      height: calc(var(--_u) * 844);
+      overflow: clip;
+      border-radius: calc(var(--_u) * 54);
+      font-size: calc(var(--_u) * 16);
+      line-height: var(--line-height-large);
+      & p {
+        margin: 0;
+      }
+      & svg {
+        display: block;
+        flex: none;
+      }
+    }
+
+    .hero_app-top {
+      padding: calc(var(--_u) * 14) calc(var(--_u) * 16) calc(var(--_u) * 22);
+    }
+
+    .hero_app-status {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-inline: calc(var(--_u) * 20) calc(var(--_u) * 14);
+      font-weight: var(--primary-bold);
+    }
+
+    .hero_app-island {
+      position: absolute;
+      left: 50%;
+      top: calc(var(--_u) * -4);
+      translate: -50% 0;
+      width: calc(var(--_u) * 112);
+      height: calc(var(--_u) * 32);
+      border-radius: var(--radius-round);
+      background-color: var(--_frame);
+    }
+
+    .hero_app-battery {
+      width: calc(var(--_u) * 26);
+      height: calc(var(--_u) * 13);
+      border: calc(var(--_u) * 1.5) solid currentColor;
+      border-radius: calc(var(--_u) * 4);
+      background: linear-gradient(currentColor, currentColor)
+        calc(var(--_u) * 1.5) 50% / 75% 70% no-repeat;
+    }
+
+    .hero_app-school {
+      display: flex;
+      align-items: center;
+      gap: calc(var(--_u) * 10);
+      margin-block: calc(var(--_u) * 22) calc(var(--_u) * 16);
+      font-size: calc(var(--_u) * 18);
+      font-weight: var(--primary-medium);
+    }
+
+    .hero_app-title {
+      font-family: var(--heading-family);
+      font-size: calc(var(--_u) * 34);
+      font-weight: var(--heading-bold);
+      line-height: var(--line-height-medium);
+      letter-spacing: var(--letter-spacing-tight);
+      & span {
+        display: block;
+        color: var(--heading-accent);
+      }
+    }
+
+    .hero_app-main {
+      display: grid;
+      gap: calc(var(--_u) * 12);
+      padding: calc(var(--_u) * 24) calc(var(--_u) * 16);
+    }
+
+    .hero_app-heading {
+      font-family: var(--heading-family);
+      font-size: calc(var(--_u) * 24);
+      font-weight: var(--heading-bold);
+    }
+
+    .hero_app-tiles {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: calc(var(--_u) * 10);
+      margin-bottom: calc(var(--_u) * 14);
+    }
+
+    .hero_app-tile {
+      display: flex;
+      flex-direction: column;
+      min-height: calc(var(--_u) * 150);
+      padding: calc(var(--_u) * 16);
+      border-radius: calc(var(--_u) * 16);
+      font-size: calc(var(--_u) * 18);
+      font-weight: var(--primary-medium);
+      &.theme-dark .hero_app-count {
+        color: var(--heading-accent);
+      }
+    }
+
+    .hero_app-tile-icons {
+      display: flex;
+      justify-content: space-between;
+      & svg {
+        width: calc(var(--_u) * 24);
+      }
+    }
+
+    .hero_app-count {
+      margin-block: auto calc(var(--_u) * 6);
+      font-family: var(--heading-family);
+      font-size: calc(var(--_u) * 48);
+      font-weight: var(--heading-bold);
+      line-height: var(--line-height-small);
+    }
+
+    .hero_app-venue {
+      display: flex;
+      padding-top: calc(var(--_u) * 10);
+      align-items: center;
+      gap: calc(var(--_u) * 6);
+      & svg {
+        width: calc(var(--_u) * 18);
+      }
+    }
+
+    .hero_app-list {
+      border-radius: calc(var(--_u) * 16);
+    }
+
+    .hero_app-row {
+      display: flex;
+      align-items: center;
+      gap: calc(var(--_u) * 12);
+      padding: calc(var(--_u) * 12) calc(var(--_u) * 16);
+      &:not(:last-child) {
+        border-bottom: var(--border-width-thin) solid var(--background-3);
+      }
+    }
+
+    .hero_app-time {
+      flex: none;
+      width: calc(var(--_u) * 68);
+      font-family: var(--heading-family);
+      font-size: calc(var(--_u) * 18);
+      font-weight: var(--heading-bold);
+    }
+
+    .hero_app-lesson {
+      flex-grow: 1;
+      font-size: calc(var(--_u) * 18);
+      font-weight: var(--primary-medium);
+      & small {
+        display: block;
+        font-size: calc(var(--_u) * 14);
+        font-weight: var(--primary-regular);
+      }
+    }
+
+    .hero_app-badge {
+      padding: 0.3em 0.75em;
+      border-radius: var(--radius-round);
+      font-size: calc(var(--_u) * 13);
+      font-weight: var(--primary-medium);
+      white-space: nowrap;
+    }
+
+    .hero_app-tabs {
+      position: absolute;
+      inset: auto 0 0;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: calc(var(--_u) * 10) calc(var(--_u) * 6) calc(var(--_u) * 24);
+    }
+
+    .hero_app-tab {
+      display: grid;
+      justify-items: center;
+      gap: calc(var(--_u) * 2);
+      font-size: calc(var(--_u) * 12);
+      font-weight: var(--primary-medium);
+      & span {
+        padding: calc(var(--_u) * 5) calc(var(--_u) * 17);
+        border-radius: var(--radius-round);
+      }
+      & svg {
+        width: calc(var(--_u) * 22);
+      }
+      &:first-child {
+        color: var(--accent-500);
+        & span {
+          background-color: var(--accent-500);
+          color: var(--light-100);
+        }
+      }
+    }
+
+    /* The dark pill sticker from page 47 of the brand guidelines, kept level.
+       Dark, so the Lime button stays the brightest thing. Each one sits across
+       the phone's edge, clear of both faces. */
+    .hero_callouts {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .hero_callout {
+      position: absolute;
+      width: max-content;
+      padding: 0.45em 0.95em 0.55em;
+      border-radius: var(--radius-round);
+      background-color: var(--dark-800);
+      color: var(--brand-500);
+      font-family: var(--heading-family);
+      font-size: clamp(0.8125rem, 2.5cqw, 1.125rem);
+      font-weight: var(--heading-bold);
+      line-height: var(--line-height-medium);
+      letter-spacing: var(--letter-spacing-tight);
+      &.full {
+        top: 0;
+        right: 44cqw;
+      }
+      &.paid {
+        top: 62%;
+        right: 46cqw;
+      }
+      &.safe {
+        top: 79%;
+        right: 47cqw;
+      }
+      @container (width >= 36rem) {
+        &.full {
+          top: -1%;
+          right: 41cqw;
+        }
+        &.paid {
+          right: 42cqw;
+        }
+        &.safe {
+          right: 43cqw;
+        }
       }
     }
   }
