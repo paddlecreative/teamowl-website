@@ -2,8 +2,10 @@
 import { Font } from "astro:assets";
 import {
   GOOGLE_SITE_VERIFICATION,
+  GTM_ID,
   SITE_NAME,
   SITE_DESCRIPTION,
+  SITE_URL,
 } from "@/consts.ts";
 import { organization, website } from "@/data/schema.ts";
 import { isNoindexRoute } from "@/utils/seo.ts";
@@ -45,6 +47,7 @@ const schemaItems =
     : Array.isArray(schema)
       ? [organization, website, defaultSchema, ...schema]
       : [organization, website, { ...defaultSchema, ...schema }];
+const liveHost = new URL(SITE_URL).hostname;
 const jsonLd = schemaItems.map((item) =>
   JSON.stringify({ "@context": "https://schema.org", ...item }).replace(
     /</g,
@@ -60,6 +63,31 @@ const jsonLd = schemaItems.map((item) =>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <Font cssVariable="--font-alan-sans" preload />
 <Font cssVariable="--font-source-sans" preload />
+{/* Google Tag Manager, on the live site only so test addresses don't count as
+    visits. Consent starts as denied, and must be set before the container loads:
+    Google's tags then set no cookies until a cookie banner grants it. */}
+{GTM_ID && <script is:inline define:vars={{ id: GTM_ID, liveHost }}>
+  if (location.hostname === liveHost) {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () {
+      window.dataLayer.push(arguments);
+    };
+    window.gtag("consent", "default", {
+      ad_storage: "denied",
+      ad_user_data: "denied",
+      ad_personalization: "denied",
+      analytics_storage: "denied",
+    });
+    window.dataLayer.push({
+      "gtm.start": new Date().getTime(),
+      event: "gtm.js",
+    });
+    const script = document.createElement("script");
+    script.async = true;
+    script.src = `https://www.googletagmanager.com/gtm.js?id=${id}`;
+    document.head.append(script);
+  }
+</script>}
 <title>{pageTitle}</title>
 <meta name="description" content={description} />
 <link rel="canonical" href={canonical} />
