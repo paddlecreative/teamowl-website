@@ -1,35 +1,69 @@
 ---
-import Sticker from "@/components/item/Sticker.astro";
+import Button from "@/components/Button.astro";
+import Icon from "@/components/media/Icon.astro";
 import SwooshImage from "@/components/media/SwooshImage.astro";
 import Heading from "@/components/typography/Heading.astro";
 import Paragraph from "@/components/typography/Paragraph.astro";
+import ButtonWrapper from "@/components/wrapper/ButtonWrapper.astro";
 import Section from "@/components/wrapper/Section.astro";
 import photo from "@/assets/images/guide-teacher-in-pool.jpg";
+import mark from "@/assets/logo/mark.svg";
+import { SIGN_UP_URL } from "@/consts.ts";
 
 interface Props {
   /** Set to `false` to omit the component. */
   render?: boolean;
-  /** Customer quote shown over the photo. Omit to hide the bubble. */
+  /** Customer quote shown over the photo. Omit to hide it. */
   quote?: { text: string; name: string };
 }
 
 const { render = true, quote } = Astro.props;
+
+const people = [
+  {
+    title: "Swim school parents",
+    text: "Years of our own kids going through swim schools.",
+    theme: "dark",
+    icon: "M8.5 9.5a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM3 20.5v-3a5.5 5.5 0 0 1 9.4-3.9M17 14.5a2.25 2.25 0 1 0 0-4.5 2.25 2.25 0 0 0 0 4.5ZM13 20.5a4 4 0 0 1 8 0",
+  },
+  {
+    title: "Swim club organisers",
+    text: "Years of running swimming clubs ourselves.",
+    theme: "accent",
+    icon: "M5 4h14v17H5zM9 2.5h6v3H9zM8.5 11l1.5 1.5 2.5-3M8.5 16.5l1.5 1.5 2.5-3M15 11.5h1.5M15 17h1.5",
+  },
+  {
+    title: "Health and safety pros",
+    text: "A working life in health and safety.",
+    theme: "light",
+    icon: "M12 2.5l8 3v6c0 5-3.4 8.4-8 10-4.6-1.6-8-5-8-10v-6zM8.5 12l2.5 2.5 4.5-5",
+  },
+];
 ---
 
-<Section render={render} theme="brand" paddingTop="small" paddingBottom="small">
+<Section render={render} theme="brand" paddingTop="none" paddingBottom="none">
   <div class="guide_wrap">
     <div class="guide_visual">
       <SwooshImage
         src={photo}
         alt="A swimming teacher in the water guiding a young swimmer in a pink cap."
-        sizes="(min-width: 64rem) 50rem, 100vw"
+        sizes="(min-width: 64rem) 45rem, 100vw"
       />
       {quote && (
-        <figure class="guide_quote theme-light">
-          <blockquote class="text-style-large weight-medium">
-            "{quote.text}"
-          </blockquote>
-          <figcaption class="guide_name">{quote.name}</figcaption>
+        <figure class="guide_quote theme-dark">
+          <svg class="guide_beak" viewBox="24 0 41 16" aria-hidden="true">
+            <path
+              d="M64.4 0 24 9v7h20c2-2 3.6-3.6 5.7-4.6C61.4 7 64.4 0 64.4 0Z"
+              fill="currentColor"
+            />
+          </svg>
+          <blockquote class="guide_text">“{quote.text}”</blockquote>
+          <figcaption class="guide_name">
+            <span class="guide_mark theme-brand">
+              <Icon src={mark} variant="small" />
+            </span>
+            {quote.name}
+          </figcaption>
         </figure>
       )}
     </div>
@@ -40,21 +74,36 @@ const { render = true, quote } = Astro.props;
         We've been there.
       </Heading>
       <Paragraph variant="large">
-        TeamOwl is built on years of our own kids going through swim schools,
-        years of running swimming clubs, and a working life in health and
-        safety. So we built the app we wished our swim schools had.
+        We built the app we wished our swim schools had. Behind TeamOwl you'll
+        find:
       </Paragraph>
-      <ul class="guide_stickers">
-        <li>
-          <Sticker color="prussian">Swim school parents.</Sticker>
-        </li>
-        <li>
-          <Sticker color="indigo">Swim club runners.</Sticker>
-        </li>
-        <li>
-          <Sticker color="white">Health and safety pros.</Sticker>
-        </li>
+      <ul class="guide_people">
+        {people.map((person) => (
+          <li class="guide_person">
+            <span class:list={["guide_icon", `theme-${person.theme}`]}>
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d={person.icon}
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </span>
+            <div class="guide_about">
+              <h3 class="text-style-h6">{person.title}</h3>
+              <p>{person.text}</p>
+            </div>
+          </li>
+        ))}
       </ul>
+      <ButtonWrapper>
+        <Button href={SIGN_UP_URL}>Try for free</Button>
+        <Button href="#getting-started" emphasis="secondary">
+          See how it works
+        </Button>
+      </ButtonWrapper>
     </div>
   </div>
 </Section>
@@ -64,58 +113,118 @@ const { render = true, quote } = Astro.props;
     .guide_wrap {
       display: grid;
       align-items: center;
-      gap: var(--space-8);
+      gap: var(--space-7);
       width: 100%;
+      padding-block: clamp(2.5rem, 6svh, 5rem);
       @media (width >= 64rem) {
-        grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-        gap: var(--space-7);
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+        column-gap: clamp(4rem, 9vw, 9rem);
       }
     }
 
     /* The photo runs out past the page margin to fill the band. */
     .guide_visual {
-      position: relative;
       margin-inline: calc(var(--site-margin) * -0.5);
-      padding-bottom: var(--space-4);
+      /* Shrinks on short screens, so the section fits one screen. */
       @media (width >= 64rem) {
-        margin-right: 0;
-        margin-left: calc(var(--site-margin) * -0.75);
+        width: clamp(26rem, (100svh - 21rem) * 1.3, 100%);
+        margin-inline: calc(var(--site-margin) * -0.25) auto;
       }
     }
 
+    /* The beak from the owl mark turns the card into a speech bubble. */
     .guide_quote {
-      position: absolute;
-      right: var(--space-4);
-      bottom: 0;
-      display: flex;
-      flex-direction: column;
+      position: relative;
+      display: grid;
       gap: var(--space-3);
-      width: min(25rem, 78%);
-      padding: var(--space-5);
-      border-radius: var(--radius-main) var(--radius-main) var(--radius-main)
-        var(--border-width);
-      box-shadow: var(--shadow-small);
+      width: min(19rem, 72%);
+      margin-top: -20%;
+      margin-inline: auto var(--space-4);
+      padding: var(--space-4);
+      border-radius: var(--radius-main);
+      & > * {
+        margin-block: 0;
+      }
+      @media (width >= 64rem) {
+        margin-right: 0;
+      }
+    }
+
+    .guide_beak {
+      position: absolute;
+      right: 0;
+      bottom: calc(100% - 1rem);
+      width: 5.5rem;
+      color: var(--background);
+    }
+
+    .guide_text {
+      position: relative;
+      font-family: var(--heading-family);
+      font-size: var(--text-large);
+      font-weight: var(--heading-bold);
+      line-height: var(--line-height-medium);
     }
 
     .guide_name {
-      color: var(--text-2);
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      color: var(--heading-accent);
       font-size: var(--text-small);
-      line-height: var(--line-height-large);
+      font-weight: var(--primary-medium);
+    }
+
+    .guide_mark {
+      display: grid;
+      flex: none;
+      place-items: center;
+      width: 1.75rem;
+      height: 1.75rem;
+      border-radius: var(--radius-round);
     }
 
     .guide_content {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-6);
+      display: grid;
+      gap: var(--space-5);
       & > * {
         margin-block: 0;
       }
     }
 
-    .guide_stickers {
+    .guide_people {
+      display: grid;
+    }
+
+    .guide_person {
       display: flex;
-      flex-direction: column;
+      align-items: center;
+      gap: var(--space-4);
+      padding-block: var(--space-3);
+      border-top: var(--border-width) solid var(--border);
+      &:last-child {
+        border-bottom: var(--border-width) solid var(--border);
+      }
+    }
+
+    .guide_about {
+      display: grid;
       gap: var(--space-2);
+      & > * {
+        margin-block: 0;
+      }
+    }
+
+    .guide_icon {
+      display: grid;
+      flex: none;
+      place-items: center;
+      width: 3.5rem;
+      height: 3.5rem;
+      border-radius: var(--radius-round);
+      & svg {
+        width: 1.75rem;
+      }
     }
   }
 </style>

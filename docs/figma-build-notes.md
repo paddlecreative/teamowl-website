@@ -29,6 +29,15 @@ Each drawing sits on a photo of real swim teachers, added on 28 December 2026 at
 Matt's request. The photos come from the Figma photo library and are not used
 elsewhere on the page. Keep the faces clear of the drawing and the label.
 
+### 03 Guide: who is behind TeamOwl
+
+Changed after review on 28 December 2026, so it no longer matches Figma. The three
+stickers are now a list of people, each with an icon and one line on their
+experience. Two buttons follow. The quote is a Prussian speech bubble with the beak
+from the owl mark. On wide screens the photo shrinks to keep the section on one screen.
+Built in `src/components/section/SplitGuide.astro`. The quote is a placeholder in
+`src/data/home.ts`.
+
 ### 04 What you get: tool card slider
 
 > Slider: six tool cards (Bookings, Direct Debit, Teacher rota, Badges,
