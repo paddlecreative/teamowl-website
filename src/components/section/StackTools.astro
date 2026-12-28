@@ -435,7 +435,7 @@ const total = pad(tools.length);
       position: relative;
       align-self: center;
       width: 100%;
-      max-width: 15rem;
+      max-width: 11.5rem;
       padding-bottom: var(--space-4);
       @media (width >= 48rem) {
         max-width: 20rem;
@@ -448,6 +448,11 @@ const total = pad(tools.length);
       bottom: 0;
       right: calc(var(--space-3) * -1);
       white-space: nowrap;
+      /* In step with the smaller picture on a phone. */
+      @media (width < 48rem) {
+        scale: 0.8;
+        transform-origin: right bottom;
+      }
     }
   }
 </style>
