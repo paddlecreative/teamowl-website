@@ -100,9 +100,9 @@ The phone shows the app's real Today screen in full, drawn in code from the app'
 layout and icons, with made-up names. Update it if that screen changes. It stands
 taller than the photo and hangs over its left edge.
 
-The three callouts are small white labels that sit across the phone's edge, so they
-are clearly about the app. They match the three promises in the headline: full, paid
-and safe. Lime stays off them, so the button stands out.
+The three callouts use the dark pill sticker from page 47 of the brand guidelines,
+kept level. They sit across the phone's edge, so they are clearly about the app. They match the three promises in the headline: full, paid
+and safe. Only the words are Lime, so the button stands out.
 Built in `src/components/section/HeroHome.astro`.
 
 ### Hero: scroll effect
