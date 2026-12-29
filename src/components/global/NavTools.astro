@@ -1,0 +1,347 @@
+---
+import Button from "@/components/Button.astro";
+import Icon from "@/components/media/Icon.astro";
+import chevron from "@/assets/icons/chevron.svg";
+import { toolMenu } from "@/data/nav.ts";
+import { pageHref } from "@/utils/links.ts";
+
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+}
+
+const { render = true } = Astro.props;
+
+const path = `${Astro.url.pathname.replace(/\/+$/, "")}/`;
+const isActive =
+  path.startsWith("/tools/") ||
+  toolMenu.some(({ tools }) => tools.some(({ href }) => href === path));
+---
+
+{render && (
+  <li class="megamenu_wrap" data-megamenu>
+    <button
+      class:list={["nav_link megamenu_toggle", isActive && "is-active"]}
+      type="button"
+      aria-expanded="false"
+      aria-controls="tools-menu"
+    >
+      Tools
+      <Icon src={chevron} variant="small" />
+    </button>
+    <div class="megamenu_panel" id="tools-menu" data-lenis-prevent>
+      <div class="megamenu_inner">
+        {toolMenu.map(({ title, tools }) => (
+          <div class="megamenu_group">
+            <p class="megamenu_title">{title}</p>
+            <ul class="megamenu_list">
+              {tools.map((tool) => (
+                <li>
+                  <a
+                    class="megamenu_link"
+                    href={pageHref(tool.href)}
+                    aria-current={tool.href === path ? "page" : undefined}
+                  >
+                    <span class="megamenu_icon">
+                      <Icon src={tool.icon} />
+                    </span>
+                    <span class="megamenu_words">
+                      <span class="megamenu_label">{tool.label}</span>
+                      <span class="megamenu_text">{tool.text}</span>
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+        <div class="megamenu_all">
+          <p class="megamenu_heading">One app. Everything joined up.</p>
+          <Button href={pageHref("/tools")} emphasis="highlight">
+            All tools
+          </Button>
+        </div>
+      </div>
+    </div>
+  </li>
+)}
+
+<script>
+  const CLOSE_DELAY = 220;
+  const desktop = window.matchMedia("(width >= 64rem)");
+
+  for (const root of document.querySelectorAll<HTMLElement>(
+    "[data-megamenu]",
+  )) {
+    const toggle = root.querySelector<HTMLButtonElement>(".megamenu_toggle");
+    if (!toggle) continue;
+    let timer = 0;
+    /** Opened by the mouse passing over, so the first click keeps it open. */
+    let hovered = false;
+
+    const isOpen = () => root.classList.contains("is-open");
+    const setOpen = (open: boolean) => {
+      window.clearTimeout(timer);
+      hovered = false;
+      root.classList.toggle("is-open", open);
+      toggle.setAttribute("aria-expanded", String(open));
+    };
+
+    toggle.addEventListener("click", () => {
+      if (hovered) hovered = false;
+      else setOpen(!isOpen());
+    });
+
+    root.addEventListener("pointerenter", (event) => {
+      if (event.pointerType !== "mouse" || !desktop.matches) return;
+      window.clearTimeout(timer);
+      if (isOpen()) return;
+      setOpen(true);
+      hovered = true;
+    });
+    root.addEventListener("pointerleave", (event) => {
+      if (event.pointerType !== "mouse" || !desktop.matches) return;
+      timer = window.setTimeout(() => setOpen(false), CLOSE_DELAY);
+    });
+
+    root.addEventListener("focusout", (event) => {
+      const next = event.relatedTarget;
+      if (!desktop.matches || !(next instanceof Node)) return;
+      if (!root.contains(next)) setOpen(false);
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape" || !isOpen() || !desktop.matches) return;
+      const inside = root.contains(document.activeElement);
+      setOpen(false);
+      if (inside) toggle.focus();
+    });
+    document.addEventListener("click", (event) => {
+      if (!isOpen() || !(event.target instanceof Node)) return;
+      if (!root.contains(event.target)) setOpen(false);
+    });
+    root.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => setOpen(false));
+    });
+    desktop.addEventListener("change", () => setOpen(false));
+  }
+</script>
+
+<style is:global>
+  @layer components {
+    .nav_link.megamenu_toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4em;
+      width: 100%;
+      color: inherit;
+      text-align: start;
+      cursor: pointer;
+      &.is-active {
+        text-decoration: underline;
+      }
+      & .icon {
+        --_size: 1.25em;
+        transition: rotate var(--open-duration) var(--open-ease);
+      }
+      .is-open & .icon {
+        rotate: 180deg;
+      }
+    }
+
+    .megamenu_title {
+      margin: 0;
+      font-size: var(--text-label);
+      font-weight: var(--primary-medium);
+      line-height: var(--line-height-large);
+      letter-spacing: var(--letter-spacing-label);
+      text-transform: uppercase;
+    }
+
+    .megamenu_link {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      border-radius: var(--radius-small);
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .megamenu_icon {
+      flex: none;
+      display: grid;
+      place-items: center;
+      border-radius: var(--radius-small);
+      transition:
+        background-color var(--hover-duration) var(--hover-ease),
+        color var(--hover-duration) var(--hover-ease);
+    }
+
+    .megamenu_words {
+      display: grid;
+      min-width: 0;
+    }
+
+    .megamenu_label {
+      font-family: var(--heading-family);
+      font-weight: var(--heading-bold);
+      line-height: var(--line-height-large);
+    }
+
+    .megamenu_heading {
+      margin: 0;
+      font-family: var(--heading-family);
+      font-size: var(--h5);
+      font-weight: var(--heading-bold);
+      line-height: var(--line-height-medium);
+      text-wrap: balance;
+    }
+
+    /* Phones and tablets: a list that opens inside the menu. */
+    @media (width < 64rem) {
+      .megamenu_panel {
+        display: grid;
+        grid-template-rows: 0fr;
+        visibility: hidden;
+        transition:
+          grid-template-rows var(--open-duration) var(--open-ease),
+          visibility var(--open-duration) var(--open-ease);
+        .is-open > & {
+          grid-template-rows: 1fr;
+          visibility: visible;
+        }
+      }
+
+      .megamenu_inner {
+        min-height: 0;
+        overflow: hidden;
+      }
+
+      .megamenu_group {
+        padding-bottom: var(--space-4);
+      }
+
+      .megamenu_title {
+        padding-block: var(--space-2);
+        color: var(--heading-accent);
+        font-size: 0.75rem;
+      }
+
+      .megamenu_link {
+        min-height: 2.75rem;
+        &[aria-current="page"] .megamenu_label {
+          text-decoration: underline;
+          text-underline-offset: 0.3em;
+        }
+      }
+
+      .megamenu_text,
+      .megamenu_heading {
+        display: none;
+      }
+
+      .megamenu_all {
+        display: grid;
+        padding-bottom: var(--space-4);
+      }
+    }
+
+    /* Desktop: a panel across the page, under the bar. */
+    @media (width >= 64rem) {
+      .megamenu_panel {
+        position: absolute;
+        top: calc(100% + var(--space-2));
+        inset-inline: 0;
+        max-height: calc(100svh - var(--nav-height) - var(--space-7));
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        border-radius: var(--radius-large);
+        background-color: var(--light-100);
+        box-shadow: var(--shadow-main);
+        color: var(--dark-900);
+        opacity: 0;
+        translate: 0 -0.5rem;
+        visibility: hidden;
+        transition:
+          opacity var(--open-duration) var(--open-ease),
+          translate var(--open-duration) var(--open-ease),
+          visibility var(--open-duration) var(--open-ease);
+        .is-open > & {
+          opacity: 1;
+          translate: none;
+          visibility: visible;
+        }
+      }
+
+      .megamenu_inner {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: var(--space-4);
+        padding: var(--space-4);
+        @media (width >= 80rem) {
+          grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 0.85fr);
+        }
+      }
+
+      .megamenu_group {
+        padding-block: var(--space-4) var(--space-2);
+      }
+
+      .megamenu_title {
+        padding-inline: var(--space-3);
+        margin-bottom: var(--space-3);
+        color: var(--accent-500);
+      }
+
+      .megamenu_link {
+        padding: var(--space-3);
+        transition: background-color var(--hover-duration) var(--hover-ease);
+        &[aria-current="page"] {
+          background-color: var(--light-200);
+        }
+        @media (hover: hover) {
+          &:hover {
+            background-color: var(--light-200);
+          }
+          &:hover .megamenu_icon {
+            background-color: var(--accent-500);
+            color: var(--light-100);
+          }
+        }
+      }
+
+      .megamenu_icon {
+        width: 2.75rem;
+        height: 2.75rem;
+        background-color: var(--brand-500);
+      }
+
+      .megamenu_words {
+        gap: 0.2rem;
+      }
+
+      .megamenu_text {
+        font-size: var(--text-small);
+        line-height: 1.35;
+      }
+
+      .megamenu_all {
+        grid-column: 1 / -1;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-5);
+        padding: var(--space-4) var(--space-5);
+        border-radius: var(--radius-main);
+        background-color: var(--accent-500);
+        color: var(--light-100);
+        @media (width >= 80rem) {
+          grid-column: auto;
+          flex-direction: column;
+          align-items: flex-start;
+          padding: var(--space-5);
+        }
+      }
+    }
+  }
+</style>

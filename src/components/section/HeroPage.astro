@@ -81,7 +81,7 @@ const {
           </ol>
         </nav>
       )}
-      <Heading tag="h1" variant="h1" class="heading-accent">
+      <Heading tag="h1" variant="h1" class="intro_title heading-accent">
         {title}
         {titleEnd && <br />}
         <strong>{titleEnd}</strong>
@@ -134,7 +134,7 @@ const {
       width: 100%;
       &.has-photo {
         @media (width >= 64rem) {
-          grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+          grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
           column-gap: var(--space-8);
         }
       }
@@ -151,6 +151,11 @@ const {
       & > * {
         margin-block: 0;
       }
+    }
+
+    /* The same size as the home page heading. */
+    .intro_title {
+      font-size: clamp(2.25rem, 1.1rem + 3.35vw, 4.25rem);
     }
 
     .intro_crumbs {

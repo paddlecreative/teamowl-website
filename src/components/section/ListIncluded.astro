@@ -38,14 +38,18 @@ const {
         <br />
         {titleEnd}
       </Heading>
-      <Paragraph render={Boolean(text)} variant="large" maxWidth={40}>
-        {text}
-      </Paragraph>
-      <Button render={Boolean(button)} href={button?.href}>
-        {button?.label}
-      </Button>
+      {(text || button) && (
+        <div class="included_aside">
+          <Paragraph render={Boolean(text)} variant="large" maxWidth={40}>
+            {text}
+          </Paragraph>
+          <Button render={Boolean(button)} href={button?.href}>
+            {button?.label}
+          </Button>
+        </div>
+      )}
     </div>
-    <ul class="included_list">
+    <ul class:list={["included_list", items.length === 4 && "is-four"]}>
       {items.map((item) => (
         <li class="included_item">
           <span class="included_tick theme-accent">
@@ -76,19 +80,24 @@ const {
       grid-template-columns: minmax(0, 1fr);
       gap: var(--space-7);
       width: 100%;
-      @media (width >= 64rem) {
-        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-        column-gap: clamp(4rem, 8vw, 7rem);
-      }
     }
 
-    .included_intro {
+    .included_intro,
+    .included_aside {
       display: grid;
       justify-items: start;
       align-content: start;
       gap: var(--space-5);
       & > * {
         margin-block: 0;
+      }
+    }
+
+    .included_intro {
+      @media (width >= 64rem) {
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: end;
+        column-gap: var(--space-8);
       }
     }
 
@@ -99,6 +108,12 @@ const {
       column-gap: var(--space-7);
       @media (width >= 48rem) {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      @media (width >= 64rem) {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        &.is-four {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
       }
     }
 

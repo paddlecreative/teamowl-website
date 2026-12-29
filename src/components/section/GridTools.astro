@@ -38,9 +38,9 @@ const THEMES = ["dark", "brand", "smoke", "accent"];
         ]}
       >
         <div class="toolkit_words">
-          <Heading tag="h3" variant="h4" class="heading-accent">
+          <Heading tag="h3" variant="h4" class="toolkit_title heading-accent">
             <a class="toolkit_link" href={pageHref(tool.href)}>
-              {tool.title}
+              {tool.title} <br />
               <strong>{tool.titleAccent}</strong>
             </a>
           </Heading>
@@ -109,13 +109,16 @@ const THEMES = ["dark", "brand", "smoke", "accent"];
       }
     }
 
+    .toolkit_title {
+      @media (width >= 64rem) {
+        font-size: clamp(1.5rem, 2.3vw, 2.125rem);
+      }
+    }
+
     /* The whole card opens the page. */
     .toolkit_link {
       color: inherit;
       text-decoration: none;
-      & strong {
-        display: block;
-      }
       &::after {
         content: "";
         position: absolute;
@@ -147,7 +150,7 @@ const THEMES = ["dark", "brand", "smoke", "accent"];
 
     /* The app runs off the bottom of the card. */
     .toolkit_picture {
-      flex: 0 0 44%;
+      flex: 0 0 42%;
       align-self: start;
       transition: translate var(--stack-duration, 0.6s) var(--stack-ease);
       @media (width < 48rem) {
