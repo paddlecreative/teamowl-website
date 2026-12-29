@@ -1,0 +1,173 @@
+---
+import Button from "@/components/Button.astro";
+import Sticker from "@/components/item/Sticker.astro";
+import Heading from "@/components/typography/Heading.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+import Section from "@/components/wrapper/Section.astro";
+import { SIGN_UP_URL } from "@/consts.ts";
+import { pageHref } from "@/utils/links.ts";
+
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+}
+
+const { render = true } = Astro.props;
+
+/** Sizes only. Add a price to each one once prices are decided. */
+const plans = [
+  { name: "Small", size: "Up to 75", popular: false, talk: false },
+  { name: "Growing", size: "76 to 200", popular: true, talk: false },
+  { name: "Established", size: "201 to 400", popular: false, talk: false },
+  { name: "Large", size: "Over 400", popular: false, talk: true },
+];
+---
+
+<Section render={render} theme="light" id="plans">
+  <div class="plans_wrap">
+    <div class="plans_intro">
+      <Heading class="heading-accent">
+        <strong>Find your size.</strong>
+        <br />
+        Everything is included.
+      </Heading>
+      <Paragraph variant="large" maxWidth={48}>
+        We're agreeing prices with our first swim schools now. Get early access
+        and you'll see your price before you pay a penny.
+      </Paragraph>
+    </div>
+    <ul class="plans_list">
+      {plans.map((plan) => (
+        <li
+          class:list={[
+            "plans_plan",
+            plan.popular ? "theme-accent" : "theme-smoke",
+          ]}
+        >
+          <div class="plans_name">
+            <Heading tag="h3" variant="h5">
+              {plan.name}
+            </Heading>
+            <Sticker render={plan.popular} variant="small">
+              Most popular
+            </Sticker>
+          </div>
+          <p class="plans_size">
+            <span class="plans_number">{plan.size}</span>
+            active swimmers
+            {plan.talk && ", or 10 or more pools"}
+          </p>
+          <Button
+            href={plan.talk ? pageHref("/contact/") : SIGN_UP_URL}
+            emphasis={plan.popular ? "primary" : "secondary"}
+          >
+            {plan.talk ? "Talk to us" : "Try for free"}
+          </Button>
+        </li>
+      ))}
+    </ul>
+    <ul class="plans_promises">
+      <li>No setup fee</li>
+      <li>Simple to set up</li>
+      <li>Unlimited teachers and pools</li>
+      <li>Pay monthly and cancel any time, or pay yearly and save</li>
+    </ul>
+  </div>
+</Section>
+
+<style is:global>
+  @layer components {
+    .plans_wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-7);
+      width: 100%;
+    }
+
+    .plans_intro {
+      display: grid;
+      gap: var(--space-5);
+      & > * {
+        margin-block: 0;
+      }
+    }
+
+    /* One ruler from small to large, with the popular size standing up. */
+    .plans_list {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-3);
+      @media (width >= 48rem) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      @media (width >= 75rem) {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        align-items: end;
+      }
+    }
+
+    .plans_plan {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-5);
+      padding: var(--space-6);
+      border-radius: var(--radius-large);
+      @media (width >= 75rem) {
+        &.theme-accent {
+          padding-block: var(--space-8);
+        }
+      }
+    }
+
+    .plans_name {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+      width: 100%;
+      min-height: 2.25rem;
+      & > * {
+        margin-block: 0;
+      }
+    }
+
+    .plans_size {
+      margin: 0;
+      line-height: var(--line-height-huge);
+      @media (width >= 75rem) {
+        min-height: 7.5rem;
+      }
+    }
+
+    .plans_number {
+      display: block;
+      padding-bottom: var(--space-1);
+      color: var(--heading-accent);
+      font-family: var(--heading-family);
+      font-size: var(--h3);
+      font-weight: var(--heading-bold);
+      line-height: var(--line-height-small);
+      letter-spacing: var(--letter-spacing-tight);
+      white-space: nowrap;
+    }
+
+    .plans_promises {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-3) var(--space-6);
+      font-weight: var(--primary-medium);
+      line-height: var(--line-height-huge);
+      & > li::before {
+        content: "";
+        display: inline-block;
+        width: 0.625rem;
+        height: 0.625rem;
+        margin-inline-end: var(--space-2);
+        border-radius: var(--radius-round);
+        background-color: var(--heading-accent);
+      }
+    }
+  }
+</style>

@@ -1,0 +1,161 @@
+---
+import ToolPage from "@/layouts/ToolPage.astro";
+import { everyPlan, whenReady } from "@/data/shared-faqs.ts";
+import photo from "@/assets/images/teacher-with-stopwatch.jpg";
+import problemPhoto from "@/assets/images/problem-teacher-talking.jpg";
+---
+
+<ToolPage
+  title="Swimming teacher rota and cover"
+  description="Plan your swimming teachers' week and find cover fast when someone is off. See who is free, qualified and has said yes, across every pool."
+  crumbs={[
+    {
+      label: "Tools",
+      href: "/tools/",
+    },
+    {
+      label: "Teacher rota",
+    },
+  ]}
+  hero={{
+    title: "Your teacher rota,",
+    titleEnd: "with cover sorted.",
+    text: "Plan the week across every pool. When a teacher is off, ask the team for cover and see who has said yes.",
+    mockup: "cover",
+    sticker: "Class covered.",
+    photo: photo,
+    alt: "A swimming teacher with a stopwatch crouching to talk to a child in a red cap in the water.",
+  }}
+  problem={{
+    title: "A teacher calls in sick.",
+    titleEnd: "It's 7am.",
+    problems: [
+      {
+        title: "You start ringing round",
+        text: "Most people are asleep, at work or already teaching somewhere else.",
+      },
+      {
+        title: "You're not sure who can step in",
+        text: "Who holds the right award? Who has taught at this pool before?",
+      },
+      {
+        title: "Parents are already in the car",
+        text: "If cover falls through, you're the one telling them the class is off.",
+      },
+    ],
+    message: {
+      app: "Missed call, 6:52am",
+      text: "Really sorry, I've been up all night. I can't make it in today.",
+    },
+    photo: problemPhoto,
+    alt: "A swimming teacher talking to a row of children in caps and towels.",
+    position: "70% 50%",
+  }}
+  guide="We've been the ones trying to find cover before breakfast. Behind TeamOwl you'll find:"
+  included={{
+    title: "What's included.",
+    titleEnd: "Everyone knows where to be.",
+    items: [
+      {
+        title: "Weekly rota",
+        text: "Every teacher, class and pool on one screen.",
+      },
+      {
+        title: "Cover requests",
+        text: "Ask everyone who is free in one go, and see each reply.",
+      },
+      {
+        title: "The right people",
+        text: "Only ask teachers with the award the class needs.",
+      },
+      {
+        title: "On their phone",
+        text: "Teachers see their classes, registers and notes for the day.",
+      },
+      {
+        title: "Tell parents",
+        text: "Send one message if a class changes or can't run.",
+      },
+      {
+        title: "Hours for payroll",
+        text: "See who taught what, ready for the end of the month.",
+      },
+    ],
+  }}
+  plan={{
+    title: "From sick call to sorted",
+    titleEnd: "in three steps.",
+    steps: [
+      {
+        title: "Mark who is off",
+        text: "Pick the teacher and the classes that need cover.",
+        note: "Priya",
+        done: ["Off today", "2 classes"],
+      },
+      {
+        title: "Ask the team",
+        text: "Everyone who is free and qualified gets the request.",
+        note: "Cover request",
+        done: ["Tom", "Beth", "Sam"],
+      },
+      {
+        title: "Choose and go",
+        text: "Pick from the replies. The rota and register update.",
+        note: "9am class",
+        done: ["Tom is teaching", "Register sent"],
+      },
+    ],
+  }}
+  success={{
+    title: "Lessons that run,",
+    titleEnd: "even when someone is off.",
+    good: [
+      "Cover found in minutes",
+      "Teachers who know where they need to be",
+      "Parents told early if anything changes",
+    ],
+    bad: [
+      "Ringing round before breakfast",
+      "Classes cancelled at the last minute",
+      "Working out hours from old messages",
+    ],
+  }}
+  related={[
+    {
+      label: "Tool",
+      title: "Training matrix",
+      text: "Keep every teacher's certificates and DBS in date.",
+      href: "/tools/training-matrix/",
+    },
+    {
+      label: "Tool",
+      title: "Class booking and waiting lists",
+      text: "Fill every space across all your pools.",
+      href: "/tools/class-booking/",
+    },
+    {
+      label: "Guide",
+      title: "Swimming lesson ratios",
+      text: "How many swimmers one teacher can safely take.",
+      href: "/guides/swimming-lesson-ratios/",
+    },
+  ]}
+  faqs={[
+    {
+      question: "Can teachers see parents' details?",
+      answer:
+        "Teachers only see what they need for the swimmers they teach, such as names, medical notes and an emergency contact.",
+    },
+    {
+      question: "Does it work across several pools?",
+      answer:
+        "Yes. One rota covers every pool, and each class shows where it is.",
+    },
+    everyPlan,
+    whenReady,
+  ]}
+  cta={{
+    title: "Sort cover before the first class.",
+    titleEnd: "Know who is teaching, every day.",
+  }}
+/>

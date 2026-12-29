@@ -1,0 +1,161 @@
+---
+import ToolPage from "@/layouts/ToolPage.astro";
+import { everyPlan, whenReady } from "@/data/shared-faqs.ts";
+import photo from "@/assets/images/teacher-guiding-swimmer-with-float.jpg";
+import problemPhoto from "@/assets/images/problem-teacher-and-class.jpg";
+---
+
+<ToolPage
+  title="Swimming badges and certificates software"
+  description="Track swimmers against Swim England, STA or your own awards. Mark skills on the poolside, see who is ready to move up and send certificates."
+  crumbs={[
+    {
+      label: "Swimming",
+      href: "/swimming/",
+    },
+    {
+      label: "Badges and certificates",
+    },
+  ]}
+  hero={{
+    title: "Badges and certificates,",
+    titleEnd: "marked in the lesson.",
+    text: "Tick off skills as swimmers show them. See who is ready to move up, and send the certificate home the same day.",
+    mockup: "badges",
+    sticker: "Badge earned.",
+    photo: photo,
+    alt: "A swimming teacher leaning from the poolside to help a child swim with a yellow float.",
+  }}
+  problem={{
+    title: "Who's ready",
+    titleEnd: "for the next stage?",
+    problems: [
+      {
+        title: "Progress lives in one teacher's head",
+        text: "When they're off, nobody knows what each child has done.",
+      },
+      {
+        title: "Badge week takes over",
+        text: "Clipboards, ticks and a long evening of typing up certificates.",
+      },
+      {
+        title: "Parents keep asking",
+        text: "How is she getting on? When will he move up? You'd love to have the answer ready.",
+      },
+    ],
+    message: {
+      app: "Messages",
+      text: "Hi, any idea when Maya will be moving up to Stage 3?",
+    },
+    photo: problemPhoto,
+    alt: "A swimming teacher and a group of children clapping at the poolside.",
+    position: "60% 50%",
+  }}
+  guide="We've been the parents asking when the next badge is coming. Behind TeamOwl you'll find:"
+  included={{
+    title: "What's included.",
+    titleEnd: "From first splash to final stage.",
+    items: [
+      {
+        title: "Your award scheme",
+        text: "Pick the stages you teach at setup, or add your own.",
+      },
+      {
+        title: "Marked on the poolside",
+        text: "Tick off each skill on a phone, even with no signal.",
+      },
+      {
+        title: "Ready to move up",
+        text: "A list of swimmers who have finished a stage.",
+      },
+      {
+        title: "Certificates",
+        text: "Made for you as a PDF, with the swimmer's name and date.",
+      },
+      {
+        title: "Progress for parents",
+        text: "Parents see what their child can do and what comes next.",
+      },
+      {
+        title: "Move up, keep the place",
+        text: "Offer the next class before the current one ends.",
+      },
+    ],
+  }}
+  plan={{
+    title: "From skill to certificate",
+    titleEnd: "in three steps.",
+    steps: [
+      {
+        title: "Pick your awards",
+        text: "Choose the scheme you teach, or build your own levels.",
+        note: "Your levels",
+        done: ["Stage 1", "Stage 2", "Stage 3"],
+      },
+      {
+        title: "Mark as you teach",
+        text: "Tick off each skill when a swimmer shows it.",
+        note: "Stage 2",
+        done: ["Push and glide", "Float"],
+      },
+      {
+        title: "Celebrate",
+        text: "Send the certificate and offer the next class.",
+        note: "Maya",
+        done: ["Badge earned", "Moving up"],
+      },
+    ],
+  }}
+  success={{
+    title: "See every swimmer.",
+    titleEnd: "Every badge on time.",
+    good: [
+      "Any teacher can pick up the class",
+      "Certificates sent the same day",
+      "Parents who can see progress",
+    ],
+    bad: [
+      "Progress lost when a teacher leaves",
+      "Evenings typing up certificates",
+      "Swimmers waiting weeks to move up",
+    ],
+  }}
+  related={[
+    {
+      label: "Tool",
+      title: "Class booking and waiting lists",
+      text: "Fill every space across all your pools.",
+      href: "/tools/class-booking/",
+    },
+    {
+      label: "Guide",
+      title: "Swimming badges explained",
+      text: "A guide you can share with parents.",
+      href: "/guides/swimming-badges-explained/",
+    },
+    {
+      label: "Guide",
+      title: "Swimming lesson ratios",
+      text: "How many swimmers one teacher can safely take.",
+      href: "/guides/swimming-lesson-ratios/",
+    },
+  ]}
+  faqs={[
+    {
+      question: "Which awards can we use?",
+      answer:
+        "The Swim England stages are ready to pick at setup, and you can add levels of your own, such as the STA awards you teach.",
+    },
+    {
+      question: "Do we still buy badges from the awarding body?",
+      answer:
+        "Yes. Order badges and official certificates in the usual way. TeamOwl tracks who has earned them.",
+    },
+    everyPlan,
+    whenReady,
+  ]}
+  cta={{
+    title: "Mark it once, on the poolside.",
+    titleEnd: "Send every certificate on time.",
+  }}
+/>

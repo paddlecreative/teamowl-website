@@ -1,0 +1,126 @@
+---
+import Layout from "@/layouts/BaseLayout.astro";
+import CtaBillboard from "@/components/section/CtaBillboard.astro";
+import HeroPage from "@/components/section/HeroPage.astro";
+import SplitArticle from "@/components/section/SplitArticle.astro";
+import DataTable from "@/components/item/DataTable.astro";
+import photo from "@/assets/images/lane-rope-in-sunlight.jpg";
+import { CONTACT_EMAIL } from "@/consts.ts";
+import { breadcrumbs } from "@/data/schema.ts";
+---
+
+<Layout
+  title="How we keep your data safe"
+  description="How TeamOwl looks after swim school data: where it's stored, who can see what, how people sign in and what happens to photos and payments."
+  navOverlap={true}
+  schema={[breadcrumbs([{ label: "Trust" }])]}
+>
+  <HeroPage
+    title="You look after the children."
+    titleEnd="We look after their data."
+    text="Swim schools hold names, medical notes and phone numbers for whole families. Here's how TeamOwl keeps them safe, in plain words."
+    button={{ label: "Ask us a question", href: "/contact/" }}
+    second={{ label: "Privacy policy", href: "/privacy/" }}
+    photo={photo}
+    alt="A blue and white lane rope floating in a sunlit pool."
+  />
+  <SplitArticle
+    author={false}
+    summary={[
+      "Your swim school's data is kept separate from every other school's, and stored in London.",
+      "Teachers only see the swimmers they teach, and only what they need in a lesson.",
+      "Lesson fees never pass through us.",
+    ]}
+  >
+    <h2 id="see" class="text-style-h4">
+      Who can see what
+    </h2>
+    <p>
+      You decide who's on your team and what each person can do. These are the
+      starting points.
+    </p>
+    <DataTable
+      caption="What each person can see"
+      head={["Person", "What they can see"]}
+      rows={[
+        ["Owner and office team", "The swimmers, classes and pools they run"],
+        [
+          "Teachers",
+          "Name, medical notes, emergency contact and photo consent, for the swimmers in their classes",
+        ],
+        ["Parents", "Their own family, and nobody else's"],
+        ["Welfare lead", "Safeguarding concerns, which are kept separate"],
+      ]}
+    />
+
+    <h2 id="separate" class="text-style-h4">
+      Kept apart from other schools
+    </h2>
+    <p>
+      Every record belongs to one swim school. The database itself checks who's
+      asking each time, so one school can't open another school's records.
+    </p>
+
+    <h2 id="signin" class="text-style-h4">
+      Signing in without a password
+    </h2>
+    <p>
+      We email you a link instead. It works for 15 minutes. There's no password
+      to forget, share or have stolen. Invites for new staff work once and run
+      out after 7 days.
+    </p>
+
+    <h2 id="stored" class="text-style-h4">
+      Where it's stored
+    </h2>
+    <p>
+      Our database is in London. Files, such as certificates and photos, are
+      private. When someone opens one, they get a link that stops working within
+      10 minutes. We also remove hidden details from photos, such as where they
+      were taken.
+    </p>
+
+    <h2 id="log" class="text-style-h4">
+      A record of changes
+    </h2>
+    <p>
+      TeamOwl keeps a log of who changed what and when, and nobody can edit it.
+      If one of us needs to open your records to help you, that goes in the log
+      too, and you can see it.
+    </p>
+
+    <h2 id="money" class="text-style-h4">
+      Payments
+    </h2>
+    <p>
+      Parents pay you through your own Stripe or GoCardless account. We don't
+      hold your money, and we don't store card numbers.
+    </p>
+
+    <h2 id="leave" class="text-style-h4">
+      If you leave
+    </h2>
+    <p>
+      It's your data. You can download your lists as a spreadsheet and take them
+      with you.
+    </p>
+
+    <h2 id="report" class="text-style-h4">
+      Spotted a problem?
+    </h2>
+    <p>
+      Tell us straight away at{" "}
+      <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. We'd rather hear
+      about ten small worries than miss one big one.
+    </p>
+    <p>
+      Our <a href="/privacy/">privacy policy</a> covers this website and early
+      access emails. TeamOwl is in early access, and the app will have its own
+      policy before it opens to everyone.
+    </p>
+  </SplitArticle>
+  <CtaBillboard
+    title="Get your swimmers' details out of the spreadsheet."
+    titleEnd="Keep them somewhere safe."
+  />
+</Layout>

@@ -1,0 +1,128 @@
+---
+import GuidePage from "@/layouts/GuidePage.astro";
+import DataTable from "@/components/item/DataTable.astro";
+import InlineCta from "@/components/item/InlineCta.astro";
+import photo from "@/assets/images/teacher-with-stopwatch.jpg";
+---
+
+<GuidePage
+  href="/guides/swim-england-swim-school-membership/"
+  title="Swim England membership"
+  titleEnd="for swim schools."
+  photo={photo}
+  alt="A swimming teacher with a stopwatch crouching to talk to a child in a red cap in the water."
+  summary={[
+    "You'll need insurance, teaching certificates, DBS checks, safeguarding training and a welfare officer.",
+    "The welfare officer has to be independent, so it can't be the owner, a manager or a teacher.",
+    "There are two yearly packages. Swim England listed them at £119 and £389 when we checked.",
+  ]}
+  sources={[
+    {
+      label: "Swim England: swim school membership",
+      href: "https://www.swimming.org/members/swim-school-membership",
+    },
+    {
+      label: "Swim England: swim school membership FAQs",
+      href: "https://www.swimming.org/members/swim-school-membership-faqs",
+    },
+  ]}
+>
+  <h2 id="what" class="text-style-h4">
+    What is it?
+  </h2>
+  <p>
+    Swim school membership is a yearly subscription from Swim England, the
+    national governing body for swimming in England. It shows parents and pools
+    that Swim England has checked your key documents.
+  </p>
+  <p>
+    TeamOwl isn't part of Swim England. This guide sums up what their website
+    said on 28 December 2026, so check the latest with them before you apply.
+  </p>
+
+  <h2 id="need" class="text-style-h4">
+    What you need before you apply
+  </h2>
+  <ul>
+    <li>
+      <strong>Public liability insurance</strong> that is in date.
+    </li>
+    <li>
+      <strong>Teaching certificates</strong> for your teachers, such as a Level
+      2 swimming teacher award or an equivalent.
+    </li>
+    <li>
+      <strong>DBS checks</strong> that are up to date for all teaching staff.
+    </li>
+    <li>
+      <strong>A signed declaration</strong> about your pool safety operating
+      procedures.
+    </li>
+    <li>
+      <strong>A safeguarding certificate</strong> from Swim England's course,
+      which lasts three years.
+    </li>
+    <li>
+      <strong>A designated welfare officer</strong> who has done the "Time to
+      Listen" training.
+    </li>
+    <li>
+      <strong>Wavepower</strong>, Swim England's safeguarding policy, written
+      into your own policies.
+    </li>
+  </ul>
+
+  <h2 id="welfare" class="text-style-h4">
+    Finding a welfare officer
+  </h2>
+  <p>
+    This is the one that catches people out. Your welfare officer has to be
+    independent of the swim school. They can't be the owner, a manager or one of
+    your teachers.
+  </p>
+  <p>
+    Swim England gives a parent as an example of who could do it. Look for
+    someone calm and easy to talk to, and ask early, because they'll need time
+    for the training.
+  </p>
+
+  <InlineCta
+    title="Keep every certificate in date"
+    text="See your teachers' awards, DBS and safeguarding training in one place, with reminders."
+  />
+
+  <h2 id="packages" class="text-style-h4">
+    Standard or Premium?
+  </h2>
+  <DataTable
+    caption="The two packages, as listed on 28 December 2026"
+    head={["", "Standard", "Premium"]}
+    rows={[
+      ["Price for 12 months", "£119", "£389"],
+      ["Certificate and logo to use", "Yes", "Yes"],
+      ["Listed in Swim England's directory", "Yes", "Yes"],
+      ["Safeguarding training", "One free place", "One free place"],
+      ["Welfare officer training", "One free place", "One free place"],
+      ["Money off awards", "5%", "10%"],
+      ["Learn to Swim Helper places", "Not included", "5"],
+      ["Level 2 teacher place", "Not included", "1"],
+      ["Lesson overview and health check", "Not included", "Yes"],
+    ]}
+  />
+  <p>
+    You can move up to Premium at any point in the year. You can only move down
+    when you renew. Their site doesn't say whether the prices include VAT, so
+    ask.
+  </p>
+
+  <h2 id="apply" class="text-style-h4">
+    How to apply
+  </h2>
+  <ol>
+    <li>Gather your documents, and check every date on them.</li>
+    <li>Fill in the form on Swim England's website and upload them.</li>
+    <li>Swim England checks everything before approving you.</li>
+    <li>Put the renewal date in your diary. They email 30 days before.</li>
+  </ol>
+  <p>There's a 14 day window for refunds, so read the terms before you pay.</p>
+</GuidePage>

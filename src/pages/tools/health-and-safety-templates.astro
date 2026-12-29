@@ -1,0 +1,161 @@
+---
+import ToolPage from "@/layouts/ToolPage.astro";
+import { everyPlan, whenReady } from "@/data/shared-faqs.ts";
+import photo from "@/assets/images/class-listening-on-steps.jpg";
+import problemPhoto from "@/assets/images/problem-teacher-talking.jpg";
+---
+
+<ToolPage
+  title="Health and safety templates for swim schools"
+  description="Ready-made risk assessments and policies for swim schools. Adapt them in minutes, keep them in date and share them when a pool or insurer asks."
+  crumbs={[
+    {
+      label: "Tools",
+      href: "/tools/",
+    },
+    {
+      label: "Health and safety templates",
+    },
+  ]}
+  hero={{
+    title: "Health and safety templates",
+    titleEnd: "for swim schools.",
+    text: "Ready-made risk assessments and policies you can adapt in minutes, then keep up to date in one place.",
+    mockup: "templates",
+    sticker: "In date.",
+    photo: photo,
+    alt: "Children sitting on tiled steps, hands to their ears, listening to their teacher.",
+  }}
+  problem={{
+    title: "Safety paperwork",
+    titleEnd: "shouldn't take your whole weekend.",
+    problems: [
+      {
+        title: "Starting from a blank page",
+        text: "Generic templates don't fit lessons in a pool, so you end up writing your own.",
+      },
+      {
+        title: "Out of date before you know it",
+        text: "New pool, new teacher, new rules. Keeping every document current is a job in itself.",
+      },
+      {
+        title: "Hard to find when asked",
+        text: "A pool operator or insurer asks, and you're digging through folders and old emails.",
+      },
+    ],
+    message: {
+      app: "Email from the pool",
+      text: "Can you send your latest risk assessment before Saturday?",
+    },
+    photo: problemPhoto,
+    alt: "A swimming teacher talking to a row of children in caps and towels.",
+    position: "60% 50%",
+  }}
+  guide="We've spent a working life in health and safety, and years at the side of a pool. Behind TeamOwl you'll find:"
+  included={{
+    title: "What's included.",
+    titleEnd: "Written for swim schools.",
+    text: "Every template is a starting point. Change the words to fit how you work.",
+    items: [
+      {
+        title: "Pool session risk assessment",
+        text: "Hazards, controls and who is responsible, for each pool.",
+      },
+      {
+        title: "Safeguarding policy",
+        text: "A clear starting point you can make your own.",
+      },
+      {
+        title: "Emergency action plan",
+        text: "Who does what in an emergency, at each pool.",
+      },
+      {
+        title: "Lone working",
+        text: "For teachers who open up or close down.",
+      },
+      {
+        title: "First aid and incidents",
+        text: "How you respond and record, linked to your accident book.",
+      },
+      {
+        title: "Hired pool checklist",
+        text: "What to agree with the pool before your first lesson.",
+      },
+    ],
+  }}
+  plan={{
+    title: "From template to signed off",
+    titleEnd: "in three steps.",
+    steps: [
+      {
+        title: "Pick a template",
+        text: "Choose the risk assessment or policy you need.",
+        note: "Risk assessment",
+        done: ["Template picked"],
+      },
+      {
+        title: "Make it yours",
+        text: "Add your pools and team. TeamOwl fills in what it already knows.",
+        note: "Riverside Pool",
+        done: ["Pool", "Teachers", "Hazards"],
+      },
+      {
+        title: "Stay in date",
+        text: "Get a reminder before each review, and share it in one click.",
+        note: "Review due",
+        done: ["Reminder sent", "Reviewed"],
+      },
+    ],
+  }}
+  success={{
+    title: "Be ready",
+    titleEnd: "whenever someone asks.",
+    good: [
+      "Paperwork written in an afternoon, not a weekend",
+      "Reminders before anything goes out of date",
+      "One-click evidence pack for pools and insurers",
+    ],
+    bad: [
+      "Hours spent on documents from scratch",
+      "Policies quietly going out of date",
+      "A scramble when a pool or insurer asks",
+    ],
+  }}
+  related={[
+    {
+      label: "Tool",
+      title: "Accident book and incident log",
+      text: "Record incidents on the poolside.",
+      href: "/tools/accident-book/",
+    },
+    {
+      label: "Tool",
+      title: "Training matrix",
+      text: "Keep every teacher's certificates and DBS in date.",
+      href: "/tools/training-matrix/",
+    },
+    {
+      label: "Guide",
+      title: "NOP and EAP explained",
+      text: "The pool's normal operating plan and emergency action plan, in plain English.",
+      href: "/guides/nop-and-eap/",
+    },
+  ]}
+  faqs={[
+    {
+      question: "Do they work for hired pools?",
+      answer: "Yes. Each pool gets its own details and the operator's rules.",
+    },
+    {
+      question: "Can we edit them?",
+      answer:
+        "Yes. Every template is a starting point you can change to fit your school.",
+    },
+    everyPlan,
+    whenReady,
+  ]}
+  cta={{
+    title: "Get your safety paperwork sorted this week.",
+    titleEnd: "Start from templates built for swim schools.",
+  }}
+/>

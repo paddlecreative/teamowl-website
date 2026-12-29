@@ -173,6 +173,16 @@
   font-weight: inherit;
 }
 
+/* The two parts of a heading, added by heading-breaks.ts. */
+.heading_part {
+  display: block;
+  text-wrap: inherit;
+}
+
+.is-flowing .heading_part {
+  display: inline;
+}
+
 .display-contents {
   display: contents;
   align-items: inherit;

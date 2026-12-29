@@ -1,0 +1,213 @@
+---
+import type { ComponentProps } from "astro/types";
+import Button from "@/components/Button.astro";
+import Sticker from "@/components/item/Sticker.astro";
+import ToolMockup from "@/components/item/ToolMockup.astro";
+import type { ToolMockupName } from "@/components/item/ToolMockup.astro";
+import SwooshImage from "@/components/media/SwooshImage.astro";
+import Heading from "@/components/typography/Heading.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+import ButtonWrapper from "@/components/wrapper/ButtonWrapper.astro";
+import Section from "@/components/wrapper/Section.astro";
+import type { Crumb } from "@/data/schema.ts";
+import { pageHref } from "@/utils/links.ts";
+
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  /** Where the page sits in the site. The last one is the page itself. */
+  crumbs?: Crumb[];
+  /** First line of the heading. */
+  title: string;
+  /** Second line of the heading. */
+  titleEnd?: string;
+  /** Line under the heading. */
+  text?: string;
+  /** Main button. */
+  button?: { label: string; href: string };
+  /** Second button. */
+  second?: { label: string; href: string };
+  /** Small line under the buttons. */
+  note?: string;
+  /** Photo in the swoosh frame. Leave out for a hero with words only. */
+  photo?: ImageMetadata;
+  /** Alt text for the photo. */
+  alt?: string;
+  /** Picture of the app, shown over the photo. */
+  mockup?: ToolMockupName;
+  /** Words on the pill sticker over the picture of the app. */
+  sticker?: string;
+  /** Section colors. */
+  theme?: Extract<ComponentProps<typeof Section>["theme"], "dark" | "accent">;
+}
+
+const {
+  render = true,
+  crumbs = [],
+  title,
+  titleEnd,
+  text,
+  button,
+  second,
+  note,
+  photo,
+  alt,
+  mockup,
+  sticker,
+  theme = "dark",
+} = Astro.props;
+---
+
+<Section
+  render={render}
+  theme={theme}
+  paddingTop="navoverlap"
+  paddingBottom="medium"
+>
+  <div class:list={["intro_wrap", photo && "has-photo"]}>
+    <div class="intro_content">
+      {crumbs.length > 1 && (
+        <nav class="intro_crumbs" aria-label="Breadcrumb">
+          <ol class="intro_trail">
+            {crumbs.map(({ label, href }) => (
+              <li class="intro_crumb">
+                {href ? (
+                  <a href={pageHref(href)}>{label}</a>
+                ) : (
+                  <span aria-current="page">{label}</span>
+                )}
+              </li>
+            ))}
+          </ol>
+        </nav>
+      )}
+      <Heading tag="h1" variant="h1" class="intro_title heading-accent">
+        {title}
+        {titleEnd && <br />}
+        <strong>{titleEnd}</strong>
+      </Heading>
+      <Paragraph variant="large" maxWidth={52}>
+        {text}
+      </Paragraph>
+      <slot />
+      <ButtonWrapper render={Boolean(button)}>
+        <Button href={button?.href} emphasis="highlight">
+          {button?.label}
+        </Button>
+        <Button
+          render={Boolean(second)}
+          href={second?.href}
+          emphasis="secondary"
+        >
+          {second?.label}
+        </Button>
+      </ButtonWrapper>
+      <Paragraph render={Boolean(note)} variant="small">
+        {note}
+      </Paragraph>
+    </div>
+    {photo && (
+      <div class:list={["intro_visual", mockup && "has-mockup"]}>
+        <SwooshImage src={photo} alt={alt} />
+        {mockup && (
+          <div class="intro_mockup">
+            <ToolMockup name={mockup} />
+            <div class="intro_sticker">
+              <Sticker render={Boolean(sticker)} color="lime" variant="small">
+                {sticker}
+              </Sticker>
+            </div>
+          </div>
+        )}
+      </div>
+    )}
+  </div>
+</Section>
+
+<style is:global>
+  @layer components {
+    .intro_wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      align-items: center;
+      gap: var(--space-7);
+      width: 100%;
+      &.has-photo {
+        @media (width >= 64rem) {
+          grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+          column-gap: var(--space-8);
+        }
+      }
+      &:not(.has-photo) {
+        max-width: 60rem;
+      }
+    }
+
+    .intro_content {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      justify-items: start;
+      gap: var(--space-6);
+      & > * {
+        margin-block: 0;
+      }
+    }
+
+    /* The same size as the home page heading. */
+    .intro_title {
+      font-size: clamp(2.25rem, 1.1rem + 3.35vw, 4.25rem);
+    }
+
+    .intro_crumbs {
+      font-size: var(--text-small);
+      font-weight: var(--primary-medium);
+      line-height: var(--line-height-huge);
+      & a {
+        text-decoration: none;
+        @media (hover: hover) {
+          &:hover {
+            text-decoration: underline;
+          }
+        }
+      }
+    }
+
+    .intro_trail {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 var(--space-2);
+    }
+
+    .intro_crumb {
+      &:not(:last-child)::after {
+        content: "/";
+        margin-inline-start: var(--space-2);
+        color: var(--heading-accent);
+      }
+    }
+
+    .intro_visual {
+      position: relative;
+      width: 100%;
+      max-width: 37.5rem;
+      margin-inline: auto;
+      &.has-mockup {
+        padding-bottom: 14%;
+      }
+    }
+
+    .intro_mockup {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 44%;
+    }
+
+    .intro_sticker {
+      position: absolute;
+      bottom: calc(var(--space-3) * -1);
+      left: calc(var(--space-5) * -1);
+      white-space: nowrap;
+    }
+  }
+</style>

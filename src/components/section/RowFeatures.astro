@@ -1,0 +1,236 @@
+---
+import type { ComponentProps } from "astro/types";
+import Button from "@/components/Button.astro";
+import Sticker from "@/components/item/Sticker.astro";
+import ToolMockup from "@/components/item/ToolMockup.astro";
+import type { ToolMockupName } from "@/components/item/ToolMockup.astro";
+import Img from "@/components/media/Img.astro";
+import Heading from "@/components/typography/Heading.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+import Section from "@/components/wrapper/Section.astro";
+import { pageHref } from "@/utils/links.ts";
+
+export interface FeatureRow {
+  /** First line of the heading. */
+  title: string;
+  /** Second line of the heading. */
+  titleEnd: string;
+  text: string;
+  /** Short lines with a tick. */
+  points?: string[];
+  /** Button under the words. */
+  link?: { label: string; href: string };
+  /** Photo that fills the panel. */
+  photo?: ImageMetadata;
+  /** Alt text for the photo. */
+  alt?: string;
+  /** Focus of the photo when it is cropped. */
+  position?: string;
+  /** Picture of the app. */
+  mockup?: ToolMockupName;
+  /** Words on the pill sticker over the picture of the app. */
+  sticker?: string;
+}
+
+type Props = Pick<ComponentProps<typeof Section>, "render" | "theme" | "id"> & {
+  /** First line of the section heading. */
+  title?: string;
+  /** Second line of the section heading. */
+  titleEnd?: string;
+  /** Rows, which swap sides as they go down the page. */
+  rows: FeatureRow[];
+};
+
+const {
+  render = true,
+  title,
+  titleEnd,
+  rows,
+  theme = "light",
+  ...rest
+} = Astro.props;
+
+const PANELS = ["brand", "accent", "smoke"];
+---
+
+<Section render={render && rows.length > 0} theme={theme} {...rest}>
+  <div class="feature_wrap">
+    <Heading render={Boolean(title)} class="heading-accent">
+      <strong>{title}</strong>
+      <br />
+      {titleEnd}
+    </Heading>
+    {rows.map((row, index) => (
+      <div class="feature_row">
+        <div class="feature_content">
+          <Heading
+            tag={title ? "h3" : "h2"}
+            variant="h3"
+            class="heading-accent"
+          >
+            <strong>{row.title}</strong>
+            <br />
+            {row.titleEnd}
+          </Heading>
+          <Paragraph variant="large" maxWidth={44}>
+            {row.text}
+          </Paragraph>
+          {row.points && (
+            <ul class="feature_points">
+              {row.points.map((point) => (
+                <li class="feature_point">
+                  <span class="feature_tick theme-brand">
+                    <svg viewBox="0 0 12 10" fill="none" aria-hidden="true">
+                      <path
+                        d="M1 5l3.5 3.5L11 1.5"
+                        stroke="currentColor"
+                        stroke-width="2"
+                      />
+                    </svg>
+                  </span>
+                  {point}
+                </li>
+              ))}
+            </ul>
+          )}
+          {row.link && (
+            <Button href={pageHref(row.link.href)} emphasis="secondary">
+              {row.link.label}
+            </Button>
+          )}
+        </div>
+        <div
+          class:list={[
+            "feature_visual",
+            `theme-${PANELS[index % PANELS.length]}`,
+          ]}
+        >
+          {row.photo && (
+            <Img
+              src={row.photo}
+              alt={row.alt}
+              variant="constrained"
+              sizes="(min-width: 64rem) 60rem, 150vw"
+              position={row.position}
+              fill={true}
+            />
+          )}
+          {row.mockup && (
+            <div class:list={["feature_mockup", row.photo && "is-over"]}>
+              <ToolMockup name={row.mockup} />
+              <div class="feature_sticker">
+                <Sticker
+                  render={Boolean(row.sticker)}
+                  color="prussian"
+                  variant="small"
+                >
+                  {row.sticker}
+                </Sticker>
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+    ))}
+  </div>
+</Section>
+
+<style is:global>
+  @layer components {
+    .feature_wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: clamp(3.5rem, 7vw, 6rem);
+      width: 100%;
+      & > * {
+        margin-block: 0;
+      }
+    }
+
+    .feature_row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      align-items: center;
+      gap: var(--space-6);
+      @media (width >= 64rem) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: clamp(4rem, 8vw, 7rem);
+      }
+    }
+
+    .feature_content {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      justify-items: start;
+      gap: var(--space-5);
+      & > * {
+        margin-block: 0;
+      }
+      @media (width >= 64rem) {
+        .feature_row:nth-of-type(even) & {
+          order: 1;
+        }
+      }
+    }
+
+    .feature_points {
+      display: grid;
+      gap: var(--space-3);
+    }
+
+    .feature_point {
+      display: flex;
+      gap: var(--space-3);
+      line-height: var(--line-height-huge);
+      font-weight: var(--primary-medium);
+    }
+
+    .feature_tick {
+      flex: none;
+      display: grid;
+      place-items: center;
+      width: 1.625rem;
+      height: 1.625rem;
+      border-radius: var(--radius-round);
+      & svg {
+        width: 0.75rem;
+      }
+    }
+
+    .feature_visual {
+      position: relative;
+      display: grid;
+      place-items: center;
+      min-height: 26rem;
+      padding: var(--space-6);
+      border-radius: var(--radius-large);
+      overflow: clip;
+      @media (width >= 64rem) {
+        min-height: 34rem;
+      }
+    }
+
+    .feature_mockup {
+      position: relative;
+      width: 100%;
+      max-width: 17rem;
+      @media (width >= 64rem) {
+        max-width: 20rem;
+      }
+      &.is-over {
+        max-width: 13rem;
+        place-self: end;
+        @media (width >= 64rem) {
+          max-width: 16rem;
+        }
+      }
+    }
+
+    .feature_sticker {
+      position: absolute;
+      right: calc(var(--space-4) * -1);
+      bottom: calc(var(--space-2) * -1);
+      white-space: nowrap;
+    }
+  }
+</style>

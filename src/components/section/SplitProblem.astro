@@ -11,24 +11,36 @@ import teacherTalking from "@/assets/images/problem-teacher-talking.jpg";
 interface Props {
   /** Set to `false` to omit the component. */
   render?: boolean;
+  /** First line of the heading. */
+  title?: string;
+  /** Second line of the heading. */
+  titleEnd?: string;
+  /** Line under the heading. */
+  intro?: string;
+  /** Three problems. They match the spreadsheet, message and file pictures, in that order. */
+  problems?: { title: string; text: string }[];
 }
 
-const { render = true } = Astro.props;
-
-const problems = [
-  {
-    title: "Admin everywhere.",
-    text: "Bookings in one spreadsheet, registers in another, and payments in your bank app and WhatsApp.",
-  },
-  {
-    title: "Always on call.",
-    text: "Lying awake wondering who has paid, or who is covering Saturday's 9am class.",
-  },
-  {
-    title: "Paperwork worries.",
-    text: "When a pool or parent asks for your risk assessments, you have to hunt for them.",
-  },
-];
+const {
+  render = true,
+  title = "Running a swim school",
+  titleEnd = "shouldn't be this hard.",
+  intro = "You started a swim school to teach children to swim. Somewhere along the way, the admin took over.",
+  problems = [
+    {
+      title: "Admin everywhere.",
+      text: "Bookings in one spreadsheet, registers in another, and payments in your bank app and WhatsApp.",
+    },
+    {
+      title: "Always on call.",
+      text: "Lying awake wondering who has paid, or who is covering Saturday's 9am class.",
+    },
+    {
+      title: "Paperwork worries.",
+      text: "When a pool or parent asks for your risk assessments, you have to hunt for them.",
+    },
+  ],
+} = Astro.props;
 
 /** The last cell of each row is the one that needs chasing. */
 const sheet = [
@@ -52,16 +64,13 @@ const files = [
   <div class="problem_split">
     <div class="problem_heading">
       <Heading class="heading-accent">
-        <strong>Running a swim school</strong>
+        <strong>{title}</strong>
         <br />
-        shouldn't be this hard.
+        {titleEnd}
       </Heading>
     </div>
     <div class="problem_words">
-      <Paragraph class="color-faded">
-        You started a swim school to teach children to swim. Somewhere along the
-        way, the admin took over.
-      </Paragraph>
+      <Paragraph class="color-faded">{intro}</Paragraph>
       <div class="problem_list">
         {problems.map(({ title, text }, i) => (
           <div class:list={["problem_item", i === 0 && "is-active"]}>

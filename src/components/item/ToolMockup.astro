@@ -1,6 +1,13 @@
 ---
 export type ToolMockupName =
-  "bookings" | "payments" | "cover" | "badges" | "checks" | "safety";
+  | "bookings"
+  | "payments"
+  | "cover"
+  | "badges"
+  | "checks"
+  | "safety"
+  | "templates"
+  | "accident";
 
 interface Props {
   /** Which tool to draw. Each one copies how the app looks. */
@@ -36,6 +43,16 @@ const heads = {
   badges: { tone: "accent", first: "Ava", second: "Stage 2" },
   checks: { tone: "brand", first: "Your team's", second: "checks" },
   safety: { tone: "accent", first: "Riverside Pool", second: "Safety file" },
+  templates: {
+    tone: "brand",
+    first: "Risk assessments",
+    second: "and policies",
+  },
+  accident: {
+    tone: "dark",
+    first: "Accident book",
+    second: "Saturday, 10:15am",
+  },
 };
 
 const queue = [
@@ -76,10 +93,22 @@ const team = [
 ];
 
 const documents = [
-  { name: "NOP", note: "In date" },
-  { name: "EAP", note: "In date" },
+  { name: "Pool plan", note: "In date" },
+  { name: "Emergency plan", note: "In date" },
   { name: "Risk assessments", note: "4 in date" },
   { name: "Pool hire", note: "Signed" },
+];
+
+const policies = [
+  { name: "Pool sessions", note: "Riverside Pool", status: "In date" },
+  { name: "Safeguarding", note: "Signed by 4 of 4", status: "In date" },
+  { name: "Lone working", note: "Review 14 January", status: "Due soon" },
+];
+
+const incident = [
+  { label: "Swimmer", text: "Leo, 7" },
+  { label: "What happened", text: "Slipped on the poolside, grazed knee" },
+  { label: "First aid", text: "Cleaned, plaster given by Tom" },
 ];
 
 const AVATARS = ["theme-brand", "theme-accent", "theme-dark"];
@@ -264,6 +293,43 @@ const head = heads[name];
             </svg>
             Download the pack
           </p>
+        </>
+      )}
+
+      {name === "templates" && (
+        <>
+          <div class="mockup_list theme-light">
+            {policies.map((row) => (
+              <div class="mockup_row">
+                <span class="mockup_name">
+                  {row.name}
+                  <small>{row.note}</small>
+                </span>
+                <span
+                  class={`mockup_badge theme-${row.status === "In date" ? "brand" : "dark"}`}
+                >
+                  {row.status}
+                </span>
+              </div>
+            ))}
+          </div>
+          <p class="mockup_button theme-accent">Add a template</p>
+        </>
+      )}
+
+      {name === "accident" && (
+        <>
+          <div class="mockup_list theme-light">
+            {incident.map((row) => (
+              <div class="mockup_row">
+                <span class="mockup_name">
+                  <small>{row.label}</small>
+                  {row.text}
+                </span>
+              </div>
+            ))}
+          </div>
+          <p class="mockup_notice theme-brand">Parent told at 10:30am</p>
         </>
       )}
     </div>

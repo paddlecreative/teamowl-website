@@ -6,7 +6,7 @@ import Heading from "@/components/typography/Heading.astro";
 import Paragraph from "@/components/typography/Paragraph.astro";
 import ButtonWrapper from "@/components/wrapper/ButtonWrapper.astro";
 import Section from "@/components/wrapper/Section.astro";
-import photo from "@/assets/images/guide-teacher-in-pool.jpg";
+import defaultPhoto from "@/assets/images/guide-teacher-in-pool.jpg";
 import mark from "@/assets/logo/mark.svg";
 import { SIGN_UP_URL } from "@/consts.ts";
 
@@ -15,9 +15,24 @@ interface Props {
   render?: boolean;
   /** Customer quote shown over the photo. Omit to hide it. */
   quote?: { text: string; name: string };
+  /** Line above the list. */
+  text?: string;
+  /** Second button destination. */
+  howHref?: string;
+  /** Photo in the swoosh frame. */
+  photo?: ImageMetadata;
+  /** Alt text for the photo. */
+  alt?: string;
 }
 
-const { render = true, quote } = Astro.props;
+const {
+  render = true,
+  quote,
+  text = "We built the app we wished our swim schools had. Behind TeamOwl you'll find:",
+  howHref = "#getting-started",
+  photo = defaultPhoto,
+  alt = "A swimming teacher in the water guiding a young swimmer in a pink cap.",
+} = Astro.props;
 
 const people = [
   {
@@ -46,7 +61,7 @@ const people = [
     <div class="guide_visual">
       <SwooshImage
         src={photo}
-        alt="A swimming teacher in the water guiding a young swimmer in a pink cap."
+        alt={alt}
         sizes="(min-width: 64rem) 45rem, 100vw"
       />
       {quote && (
@@ -73,10 +88,7 @@ const people = [
         <br />
         We've been there.
       </Heading>
-      <Paragraph variant="large">
-        We built the app we wished our swim schools had. Behind TeamOwl you'll
-        find:
-      </Paragraph>
+      <Paragraph variant="large">{text}</Paragraph>
       <ul class="guide_people">
         {people.map((person) => (
           <li class="guide_person">
@@ -100,7 +112,7 @@ const people = [
       </ul>
       <ButtonWrapper>
         <Button href={SIGN_UP_URL}>Try for free</Button>
-        <Button href="#getting-started" emphasis="secondary">
+        <Button href={howHref} emphasis="secondary">
           See how it works
         </Button>
       </ButtonWrapper>

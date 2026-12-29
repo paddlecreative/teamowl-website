@@ -1,0 +1,161 @@
+---
+import ToolPage from "@/layouts/ToolPage.astro";
+import { everyPlan, whenReady } from "@/data/shared-faqs.ts";
+import photo from "@/assets/images/swimmers-copying-teacher.jpg";
+import problemPhoto from "@/assets/images/problem-teacher-talking.jpg";
+---
+
+<ToolPage
+  title="Training matrix for swimming teachers"
+  description="Keep every swimming teacher's qualifications, DBS checks and first aid in one training matrix, with reminders before anything runs out."
+  crumbs={[
+    {
+      label: "Tools",
+      href: "/tools/",
+    },
+    {
+      label: "Training matrix",
+    },
+  ]}
+  hero={{
+    title: "A training matrix that",
+    titleEnd: "reminds you first.",
+    text: "See every teacher's qualifications, DBS and first aid in one place, with a reminder before anything runs out.",
+    mockup: "checks",
+    sticker: "Nothing missed.",
+    photo: photo,
+    alt: "Three children on the poolside copying the arm position their teacher is showing them.",
+  }}
+  problem={{
+    title: "Is everyone's DBS",
+    titleEnd: "still in date?",
+    problems: [
+      {
+        title: "Certificates in five places",
+        text: "Email attachments, phone photos and a folder in the car.",
+      },
+      {
+        title: "Dates nobody is watching",
+        text: "You find out a first aid certificate has run out when someone asks for it.",
+      },
+      {
+        title: "Every pool wants proof",
+        text: "Each operator asks for the same documents, in a slightly different way.",
+      },
+    ],
+    message: {
+      app: "Email from the pool",
+      text: "Please send DBS and first aid certificates for all teachers.",
+    },
+    photo: problemPhoto,
+    alt: "A swimming teacher talking to a row of children in caps and towels.",
+    position: "70% 50%",
+  }}
+  guide="We know what a pool operator or an insurer looks for. Behind TeamOwl you'll find:"
+  included={{
+    title: "What's included.",
+    titleEnd: "Your whole team, in date.",
+    items: [
+      {
+        title: "Teaching awards",
+        text: "Level, awarding body and certificate for each teacher.",
+      },
+      {
+        title: "DBS checks",
+        text: "The date, the certificate number and when to check again.",
+      },
+      {
+        title: "First aid and rescue",
+        text: "Which award each person holds and when it runs out.",
+      },
+      {
+        title: "Safeguarding training",
+        text: "Who has done it, and who is due.",
+      },
+      {
+        title: "Reminders",
+        text: "You and the teacher both hear before a date passes.",
+      },
+      {
+        title: "Ready to share",
+        text: "Send a pool the evidence it asked for, without the rest.",
+      },
+    ],
+  }}
+  plan={{
+    title: "Your matrix",
+    titleEnd: "in three steps.",
+    steps: [
+      {
+        title: "Add your team",
+        text: "Bring your list across, or invite teachers to add their own.",
+        note: "Teachers",
+        done: ["Priya", "Tom", "Beth"],
+      },
+      {
+        title: "Upload certificates",
+        text: "Snap a photo. Add the date it runs out.",
+        note: "First aid",
+        done: ["Photo added", "Date set"],
+      },
+      {
+        title: "Let it watch the dates",
+        text: "Reminders go out, and gaps show up before a pool spots them.",
+        note: "This month",
+        done: ["All in date"],
+      },
+    ],
+  }}
+  success={{
+    title: "Never get caught out",
+    titleEnd: "by an old certificate.",
+    good: [
+      "Every date in one place",
+      "Reminders before anything runs out",
+      "Evidence ready for any pool",
+    ],
+    bad: [
+      "Digging through emails for a DBS",
+      "A teacher who can't teach on Saturday",
+      "The same paperwork, sent again and again",
+    ],
+  }}
+  related={[
+    {
+      label: "Tool",
+      title: "Teacher rota and cover",
+      text: "Find cover fast when someone is off.",
+      href: "/tools/teacher-rota/",
+    },
+    {
+      label: "Tool",
+      title: "Health and safety templates",
+      text: "Risk assessments and policies you can adapt.",
+      href: "/tools/health-and-safety-templates/",
+    },
+    {
+      label: "Guide",
+      title: "Swim England swim school membership",
+      text: "The documents you need before you apply.",
+      href: "/guides/swim-england-swim-school-membership/",
+    },
+  ]}
+  faqs={[
+    {
+      question: "Does TeamOwl run DBS checks?",
+      answer:
+        "No. You carry on using your usual DBS provider. TeamOwl keeps the record and reminds you when to check again.",
+    },
+    {
+      question: "Can teachers update their own certificates?",
+      answer:
+        "Yes. Teachers can add a new certificate from their phone, and you approve it.",
+    },
+    everyPlan,
+    whenReady,
+  ]}
+  cta={{
+    title: "Keep every teacher in date.",
+    titleEnd: "TeamOwl does the remembering.",
+  }}
+/>

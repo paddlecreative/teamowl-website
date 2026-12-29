@@ -1,0 +1,42 @@
+---
+import Layout from "@/layouts/BaseLayout.astro";
+import HeroPage from "@/components/section/HeroPage.astro";
+import SplitContact from "@/components/section/SplitContact.astro";
+import StackFaq from "@/components/section/StackFaq.astro";
+import { breadcrumbs, faqPage } from "@/data/schema.ts";
+
+const faqs = [
+  {
+    question: "Can I just try it?",
+    answer: "Yes. TeamOwl is free to try and simple to set up.",
+    link: { label: "Get early access", href: "/early-access/" },
+  },
+  {
+    question: "I'm a parent. Who do I contact?",
+    answer:
+      "Your swim school can help with bookings and payments. Our page for parents explains how TeamOwl fits in.",
+    link: { label: "For parents", href: "/parents/" },
+  },
+  {
+    question: "Can we bring our swimmers with us?",
+    answer:
+      "Yes. You upload them from a spreadsheet, and TeamOwl checks each row before it saves. Please don't send swimmers' details in a message.",
+  },
+];
+---
+
+<Layout
+  title="Contact us"
+  description="Send TeamOwl a message or book a 20 minute call. We reply within one working day."
+  navOverlap={true}
+  schemaType="ContactPage"
+  schema={[breadcrumbs([{ label: "Contact" }]), faqPage(faqs, "/contact/")]}
+>
+  <HeroPage
+    title="Talk to us."
+    titleEnd="We'd love to hear about your swim school."
+    text="Send us a message or book a call. A real person will reply."
+  />
+  <SplitContact />
+  <StackFaq faqs={faqs} contact={false} />
+</Layout>

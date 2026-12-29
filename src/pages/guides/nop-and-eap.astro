@@ -1,0 +1,152 @@
+---
+import GuidePage from "@/layouts/GuidePage.astro";
+import DataTable from "@/components/item/DataTable.astro";
+import InlineCta from "@/components/item/InlineCta.astro";
+import photo from "@/assets/images/class-listening-on-steps.jpg";
+---
+
+<GuidePage
+  href="/guides/nop-and-eap/"
+  title="NOP and EAP,"
+  titleEnd="in plain English."
+  photo={photo}
+  alt="Children sitting on tiled steps, hands to their ears, listening to their teacher."
+  summary={[
+    "The NOP (normal operating plan) says how the pool runs on an ordinary day.",
+    "The EAP (emergency action plan) says what each person does when something goes wrong.",
+    "Together they make the pool safety operating procedures, or PSOP. The operator writes them, and hirers need to know the parts that apply to them.",
+  ]}
+  sources={[
+    {
+      label:
+        "Health and Safety Executive, HSG179: Health and safety in swimming pools (4th edition, 2018), paragraphs 29 to 52, 78, 89, 100, 114 and 132 to 144",
+      href: "https://www.hse.gov.uk/pubns/books/hsg179.htm",
+    },
+    {
+      label: "Ecclesiastical Insurance: swimming pools",
+      href: "https://www.ecclesiastical.com/media/fjfieqjm/swimming-pools.pdf",
+    },
+  ]}
+>
+  <h2 id="difference" class="text-style-h4">
+    What's the difference?
+  </h2>
+  <DataTable
+    caption="NOP and EAP side by side"
+    head={["", "NOP", "EAP"]}
+    rows={[
+      ["Stands for", "Normal operating plan", "Emergency action plan"],
+      [
+        "Answers",
+        "How do we run the pool safely every day?",
+        "What do we do right now?",
+      ],
+      [
+        "Covers",
+        "Layout, equipment, supervision and rules",
+        "Alarms, roles, exits and calling for help",
+      ],
+      ["You use it", "At every session", "In a drill or a real emergency"],
+    ]}
+  />
+
+  <h2 id="nop" class="text-style-h4">
+    What goes in an NOP
+  </h2>
+  <p>
+    HSG179 says the NOP "sets out the way a pool operates on a daily basis". It
+    usually covers:
+  </p>
+  <ul>
+    <li>a plan of the pool, with depths, exits and equipment</li>
+    <li>how the pool is used, and by which groups</li>
+    <li>the main risks, and how you control them</li>
+    <li>how many lifeguards or teachers are needed, and where they stand</li>
+    <li>the most swimmers allowed at once</li>
+    <li>what changes for lessons, public swimming and parties</li>
+    <li>the rules for swimmers, and how you share them</li>
+  </ul>
+
+  <h2 id="eap" class="text-style-h4">
+    What goes in an EAP
+  </h2>
+  <p>
+    The EAP gives everyone clear instructions for an emergency. HSG179 gives it
+    five jobs:
+  </p>
+  <ol>
+    <li>get people away from danger</li>
+    <li>look after anyone who is hurt</li>
+    <li>look after everyone else</li>
+    <li>call, direct and help the emergency services</li>
+    <li>protect the building and equipment</li>
+  </ol>
+  <p>
+    Write a short, clear set of actions for each thing that could happen. For
+    example:
+  </p>
+  <ul>
+    <li>a swimmer in trouble, or unconscious in the water</li>
+    <li>a suspected spinal injury</li>
+    <li>a fire, or the alarm sounding</li>
+    <li>the lights failing</li>
+    <li>water you can't see through</li>
+    <li>a chemical smell or leak</li>
+    <li>a missing child</li>
+    <li>too many people in the pool</li>
+  </ul>
+  <p>
+    For each one, say who does what, which alarm to use, where people go and
+    where the equipment is.
+  </p>
+
+  <InlineCta
+    title="One safety file for each pool"
+    text="Keep the NOP and EAP together, and see which teachers have read the latest version."
+  />
+
+  <h2 id="hire" class="text-style-h4">
+    What if you hire the pool?
+  </h2>
+  <p>
+    The operator's plans still apply, and you're expected to know the parts that
+    affect your lessons. Before you start:
+  </p>
+  <ul>
+    <li>ask for the sections that apply to you</li>
+    <li>walk the exits, alarms and equipment with someone from the pool</li>
+    <li>agree what your teachers do, and what the pool's staff do</li>
+    <li>write down anything that's different for your lessons</li>
+  </ul>
+  <p>
+    Our guide to <a href="/guides/hsg179-pool-hire/">HSG179 and pool hire</a>{" "}
+    has a list of questions to ask.
+  </p>
+
+  <h2 id="use" class="text-style-h4">
+    How to keep them in use
+  </h2>
+  <ul>
+    <li>
+      <strong>Train everyone.</strong> Every teacher should read the plans and
+      show they understand them, including cover teachers.
+    </li>
+    <li>
+      <strong>Practise.</strong> HSG179 suggests testing rescue procedures with
+      drills that staff don't know about in advance.
+    </li>
+    <li>
+      <strong>Keep a record.</strong> Note who was trained, when, and what you
+      covered.
+    </li>
+    <li>
+      <strong>Review them.</strong> Look again on a regular date, after a
+      serious incident and when anything at the pool changes. Then tell
+      everyone.
+    </li>
+  </ul>
+  <p>
+    This guide is general information. Your plans need to fit your pool, so have
+    someone competent check them.
+  </p>
+</GuidePage>

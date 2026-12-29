@@ -1,0 +1,133 @@
+---
+import Layout from "@/layouts/BaseLayout.astro";
+import CtaBillboard from "@/components/section/CtaBillboard.astro";
+import HeroPage from "@/components/section/HeroPage.astro";
+import ListIncluded from "@/components/section/ListIncluded.astro";
+import ListLinks from "@/components/section/ListLinks.astro";
+import RowFeatures from "@/components/section/RowFeatures.astro";
+import StackFaq from "@/components/section/StackFaq.astro";
+import photo from "@/assets/images/swimmer-talking-to-friend.jpg";
+import bookPhoto from "@/assets/images/teacher-and-class-cheering.jpg";
+import { SHARE_URL } from "@/data/share.ts";
+import { guides } from "@/data/guides.ts";
+import { breadcrumbs, faqPage } from "@/data/schema.ts";
+
+const share = { label: "Share with your swim school", href: SHARE_URL };
+
+const faqs = [
+  {
+    question: "Can I book lessons with TeamOwl?",
+    answer:
+      "You book with your swim school, not with us. If they use TeamOwl, they'll send you a link.",
+  },
+  {
+    question: "Who do I ask about a payment or a refund?",
+    answer:
+      "Your swim school. Your lesson fees go straight to them, so they can see your payments and we can't change them.",
+  },
+  {
+    question: "Who can see my child's details?",
+    answer:
+      "Your swim school's office team and the teachers who take your child's class. Teachers see what they need in a lesson, such as medical notes and an emergency contact.",
+    link: { label: "How we keep data safe", href: "/trust/" },
+  },
+  {
+    question: "Do I need to download an app?",
+    answer: "No. It works in the web browser on your phone or computer.",
+  },
+];
+---
+
+<Layout
+  title="For parents"
+  description="How TeamOwl works for parents: book swimming lessons, tell your swim school about an absence and see your child's progress, all from your phone."
+  navOverlap={true}
+  schema={[breadcrumbs([{ label: "For parents" }]), faqPage(faqs, "/parents/")]}
+>
+  <HeroPage
+    title="Swim lessons,"
+    titleEnd="without the back and forth."
+    text="When your swim school uses TeamOwl, you can book, pay and see how your child is getting on from your phone."
+    button={share}
+    second={{
+      label: "Badges explained",
+      href: "/guides/swimming-badges-explained/",
+    }}
+    photo={photo}
+    alt="A young swimmer talking to someone at the side of the pool."
+  />
+  <RowFeatures
+    title="What it's like"
+    titleEnd="for you."
+    rows={[
+      {
+        title: "Book a class,",
+        titleEnd: "or join the list.",
+        text: "Pick a time at the right level. If it's full, join the waiting list and get an email when a space opens.",
+        points: [
+          "No account needed to ask for a space",
+          "Medical details and consent filled in once",
+          "Tell the school when you can't make it",
+        ],
+        photo: bookPhoto,
+        alt: "A swimming teacher and a group of children cheering with their hands in the air by the pool.",
+        position: "70% 50%",
+      },
+      {
+        title: "See the progress,",
+        titleEnd: "not just the badge.",
+        text: "Find out what your child can already do, and what they're working on next.",
+        points: [
+          "Skills ticked off by their teacher",
+          "Certificates sent to you",
+          "A clear next step",
+        ],
+        link: {
+          label: "Badges explained",
+          href: "/guides/swimming-badges-explained/",
+        },
+        mockup: "badges",
+        sticker: "Badge earned.",
+      },
+    ]}
+  />
+  <ListIncluded
+    theme="brand"
+    id="your-details"
+    title="Your child's details,"
+    titleEnd="looked after."
+    text="You share them with your swim school. We keep them safe on the school's behalf."
+    button={{ label: "How we keep data safe", href: "/trust/" }}
+    items={[
+      {
+        title: "Only the right people",
+        text: "Teachers see the swimmers they teach, and only what they need.",
+      },
+      {
+        title: "No password to forget",
+        text: "Sign in with a link sent to your email.",
+      },
+      {
+        title: "Photos are your choice",
+        text: "Your school records whether you're happy for photos to be taken.",
+      },
+      {
+        title: "Your money goes to the school",
+        text: "Payments go through Stripe or GoCardless, never through us.",
+      },
+    ]}
+  />
+  <ListLinks
+    title="Worth a read"
+    titleEnd="while they swim."
+    links={[guides[4], guides[0]]}
+  />
+  <StackFaq faqs={faqs} contact={false} />
+  <CtaBillboard
+    title="Know a swim school that could use a hand?"
+    titleEnd="Send them our way."
+    buttonLabel="Share with your swim school"
+    buttonHref={SHARE_URL}
+    demo={false}
+  />
+</Layout>

@@ -4,39 +4,59 @@ import Img from "@/components/media/Img.astro";
 import Heading from "@/components/typography/Heading.astro";
 import Section from "@/components/wrapper/Section.astro";
 import mark from "@/assets/logo/mark.svg";
-import photo from "@/assets/images/success-swimmers-at-poolside.jpg";
+import defaultPhoto from "@/assets/images/success-swimmers-at-poolside.jpg";
 
 interface Props {
   /** Set to `false` to omit the component. */
   render?: boolean;
+  /** First line of the heading. */
+  title?: string;
+  /** Second line of the heading. */
+  titleEnd?: string;
+  /** What life looks like with TeamOwl. */
+  good?: string[];
+  /** What it looks like without. */
+  bad?: string[];
+  /** Photo behind the heading. */
+  photo?: ImageMetadata;
+  /** Alt text for the photo. */
+  alt?: string;
 }
 
-const { render = true } = Astro.props;
+const {
+  render = true,
+  title = "Imagine a term",
+  titleEnd = "without the admin headaches.",
+  good = [
+    "Classes full across every pool",
+    "Lesson fees paid on time, without chasing",
+    "Cover sorted before the session starts",
+    "Safety paperwork ready when anyone asks",
+    "Evenings and weekends back",
+  ],
+  bad = [
+    "Empty spaces while the waiting list grows",
+    "Late payments and awkward chasing",
+    "Last-minute cancellations when a teacher is off",
+    "Scrambling for paperwork when a pool asks",
+    "Admin eating into your evenings",
+  ],
+  photo = defaultPhoto,
+  alt = "Children in swimming caps and goggles lined up along the side of the pool.",
+} = Astro.props;
 
 const panels = [
   {
     title: "With TeamOwl",
     theme: "brand",
-    good: true,
-    items: [
-      "Classes full across every pool",
-      "Lesson fees paid on time, without chasing",
-      "Cover sorted before the session starts",
-      "Safety paperwork ready when anyone asks",
-      "Evenings and weekends back",
-    ],
+    isGood: true,
+    items: good,
   },
   {
     title: "Without it",
     theme: "smoke",
-    good: false,
-    items: [
-      "Empty spaces while the waiting list grows",
-      "Late payments and awkward chasing",
-      "Last-minute cancellations when a teacher is off",
-      "Scrambling for paperwork when a pool asks",
-      "Admin eating into your evenings",
-    ],
+    isGood: false,
+    items: bad,
   },
 ];
 ---
@@ -46,7 +66,7 @@ const panels = [
     <div class="compare_photo theme-dark">
       <Img
         src={photo}
-        alt="Children in swimming caps and goggles lined up along the side of the pool."
+        alt={alt}
         variant="constrained"
         sizes="(min-width: 64rem) 65rem, 170vw"
         fill={true}
@@ -54,16 +74,16 @@ const panels = [
       <div class="compare_overlay"></div>
       <div class="compare_heading">
         <Heading class="heading-accent">
-          Imagine a term
+          {title}
           <br />
-          <strong>without the admin headaches.</strong>
+          <strong>{titleEnd}</strong>
         </Heading>
       </div>
     </div>
     {panels.map((panel) => (
       <div class:list={["compare_panel", `theme-${panel.theme}`]}>
         <div class="compare_title">
-          <Icon src={mark} variant="large" render={panel.good} />
+          <Icon src={mark} variant="large" render={panel.isGood} />
           <Heading tag="h3" variant="h6">
             {panel.title}
           </Heading>
@@ -72,13 +92,13 @@ const panels = [
           {panel.items.map((item) => (
             <li class="compare_item">
               <svg
-                class:list={["compare_icon", panel.good ? "good" : "bad"]}
+                class:list={["compare_icon", panel.isGood ? "good" : "bad"]}
                 viewBox="0 0 26 26"
                 aria-hidden="true"
               >
                 <circle cx="13" cy="13" r="13" fill="currentColor" />
                 <path
-                  d={panel.good ? "M8.5 13.5l3 3 6-7" : "M9 9l8 8M17 9l-8 8"}
+                  d={panel.isGood ? "M8.5 13.5l3 3 6-7" : "M9 9l8 8M17 9l-8 8"}
                 />
               </svg>
               {item}

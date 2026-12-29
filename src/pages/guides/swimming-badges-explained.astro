@@ -1,0 +1,141 @@
+---
+import GuidePage from "@/layouts/GuidePage.astro";
+import DataTable from "@/components/item/DataTable.astro";
+import InlineCta from "@/components/item/InlineCta.astro";
+import photo from "@/assets/images/teacher-guiding-swimmer-with-float.jpg";
+import { SHARE_URL } from "@/data/share.ts";
+---
+
+<GuidePage
+  href="/guides/swimming-badges-explained/"
+  title="Swimming badges,"
+  titleEnd="made simple."
+  photo={photo}
+  alt="A swimming teacher leaning from the poolside to help a child swim with a yellow float."
+  summary={[
+    "Many lessons in England follow Swim England's stages 1 to 7. Others use the STA's scheme or their own.",
+    "A child earns a badge when they can do everything in the stage, again and again.",
+    "There's no set time for a stage. It's different for every swimmer.",
+  ]}
+  cta={{
+    title: "Know a swim school that could use a hand?",
+    titleEnd: "Send them our way.",
+    buttonLabel: "Share with your swim school",
+    buttonHref: SHARE_URL,
+    demo: false,
+  }}
+  sources={[
+    {
+      label: "Swim England: Learn to Swim awards 1 to 7",
+      href: "https://www.swimming.org/learntoswim/swim-england-learn-to-swim-awards-1-7/",
+    },
+    {
+      label: "Swim England: Learn to Swim framework",
+      href: "https://www.swimming.org/learntoswim/swim-england-learn-to-swim-framework/",
+    },
+    {
+      label: "STA: International Learn to Swim Programme awards",
+      href: "https://www.sta.co.uk/international-learn-to-swim-programme/awards/",
+    },
+  ]}
+>
+  <h2 id="stages" class="text-style-h4">
+    Swim England stages 1 to 7
+  </h2>
+  <p>
+    These are for children from about four years old. Here's the main idea of
+    each one, in our words. Each stage has more skills than we've listed.
+  </p>
+  <DataTable
+    caption="What children work towards in each stage"
+    head={["Stage", "The main things to learn"]}
+    rows={[
+      ["Stage 1", "Get in safely, move 5 metres and float"],
+      [
+        "Stage 2",
+        "Jump in, and travel 5 metres on their front and back with no floats",
+      ],
+      [
+        "Stage 3",
+        "Go under the water, push and glide, and travel 10 metres on their front and back",
+      ],
+      ["Stage 4", "Kick well for each stroke, and swim 10 metres"],
+      [
+        "Stage 5",
+        "Tread water for 30 seconds, and swim 10 metres of all four strokes",
+      ],
+      [
+        "Stage 6",
+        "Swim 25 metres, swim in clothes, and learn turns and surface dives",
+      ],
+      [
+        "Stage 7",
+        "Swim 25 metres of all four strokes, and 100 metres using at least three",
+      ],
+    ]}
+  />
+
+  <h2 id="younger" class="text-style-h4">
+    Before stage 1
+  </h2>
+  <p>
+    Younger children can earn Discovery Duckling and Duckling awards. Each has
+    four levels. They're about feeling happy in the water, often with a parent
+    in the pool too.
+  </p>
+
+  <h2 id="after" class="text-style-h4">
+    After stage 7
+  </h2>
+  <p>
+    Stages 8 to 10 let swimmers choose what they enjoy, such as swimming,
+    diving, artistic swimming or water polo. Many children also collect distance
+    and water safety awards along the way.
+  </p>
+
+  <h2 id="sta" class="text-style-h4">
+    What about STA badges?
+  </h2>
+  <p>
+    The STA has its own scheme, so your child's badges may have different names.
+    You might see STARFISH for babies, STAnley for children from about two, then
+    Octopus, Goldfish, Angelfish and Shark.
+  </p>
+  <p>
+    The two schemes don't match up level for level. If you move swim schools,
+    ask the new teacher to watch your child swim, and don't worry if the number
+    on the badge changes.
+  </p>
+
+  <h2 id="time" class="text-style-h4">
+    How long does each stage take?
+  </h2>
+  <p>
+    There's no set time. Swim England says it "will vary with every swimmer
+    depending on their skills and experience". Some stages ask for much more
+    than others, so a long wait for a badge is normal.
+  </p>
+  <p>It helps to:</p>
+  <ul>
+    <li>come every week if you can</li>
+    <li>go for a splash together between lessons</li>
+    <li>ask the teacher which one skill to practise next</li>
+    <li>praise the effort, not only the badge</li>
+  </ul>
+
+  <h2 id="ask" class="text-style-h4">
+    Good questions for the teacher
+  </h2>
+  <ul>
+    <li>Which award scheme do you use?</li>
+    <li>What can my child do now that they couldn't last month?</li>
+    <li>What's the next thing to work on?</li>
+    <li>How will you let me know when they're ready to move up?</li>
+  </ul>
+
+  <InlineCta
+    title="Want to see progress on your phone?"
+    text="Tell your swim school about TeamOwl. It lets parents follow every skill."
+    button={{ label: "Share", href: SHARE_URL }}
+  />
+</GuidePage>

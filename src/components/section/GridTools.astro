@@ -1,0 +1,169 @@
+---
+import type { ComponentProps } from "astro/types";
+import ToolMockup from "@/components/item/ToolMockup.astro";
+import type { ToolMockupName } from "@/components/item/ToolMockup.astro";
+import Heading from "@/components/typography/Heading.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+import Section from "@/components/wrapper/Section.astro";
+import { pageHref } from "@/utils/links.ts";
+
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  /** Section colors. */
+  theme?: ComponentProps<typeof Section>["theme"];
+  /** Tools, in the order they show. */
+  tools: {
+    title: string;
+    titleAccent: string;
+    text: string;
+    href: string;
+    mockup: ToolMockupName;
+  }[];
+}
+
+const { render = true, theme = "light", tools } = Astro.props;
+
+const THEMES = ["dark", "brand", "smoke", "accent"];
+---
+
+<Section render={render && tools.length > 0} theme={theme} id="all-tools">
+  <h2 class="sr-only">All the tools</h2>
+  <ul class="toolkit_wrap">
+    {tools.map((tool, index) => (
+      <li
+        class:list={[
+          "toolkit_card",
+          `theme-${THEMES[(index + Math.floor(index / 4) * 2) % THEMES.length]}`,
+        ]}
+      >
+        <div class="toolkit_words">
+          <Heading tag="h3" variant="h4" class="toolkit_title heading-accent">
+            <a class="toolkit_link" href={pageHref(tool.href)}>
+              {tool.title} <br />
+              <strong>{tool.titleAccent}</strong>
+            </a>
+          </Heading>
+          <Paragraph>{tool.text}</Paragraph>
+          <span class="toolkit_more" aria-hidden="true">
+            See how it works
+            <svg viewBox="0 0 20 12">
+              <path
+                d="M1 6h17M13 1l5 5-5 5"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              />
+            </svg>
+          </span>
+        </div>
+        <div class="toolkit_picture">
+          <ToolMockup name={tool.mockup} />
+        </div>
+      </li>
+    ))}
+  </ul>
+</Section>
+
+<style is:global>
+  @layer components {
+    .toolkit_wrap {
+      display: grid;
+      gap: var(--space-5);
+      width: 100%;
+      @media (width >= 64rem) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .toolkit_card {
+      position: relative;
+      display: flex;
+      gap: var(--space-5);
+      height: 24rem;
+      padding: var(--space-6);
+      padding-bottom: 0;
+      border-radius: var(--radius-large);
+      overflow: clip;
+      @media (width < 48rem) {
+        flex-direction: column;
+        height: auto;
+        padding: var(--space-5);
+        padding-bottom: 0;
+      }
+    }
+
+    .toolkit_words {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-4);
+      min-width: 0;
+      padding-bottom: var(--space-6);
+      & > * {
+        margin-block: 0;
+      }
+      @media (width < 48rem) {
+        padding-bottom: var(--space-2);
+      }
+    }
+
+    .toolkit_title {
+      @media (width >= 64rem) {
+        font-size: clamp(1.5rem, 2.3vw, 2.125rem);
+      }
+    }
+
+    /* The whole card opens the page. */
+    .toolkit_link {
+      color: inherit;
+      text-decoration: none;
+      &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+      }
+    }
+
+    .toolkit_more {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      margin-top: auto;
+      font-family: var(--heading-family);
+      font-size: var(--text-small);
+      font-weight: var(--heading-bold);
+      letter-spacing: var(--letter-spacing-button);
+      text-transform: uppercase;
+      & svg {
+        width: 1rem;
+        transition: translate var(--hover-duration) var(--hover-ease);
+      }
+      @media (hover: hover) {
+        .toolkit_card:hover & svg {
+          translate: 0.25rem 0;
+        }
+      }
+    }
+
+    /* The app runs off the bottom of the card. */
+    .toolkit_picture {
+      flex: 0 0 42%;
+      align-self: start;
+      transition: translate var(--stack-duration, 0.6s) var(--stack-ease);
+      @media (width < 48rem) {
+        flex-basis: auto;
+        align-self: center;
+        width: 78%;
+        height: 15rem;
+      }
+      @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+        .toolkit_card:hover & {
+          translate: 0 -1rem;
+        }
+      }
+    }
+  }
+</style>

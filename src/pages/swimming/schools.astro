@@ -1,0 +1,177 @@
+---
+import Layout from "@/layouts/BaseLayout.astro";
+import CompareSuccess from "@/components/section/CompareSuccess.astro";
+import CtaBillboard from "@/components/section/CtaBillboard.astro";
+import HeroPage from "@/components/section/HeroPage.astro";
+import LeadChecklist from "@/components/section/LeadChecklist.astro";
+import ListProblem from "@/components/section/ListProblem.astro";
+import RowFeatures from "@/components/section/RowFeatures.astro";
+import SplitGuide from "@/components/section/SplitGuide.astro";
+import StackFaq from "@/components/section/StackFaq.astro";
+import StepsPlan from "@/components/section/StepsPlan.astro";
+import photo from "@/assets/images/teacher-and-class-hands-in.jpg";
+import problemPhoto from "@/assets/images/problem-teacher-focused.jpg";
+import { SIGN_UP_URL } from "@/consts.ts";
+import { breadcrumbs, faqPage, software } from "@/data/schema.ts";
+import { whenReady } from "@/data/shared-faqs.ts";
+
+const crumbs = [
+  { label: "Swimming", href: "/swimming/" },
+  { label: "Swim schools" },
+];
+
+const faqs = [
+  {
+    question: "Does it work with Swim England and STA awards?",
+    answer:
+      "Yes. The Swim England stages are ready to pick, and you can add the STA awards or your own levels.",
+    link: {
+      label: "Badges and certificates",
+      href: "/swimming/badges-and-certificates/",
+    },
+  },
+  {
+    question: "We teach at several venues. Is that a problem?",
+    answer: "No. Each pool keeps its own classes, rules and paperwork.",
+  },
+  {
+    question: "Can teachers use it on the poolside?",
+    answer: "Yes. Teachers take registers and mark awards on their phone.",
+  },
+  {
+    question: "Can we cancel any time?",
+    answer:
+      "Yes. Pay monthly and cancel any time, or save with an annual plan.",
+    link: { label: "See pricing", href: "/pricing/" },
+  },
+  whenReady,
+];
+---
+
+<Layout
+  title="Swim school management software"
+  description="Fill classes, collect lesson fees by Direct Debit, sort teacher cover and keep safety paperwork in order, at every pool your swim school teaches in."
+  navOverlap={true}
+  schema={[software, breadcrumbs(crumbs), faqPage(faqs, "/swimming/schools/")]}
+>
+  <HeroPage
+    crumbs={crumbs}
+    title="Swim school software that fills classes,"
+    titleEnd="collects fees and keeps you safe."
+    text="Take bookings, collect Direct Debit, organise teachers and keep safety paperwork in order. All in one simple app, at every pool you teach in."
+    button={{ label: "Try for free", href: SIGN_UP_URL }}
+    second={{ label: "Book a call", href: "/contact/" }}
+    note="Free to try. Simple to set up."
+    photo={photo}
+    alt="A swimming teacher and five children stacking their hands together by the pool."
+  />
+  <ListProblem
+    title="Sound familiar?"
+    titleEnd="Lots of pools, lots of moving parts."
+    problems={[
+      {
+        title: "Full at one pool, gaps at another",
+        text: "Waiting lists in one spreadsheet, spaces in another, and no easy way to match them.",
+      },
+      {
+        title: "A teacher calls in sick at 7am",
+        text: "You ring round for cover while parents wait to hear if the class is on.",
+      },
+      {
+        title: "The pool asks for your paperwork",
+        text: "Risk assessments, DBS checks and incident records spread across folders and inboxes.",
+      },
+    ]}
+    photo={problemPhoto}
+    alt="A swimming teacher helping a child stretch one arm up beside an indoor pool."
+    position="58% 50%"
+    message={{
+      app: "Messages",
+      text: "Is the 9am class still on? We're about to leave.",
+    }}
+  />
+  <SplitGuide />
+  <RowFeatures
+    theme="light"
+    rows={[
+      {
+        title: "Keep every class full,",
+        titleEnd: "at every pool.",
+        text: "Parents book online and join the waiting list. Spaces get offered across all your pools.",
+        points: [
+          "Termly or monthly enrolment",
+          "Group, 1 to 1, and parent and baby",
+          "Booking link for your own website",
+        ],
+        link: { label: "Class booking", href: "/tools/class-booking/" },
+        mockup: "bookings",
+        sticker: "Space filled.",
+      },
+      {
+        title: "Get paid on time,",
+        titleEnd: "without chasing.",
+        text: "Parents pay by Direct Debit or card. You choose Stripe or GoCardless, and the money goes straight to you.",
+        points: [
+          "Automatic reminders for missed payments",
+          "Sibling discounts",
+          "See who has paid at a glance",
+        ],
+        link: { label: "Direct Debit", href: "/tools/direct-debit/" },
+        mockup: "payments",
+        sticker: "Fees sorted.",
+      },
+      {
+        title: "Cover sorted,",
+        titleEnd: "qualifications in date.",
+        text: "Plan the week, find cover fast and keep every teacher's certificates and DBS up to date.",
+        points: [
+          "Teacher rota and cover requests",
+          "Reminders before anything expires",
+          "Teachers see their classes on their phone",
+        ],
+        link: { label: "Rota and cover", href: "/tools/teacher-rota/" },
+        mockup: "cover",
+        sticker: "Class covered.",
+      },
+      {
+        title: "Safety paperwork,",
+        titleEnd: "ready when anyone asks.",
+        text: "Risk assessments, pool plans, emergency plans and your accident book in one place, for hired pools or your own.",
+        points: [
+          "Templates written for swim schools",
+          "One-click evidence pack",
+          "Accident book for the poolside",
+        ],
+        link: {
+          label: "Safety templates",
+          href: "/tools/health-and-safety-templates/",
+        },
+        mockup: "safety",
+        sticker: "Found it.",
+      },
+    ]}
+  />
+  <StepsPlan title="Three steps" titleEnd="to a calmer term." />
+  <CompareSuccess
+    title="What your next term"
+    titleEnd="could look like."
+    good={[
+      "Waiting lists that fill your spaces for you",
+      "Fees in on time, every month",
+      "Cover found in minutes",
+      "Paperwork ready for any pool",
+    ]}
+    bad={[
+      "Empty spaces and a growing waiting list",
+      "Awkward chasing for late fees",
+      "Cancelled classes when someone is off",
+      "Scrambling when a pool asks for paperwork",
+    ]}
+  />
+  <LeadChecklist />
+  <StackFaq faqs={faqs} />
+  <CtaBillboard
+    title="Get your swim school organised, at every pool."
+    titleEnd="It's simple to get started."
+  />
+</Layout>

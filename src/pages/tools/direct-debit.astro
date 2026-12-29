@@ -1,0 +1,161 @@
+---
+import ToolPage from "@/layouts/ToolPage.astro";
+import { everyPlan, whenReady } from "@/data/shared-faqs.ts";
+import photo from "@/assets/images/teacher-and-swimmers-at-pool-edge.jpg";
+import problemPhoto from "@/assets/images/problem-teacher-and-class.jpg";
+---
+
+<ToolPage
+  title="Direct Debit for swim schools"
+  description="Collect swimming lesson fees by Direct Debit or card. Parents pay you directly through Stripe or GoCardless, and you can see who has paid at a glance."
+  crumbs={[
+    {
+      label: "Tools",
+      href: "/tools/",
+    },
+    {
+      label: "Direct Debit",
+    },
+  ]}
+  hero={{
+    title: "Lesson fees by Direct Debit,",
+    titleEnd: "without the chasing.",
+    text: "Parents set it up once, and fees come in each month. You see who has paid and who hasn't, without opening your bank app.",
+    mockup: "payments",
+    sticker: "Fees sorted.",
+    photo: photo,
+    alt: "A swimming teacher with a stopwatch talking to three children at the side of the pool.",
+  }}
+  problem={{
+    title: "Chasing money",
+    titleEnd: "is nobody's favourite job.",
+    problems: [
+      {
+        title: "Bank transfers with no name",
+        text: "You match payments to swimmers by hand, and hope the reference makes sense.",
+      },
+      {
+        title: "Awkward conversations",
+        text: "Reminding a parent about late fees at the poolside, with their child stood there.",
+      },
+      {
+        title: "Fees that keep changing",
+        text: "Siblings, half terms and missed weeks, all worked out on a calculator.",
+      },
+    ],
+    message: {
+      app: "Bank",
+      text: "You received £32.00. Reference: SWIMMING",
+    },
+    photo: problemPhoto,
+    alt: "A swimming teacher and a group of children clapping at the poolside.",
+    position: "75% 50%",
+  }}
+  guide="We've paid the fees and we've collected them. Behind TeamOwl you'll find:"
+  included={{
+    title: "What's included.",
+    titleEnd: "Paid on time, every month.",
+    items: [
+      {
+        title: "Direct Debit and card",
+        text: "Parents choose how to pay. Fees come in on the day you set.",
+      },
+      {
+        title: "Your own payment account",
+        text: "Connect Stripe or GoCardless. The money goes straight to you.",
+      },
+      {
+        title: "Missed payment reminders",
+        text: "A friendly reminder goes out when a payment fails.",
+      },
+      {
+        title: "Sibling discounts",
+        text: "Set the rule once and it applies itself.",
+      },
+      {
+        title: "Who has paid",
+        text: "A clear list by class, pool or family.",
+      },
+      {
+        title: "Refunds and credits",
+        text: "Give a credit for a missed lesson without a spreadsheet.",
+      },
+    ],
+  }}
+  plan={{
+    title: "Getting paid",
+    titleEnd: "in three steps.",
+    steps: [
+      {
+        title: "Connect your account",
+        text: "Use the Stripe or GoCardless account you have, or open one.",
+        note: "Payments",
+        done: ["Account connected"],
+      },
+      {
+        title: "Invite your parents",
+        text: "They set up their Direct Debit online in a few minutes.",
+        note: "New Direct Debit",
+        done: ["Parent signed up", "First date set"],
+      },
+      {
+        title: "See it come in",
+        text: "Fees collect themselves, and you get a list of anyone who needs a nudge.",
+        note: "January fees",
+        done: ["62 paid", "2 to check"],
+      },
+    ],
+  }}
+  success={{
+    title: "Know what's coming in,",
+    titleEnd: "before the month starts.",
+    good: [
+      "Fees collected on the same day each month",
+      "Reminders sent for you",
+      "Money straight to your own account",
+    ],
+    bad: [
+      "Matching bank transfers by hand",
+      "Awkward chats about late fees",
+      "Guessing what you'll earn next month",
+    ],
+  }}
+  related={[
+    {
+      label: "Tool",
+      title: "Class booking and waiting lists",
+      text: "Fill every space across all your pools.",
+      href: "/tools/class-booking/",
+    },
+    {
+      label: "Tool",
+      title: "Teacher rota and cover",
+      text: "Find cover fast when someone is off.",
+      href: "/tools/teacher-rota/",
+    },
+    {
+      label: "Guide",
+      title: "Swim England swim school membership",
+      text: "The documents you need before you apply.",
+      href: "/guides/swim-england-swim-school-membership/",
+    },
+  ]}
+  faqs={[
+    {
+      question: "Does TeamOwl hold our money?",
+      answer:
+        "No. Lesson fees go straight from parents to your own Stripe or GoCardless account.",
+    },
+    {
+      question: "What does it cost to take a payment?",
+      answer:
+        "Stripe and GoCardless charge their own standard fees for each payment. We link to both on our pricing page.",
+    },
+    everyPlan,
+    whenReady,
+  ]}
+  cta={{
+    title: "Get lesson fees in on time.",
+    titleEnd: "No more chasing at the poolside.",
+  }}
+/>

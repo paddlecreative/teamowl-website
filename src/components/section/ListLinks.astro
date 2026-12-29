@@ -1,0 +1,154 @@
+---
+import type { ComponentProps } from "astro/types";
+import Heading from "@/components/typography/Heading.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+import Section from "@/components/wrapper/Section.astro";
+import { pageHref } from "@/utils/links.ts";
+
+export interface PageLink {
+  title: string;
+  text: string;
+  href: string;
+  /** Small word above the title, such as "Guide". */
+  label?: string;
+}
+
+type Props = Pick<ComponentProps<typeof Section>, "render" | "theme" | "id"> & {
+  /** First line of the heading. */
+  title: string;
+  /** Second line of the heading. */
+  titleEnd: string;
+  /** Line under the heading. */
+  text?: string;
+  /** Pages to link to, in the order they show. */
+  links: PageLink[];
+};
+
+const {
+  render = true,
+  title,
+  titleEnd,
+  text,
+  links,
+  theme = "smoke",
+  id,
+} = Astro.props;
+---
+
+<Section render={render && links.length > 0} theme={theme} id={id}>
+  <div class="links_wrap">
+    <div class="links_intro">
+      <Heading class="heading-accent">
+        <strong>{title}</strong>
+        <br />
+        {titleEnd}
+      </Heading>
+      <Paragraph render={Boolean(text)} variant="large" maxWidth={40}>
+        {text}
+      </Paragraph>
+    </div>
+    <ul class="links_list">
+      {links.map((link) => (
+        <li>
+          <a class="links_link" href={pageHref(link.href)}>
+            <span class="links_words">
+              {link.label && <span class="links_label">{link.label}</span>}
+              <Heading tag="h3" variant="h5">
+                {link.title}
+              </Heading>
+              <Paragraph>{link.text}</Paragraph>
+            </span>
+            <span class="links_arrow theme-accent">
+              <svg viewBox="0 0 20 12" aria-hidden="true">
+                <path
+                  d="M1 6h17M13 1l5 5-5 5"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                />
+              </svg>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Section>
+
+<style is:global>
+  @layer components {
+    .links_wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-6);
+      width: 100%;
+      @media (width >= 64rem) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: var(--space-8);
+      }
+    }
+
+    .links_intro {
+      display: grid;
+      align-content: start;
+      gap: var(--space-5);
+      & > * {
+        margin-block: 0;
+      }
+      @media (width >= 64rem) {
+        position: sticky;
+        top: 7rem;
+        align-self: start;
+      }
+    }
+
+    .links_link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-5);
+      padding-block: var(--space-5);
+      border-top: var(--border-width) solid var(--border);
+      color: inherit;
+      text-decoration: none;
+      li:last-child > & {
+        border-bottom: var(--border-width) solid var(--border);
+      }
+      @media (hover: hover) {
+        &:hover {
+          color: var(--heading-accent);
+        }
+        &:hover .links_arrow {
+          translate: 0.375rem 0;
+        }
+      }
+    }
+
+    .links_words {
+      display: grid;
+      gap: var(--space-3);
+      & > * {
+        margin-block: 0;
+      }
+    }
+
+    .links_label {
+      color: var(--heading-accent);
+      font-size: var(--text-small);
+      font-weight: var(--primary-bold);
+    }
+
+    .links_arrow {
+      flex: none;
+      display: grid;
+      place-items: center;
+      width: 3rem;
+      height: 3rem;
+      border-radius: var(--radius-round);
+      transition: translate var(--hover-duration) var(--hover-ease);
+      & svg {
+        width: 1.25rem;
+      }
+    }
+  }
+</style>

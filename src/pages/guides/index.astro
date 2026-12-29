@@ -1,0 +1,41 @@
+---
+import Layout from "@/layouts/BaseLayout.astro";
+import CtaBillboard from "@/components/section/CtaBillboard.astro";
+import HeroPage from "@/components/section/HeroPage.astro";
+import LeadChecklist from "@/components/section/LeadChecklist.astro";
+import ListLinks from "@/components/section/ListLinks.astro";
+import photo from "@/assets/images/class-listening-on-steps.jpg";
+import { guides } from "@/data/guides.ts";
+import { breadcrumbs } from "@/data/schema.ts";
+---
+
+<Layout
+  title="Swimming guides"
+  description="Free, plain-English guides for swim schools and parents: lesson ratios, pool hire and HSG179, NOP and EAP, Swim England membership and badges."
+  navOverlap={true}
+  schemaType="CollectionPage"
+  schema={[breadcrumbs([{ label: "Guides" }])]}
+>
+  <HeroPage
+    title="Straight answers"
+    titleEnd="for swim schools and parents."
+    text="Short, free guides that name their sources, so you can check anything for yourself."
+    button={{ label: "See the guides", href: "#guides" }}
+    second={{ label: "Safety checklist", href: "#safety-checklist" }}
+    photo={photo}
+    alt="Children sitting on tiled steps, hands to their ears, listening to their teacher."
+  />
+  <ListLinks
+    id="guides"
+    theme="light"
+    title="Pick a guide."
+    titleEnd="Read it in minutes."
+    text="Something missing? Tell us what you'd like us to cover next."
+    links={guides}
+  />
+  <LeadChecklist />
+  <CtaBillboard
+    title="Know the rules. Keep the records."
+    titleEnd="All in one place."
+  />
+</Layout>

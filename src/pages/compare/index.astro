@@ -1,0 +1,89 @@
+---
+import Layout from "@/layouts/BaseLayout.astro";
+import CompareSuccess from "@/components/section/CompareSuccess.astro";
+import CtaBillboard from "@/components/section/CtaBillboard.astro";
+import HeroPage from "@/components/section/HeroPage.astro";
+import ListIncluded from "@/components/section/ListIncluded.astro";
+import ListLinks from "@/components/section/ListLinks.astro";
+import photo from "@/assets/images/problem-teacher-and-class.jpg";
+import { SIGN_UP_URL } from "@/consts.ts";
+import { breadcrumbs } from "@/data/schema.ts";
+---
+
+<Layout
+  title="Compare TeamOwl"
+  description="Choosing software for your swim school? See how TeamOwl compares with spreadsheets and paper registers, and what to ask before you pick anything."
+  navOverlap={true}
+  schemaType="CollectionPage"
+  schema={[breadcrumbs([{ label: "Compare" }])]}
+>
+  <HeroPage
+    title="Choosing a system"
+    titleEnd="for your swim school?"
+    text="Here's how TeamOwl compares with what you use now, and the questions worth asking whichever way you go."
+    button={{ label: "Try for free", href: SIGN_UP_URL }}
+    second={{ label: "Talk to us", href: "/contact/" }}
+    photo={photo}
+    alt="A swimming teacher and a group of children clapping at the poolside."
+  />
+  <ListLinks
+    title="Compare us"
+    titleEnd="with what you have."
+    theme="light"
+    links={[
+      {
+        title: "Spreadsheets and paper registers",
+        text: "Where they work well, where they start to creak, and what changes when you move.",
+        href: "/compare/spreadsheets/",
+      },
+      {
+        title: "How it works",
+        text: "Getting started, step by step.",
+        href: "/how-it-works/",
+      },
+      {
+        title: "Pricing",
+        text: "One price by number of swimmers, with every tool included.",
+        href: "/pricing/",
+      },
+    ]}
+  />
+  <ListIncluded
+    theme="brand"
+    id="questions"
+    title="Ask these first,"
+    titleEnd="whoever you choose."
+    text="Six questions that show you whether a system will suit your swim school."
+    items={[
+      {
+        title: "Who holds our money?",
+        text: "Fees should reach your own account without a stop on the way.",
+      },
+      {
+        title: "Does it work at hired pools?",
+        text: "Each pool has its own rules, times and paperwork.",
+      },
+      {
+        title: "Can teachers use it with no signal?",
+        text: "Plenty of pools don't have any.",
+      },
+      {
+        title: "How do we add our swimmers?",
+        text: "Ask if you can upload a spreadsheet, or have to type them in.",
+      },
+      {
+        title: "Can we take our data with us?",
+        text: "You should be able to export your swimmers at any time.",
+      },
+      {
+        title: "What costs extra?",
+        text: "Check for setup fees, add-ons and a charge per teacher.",
+      },
+    ]}
+  />
+  <CompareSuccess />
+  <CtaBillboard
+    title="See if TeamOwl suits your swim school."
+    titleEnd="Try it with your own classes."
+  />
+</Layout>

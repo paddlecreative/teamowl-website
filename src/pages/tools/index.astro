@@ -1,0 +1,101 @@
+---
+import Layout from "@/layouts/BaseLayout.astro";
+import CtaBillboard from "@/components/section/CtaBillboard.astro";
+import GridTools from "@/components/section/GridTools.astro";
+import HeroPage from "@/components/section/HeroPage.astro";
+import ListIncluded from "@/components/section/ListIncluded.astro";
+import StackFaq from "@/components/section/StackFaq.astro";
+import photo from "@/assets/images/teacher-and-swimmers-at-pool-edge.jpg";
+import { SIGN_UP_URL } from "@/consts.ts";
+import { tools } from "@/data/home.ts";
+import { breadcrumbs, faqPage, software } from "@/data/schema.ts";
+import { everyPlan, whenReady } from "@/data/shared-faqs.ts";
+
+const all = [
+  ...tools.slice(0, 5),
+  {
+    title: "Health and safety",
+    titleAccent: "templates.",
+    text: "Risk assessments and policies written for swim schools, ready to adapt.",
+    href: "/tools/health-and-safety-templates/",
+    mockup: "templates" as const,
+  },
+  {
+    title: "Pool safety",
+    titleAccent: "files.",
+    text: "How each pool runs, and what to do in an emergency, read and signed by your team.",
+    href: "/swimming/pool-safety-files/",
+    mockup: "safety" as const,
+  },
+  {
+    title: "Accident book",
+    titleAccent: "and incident log.",
+    text: "Record what happened on the poolside and let the parent know.",
+    href: "/tools/accident-book/",
+    mockup: "accident" as const,
+  },
+];
+
+const faqs = [
+  {
+    question: "Do we have to use every tool?",
+    answer:
+      "No. Start with the one that saves you the most time, and turn on the rest when you're ready.",
+  },
+  everyPlan,
+  whenReady,
+];
+---
+
+<Layout
+  title="Tools for swim schools"
+  description="Class booking, Direct Debit, teacher cover, badges, DBS checks and safety paperwork. See every tool TeamOwl gives your swim school."
+  navOverlap={true}
+  schemaType="CollectionPage"
+  schema={[
+    software,
+    breadcrumbs([{ label: "Tools" }]),
+    faqPage(faqs, "/tools/"),
+  ]}
+>
+  <HeroPage
+    title="Every tool your swim school needs,"
+    titleEnd="in one app."
+    text="Swap the spreadsheets, group chats and paper folders for one place that does the lot."
+    button={{ label: "Try for free", href: SIGN_UP_URL }}
+    second={{ label: "See all tools", href: "#all-tools" }}
+    photo={photo}
+    alt="A swimming teacher with a stopwatch talking to three children at the side of the pool."
+  />
+  <GridTools tools={all} />
+  <ListIncluded
+    title="One app."
+    titleEnd="Everything joined up."
+    text="Because it all lives in one place, you only do each job once."
+    button={{ label: "Try for free", href: SIGN_UP_URL }}
+    id="joined-up"
+    items={[
+      {
+        title: "A space opens",
+        text: "Offer it to the waiting list, and the register and fees follow.",
+      },
+      {
+        title: "A teacher is off",
+        text: "Cover requests go to people with the right award, in date.",
+      },
+      {
+        title: "A swimmer moves up",
+        text: "The certificate goes home and the next class is offered.",
+      },
+      {
+        title: "A pool asks for proof",
+        text: "Certificates, plans and records are already together.",
+      },
+    ]}
+  />
+  <StackFaq faqs={faqs} />
+  <CtaBillboard
+    title="Run your whole swim school from one app."
+    titleEnd="Start with the job you like least."
+  />
+</Layout>
