@@ -34,7 +34,7 @@ export const guides: Guide[] = [
   },
   {
     title: "NOP and EAP explained",
-    text: "What goes in your pool safety files, who writes them and how to keep them in use.",
+    text: "What goes in the normal operating plan and emergency action plan, who writes them and how to keep them in use.",
     description:
       "NOP and EAP in plain English: what a normal operating plan and an emergency action plan are, what goes in each, and what to do at a pool you hire.",
     href: "/guides/nop-and-eap/",

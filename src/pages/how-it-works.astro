@@ -13,9 +13,9 @@ import { whenReady } from "@/data/shared-faqs.ts";
 
 const faqs = [
   {
-    question: "What do you need from us to move across?",
+    question: "What do we need to get started?",
     answer:
-      "Your spreadsheet, or an export from the system you use now. Names, classes and contact details are enough to start.",
+      "Your pools, your class times and a list of swimmers. Put the list in the TeamOwl spreadsheet template and upload it in one go.",
   },
   {
     question: "Do we have to switch everything at once?",
@@ -38,7 +38,7 @@ const faqs = [
 
 <Layout
   title="How it works"
-  description="How TeamOwl works: send us your spreadsheet, we set up your pools, classes and swimmers with you, then you run lessons, fees and paperwork from one app."
+  description="How TeamOwl works: add your pools and classes, upload your swimmers from a spreadsheet, then run lessons, fees and paperwork from one app."
   navOverlap={true}
   schema={[
     software,
@@ -47,9 +47,9 @@ const faqs = [
   ]}
 >
   <HeroPage
-    title="Send us your spreadsheet."
-    titleEnd="We'll take it from there."
-    text="You don't need to be good with computers, and you don't need to type it all in again. Here's how a swim school gets going with TeamOwl."
+    title="Simple to set up."
+    titleEnd="Simple to run."
+    text="You don't need to be good with computers, and you don't need to type swimmers in one by one. Here's how a swim school gets going with TeamOwl."
     button={{ label: "Try for free", href: SIGN_UP_URL }}
     second={{ label: "See the steps", href: "#getting-started" }}
     photo={photo}
@@ -101,6 +101,6 @@ const faqs = [
   <StackFaq faqs={faqs} />
   <CtaBillboard
     title="See your own classes in TeamOwl."
-    titleEnd="Send us your spreadsheet and we'll set it up."
+    titleEnd="It's simple to get started."
   />
 </Layout>

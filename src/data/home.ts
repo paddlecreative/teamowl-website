@@ -60,7 +60,7 @@ export const tools: Tool[] = [
   {
     title: "Safety",
     titleAccent: "paperwork.",
-    text: "Keep your NOP, EAP and risk assessments together, ready when a pool asks.",
+    text: "Keep your pool plans, emergency plans and risk assessments together, ready when a pool asks.",
     href: "/tools/health-and-safety-templates/",
     mockup: "safety",
     sticker: "Found it.",
@@ -89,7 +89,7 @@ export const faqs: Faq[] = [
   {
     question: "How long does it take to set up?",
     answer:
-      "Not long. Send us your spreadsheet and we'll move your swimmers across for you, so there is no typing it all in again.",
+      "Not long. Add your pools and classes, then upload your swimmers from a spreadsheet, so there is no typing them in one by one.",
   },
   {
     question: "Do parents need to download an app?",

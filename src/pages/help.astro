@@ -20,9 +20,9 @@ const schools = [
       "Email us from the early access page with your swim school's name, town and rough number of swimmers. We'll reply and talk you through what happens next.",
   },
   {
-    question: "What should we send you to move across?",
+    question: "How do we add our swimmers?",
     answer:
-      "A spreadsheet, or an export from the system you use now. We'll tell you what we need and how to send it safely. Please don't email swimmers' details before then.",
+      "Fill in the TeamOwl spreadsheet template and upload it. TeamOwl checks each row and shows you anything to fix before it saves. Please don't email swimmers' details to us.",
   },
   {
     question: "How do our teachers get in?",
@@ -57,7 +57,7 @@ const parents = [
 
 <Layout
   title="Help"
-  description="Help with TeamOwl for swim schools and parents. Find quick answers on getting access, moving across and signing in, or email a real person."
+  description="Help with TeamOwl for swim schools and parents. Find quick answers on getting access, adding swimmers and signing in, or email a real person."
   navOverlap={true}
   schema={[
     breadcrumbs([{ label: "Help" }]),
@@ -82,7 +82,7 @@ const parents = [
         Quick answers.
       </Heading>
       <Paragraph variant="large" maxWidth={36}>
-        Getting access, moving across and bringing your team with you.
+        Getting access, adding swimmers and bringing your team with you.
       </Paragraph>
       <Accordion slot="column2" openFirst={true}>
         {schools.map((item) => (
@@ -120,7 +120,7 @@ const parents = [
     links={[
       {
         title: "How it works",
-        text: "Moving across, step by step.",
+        text: "Getting started, step by step.",
         href: "/how-it-works/",
       },
       {
