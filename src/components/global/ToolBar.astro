@@ -62,7 +62,8 @@ const { name } = Astro.props;
 
     .toolbar_name {
       margin-block: 0;
-      overflow: hidden;
+      /* Shortens a long name, but never cuts the tails off letters. */
+      overflow: clip visible;
       font-family: var(--heading-family);
       font-size: var(--text-small);
       font-weight: var(--heading-bold);
