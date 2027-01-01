@@ -16,6 +16,15 @@
     "not_found_handling": "404-page",
   },
 
+  // Stops one visitor sending the contact form over and over.
+  "ratelimits": [
+    {
+      "name": "CONTACT_LIMIT",
+      "namespace_id": "4701",
+      "simple": { "limit": 5, "period": 60 },
+    },
+  ],
+
   // The live addresses. Cloudflare creates the DNS records and certificates for
   // these when main is published. Other branches never publish here.
   "routes": [

@@ -31,26 +31,19 @@ const body = [
 const callHref =
   BOOKING_URL ||
   `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-
-const successMessage = CONTACT_FORM_ENDPOINT
-  ? "Thanks. We'll reply within one working day."
-  : `Your email app should now be open with your message in it. Press send there and we'll reply within one working day. If nothing opened, write to ${CONTACT_EMAIL}.`;
 ---
 
 <Section render={render} theme="light">
-  <div
-    class="contact_wrap"
-    data-contact
-    data-email={CONTACT_FORM_ENDPOINT ? undefined : CONTACT_EMAIL}
-  >
+  <div class="contact_wrap" data-contact data-email={CONTACT_EMAIL}>
     <div class="contact_form">
       <Heading variant="h3" class="heading-accent">
         <strong>Send us</strong> a message.
       </Heading>
       <Form
         name="contact"
-        action={CONTACT_FORM_ENDPOINT || undefined}
-        successMessage={successMessage}
+        action={CONTACT_FORM_ENDPOINT}
+        successMessage="Thanks, your message is on its way to us. We'll reply within one working day."
+        errorMessage={`That didn't send. Please try again, or email ${CONTACT_EMAIL}.`}
       >
         <Input
           variant="text"
@@ -85,8 +78,22 @@ const successMessage = CONTACT_FORM_ENDPOINT
           ]}
         />
         <Textarea label="Message" name="message" required={true} minLines={4} />
+        {/* People never see this. Bots fill it in, which gives them away. */}
+        <div class="contact_trap" aria-hidden="true">
+          <label>
+            Leave this empty
+            <input
+              type="text"
+              name="website"
+              tabindex="-1"
+              autocomplete="off"
+            />
+          </label>
+        </div>
+        <input type="hidden" name="elapsed" value="" />
+        <div data-turnstile></div>
         <Button element="button" type="submit">
-          {CONTACT_FORM_ENDPOINT ? "Send message" : "Send by email"}
+          Send message
         </Button>
       </Form>
       <Paragraph variant="small">
@@ -119,34 +126,107 @@ const successMessage = CONTACT_FORM_ENDPOINT
 </Section>
 
 <script>
-  /** With no form provider, hand the message to the visitor's own email app. */
-  for (const root of document.querySelectorAll<HTMLElement>(
-    "[data-contact][data-email]",
-  )) {
+  interface Turnstile {
+    render(
+      element: HTMLElement,
+      options: { sitekey: string; theme?: string; action?: string },
+    ): string;
+    reset(id: string): void;
+  }
+
+  const TURNSTILE_SCRIPT =
+    "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+
+  function loadTurnstile() {
+    return new Promise<Turnstile>((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src = TURNSTILE_SCRIPT;
+      script.onload = () =>
+        resolve((window as unknown as { turnstile: Turnstile }).turnstile);
+      script.onerror = reject;
+      document.head.append(script);
+    });
+  }
+
+  for (const root of document.querySelectorAll<HTMLElement>("[data-contact]")) {
+    const wrap = root.querySelector<HTMLElement>(".form_wrap");
+    const form = root.querySelector<HTMLFormElement>(".form_fields");
+    const box = root.querySelector<HTMLElement>("[data-turnstile]");
+    if (!wrap || !form || !box) continue;
+
+    const endpoint = wrap.dataset.endpoint ?? "";
+    let started = 0;
+    let turnstile: Turnstile | undefined;
+    let widget = "";
+    /** Whether the form can send by itself. Assume so until we know better. */
+    let ready = true;
+
+    /** Runs once, when someone starts filling in the form. */
+    const start = async () => {
+      started = performance.now();
+      try {
+        const answer = await fetch(endpoint);
+        const state = (await answer.json()) as {
+          ready: boolean;
+          siteKey?: string;
+        };
+        ready = state.ready;
+        if (!ready || !state.siteKey) return;
+        turnstile = await loadTurnstile();
+        widget = turnstile.render(box, {
+          sitekey: state.siteKey,
+          theme: "light",
+          action: "contact",
+        });
+      } catch {
+        // The form still tries to send, and says so if it can't.
+      }
+    };
+    form.addEventListener("focusin", start, { once: true });
+
+    /** Hands the message to the visitor's own email app. */
+    const sendByEmail = () => {
+      const data = new FormData(form);
+      const read = (name: string) => String(data.get(name) ?? "").trim();
+      const school = read("school");
+      const swimmers = read("swimmers");
+      const body = [
+        read("message"),
+        "",
+        read("name"),
+        read("email"),
+        school && `Swim school or club: ${school}`,
+        swimmers && `Active swimmers: ${swimmers}`,
+      ].join("\r\n");
+      const subject = `Message from ${school || read("name")}`;
+      const note = wrap.querySelector(".form_note-sent");
+      if (note) {
+        note.textContent = `Your email app should now be open with your message in it. Press send there and we'll reply within one working day. If nothing opened, write to ${root.dataset.email}.`;
+      }
+      wrap.dataset.state = "sent";
+      window.location.href = `mailto:${root.dataset.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    };
+
     root.addEventListener(
       "submit",
       (event) => {
-        const form = event.target as HTMLFormElement;
         if (!form.checkValidity()) return;
-        const data = new FormData(form);
-        const read = (name: string) => String(data.get(name) ?? "").trim();
-        const school = read("school");
-        const swimmers = read("swimmers");
-        const body = [
-          read("message"),
-          "",
-          read("name"),
-          read("email"),
-          school && `Swim school or club: ${school}`,
-          swimmers && `Active swimmers: ${swimmers}`,
-        ]
-          .filter((line) => typeof line === "string")
-          .join("\r\n");
-        const subject = `Message from ${school || read("name")}`;
-        window.location.href = `mailto:${root.dataset.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        if (!ready) {
+          event.preventDefault();
+          event.stopPropagation();
+          sendByEmail();
+          return;
+        }
+        const elapsed = form.elements.namedItem("elapsed") as HTMLInputElement;
+        elapsed.value = String(Math.round(performance.now() - started));
       },
       { capture: true },
     );
+
+    // Each spam check works once, so a failed message needs a new one.
+    new MutationObserver(() => {
+      if (wrap.dataset.state === "failed" && turnstile) turnstile.reset(widget);
+    }).observe(wrap, { attributeFilter: ["data-state"] });
   }
 </script>
 
@@ -171,6 +251,11 @@ const successMessage = CONTACT_FORM_ENDPOINT
       & > * {
         margin-block: 0;
       }
+    }
+
+    .contact_trap {
+      position: absolute;
+      left: -999rem;
     }
 
     .contact_call {
