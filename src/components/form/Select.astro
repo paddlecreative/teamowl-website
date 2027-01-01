@@ -210,7 +210,7 @@ const text = label ?? wording.label;
       appearance: none;
       padding-inline-end: 3em;
       &:has(option[value=""]:checked) {
-        color: var(--text-2);
+        color: color-mix(in srgb, var(--text) 55%, transparent);
       }
     }
 

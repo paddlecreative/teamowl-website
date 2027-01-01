@@ -3,6 +3,7 @@ import ToolPage from "@/layouts/ToolPage.astro";
 import { everyPlan, whenReady } from "@/data/shared-faqs.ts";
 import photo from "@/assets/images/teacher-guiding-swimmer-with-float.jpg";
 import problemPhoto from "@/assets/images/problem-teacher-and-class.jpg";
+import successPhoto from "@/assets/images/teacher-and-class-cheering.jpg";
 ---
 
 <ToolPage
@@ -33,25 +34,41 @@ import problemPhoto from "@/assets/images/problem-teacher-and-class.jpg";
       {
         title: "Progress lives in one teacher's head",
         text: "When they're off, nobody knows what each child has done.",
+        fix: {
+          title: "Progress any teacher can pick up",
+          text: "Each skill is ticked off on a phone, so a cover teacher knows where to start.",
+        },
       },
       {
         title: "Badge week takes over",
         text: "Clipboards, ticks and a long evening of typing up certificates.",
+        fix: {
+          title: "Certificates made for you",
+          text: "Each one comes as a PDF with the swimmer's name and date.",
+        },
       },
       {
         title: "Parents keep asking",
         text: "How is she getting on? When will he move up? You'd love to have the answer ready.",
+        fix: {
+          title: "Parents can see for themselves",
+          text: "What their child can do now, and what comes next.",
+        },
       },
     ],
     message: {
       app: "Messages",
+      title: "Maya's dad",
       text: "Hi, any idea when Maya will be moving up to Stage 3?",
+    },
+    reply: {
+      title: "Maya is ready to move up",
+      text: "All 10 Stage 2 skills done. Certificate ready to send.",
     },
     photo: problemPhoto,
     alt: "A swimming teacher and a group of children clapping at the poolside.",
     position: "60% 50%",
   }}
-  guide="We've been the parents asking when the next badge is coming. Behind TeamOwl you'll find:"
   included={{
     title: "What's included.",
     titleEnd: "From first splash to final stage.",
@@ -107,6 +124,9 @@ import problemPhoto from "@/assets/images/problem-teacher-and-class.jpg";
     ],
   }}
   success={{
+    photo: successPhoto,
+    alt: "A swimming teacher and a class of children cheering by the pool.",
+    position: "50% 50%",
     title: "See every swimmer.",
     titleEnd: "Every badge on time.",
     good: [

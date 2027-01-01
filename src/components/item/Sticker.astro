@@ -9,12 +9,15 @@ interface Props extends HTMLAttributes<"span"> {
   color?: "lime" | "prussian" | "space" | "indigo" | "white";
   /** Pill size. */
   variant?: "small" | "medium" | "large";
+  /** Show a tick in a circle before the words. */
+  tick?: boolean;
 }
 
 const {
   render = true,
   color = "lime",
   variant = "medium",
+  tick = false,
   class: className,
   ...rest
 } = Astro.props;
@@ -32,9 +35,21 @@ const content = await slotContent(Astro.slots);
 
 {render && content && (
   <span
-    class:list={["sticker_wrap", variant, themes[color], className]}
+    class:list={[
+      "sticker_wrap",
+      variant,
+      tick && "has-tick",
+      themes[color],
+      className,
+    ]}
     {...rest}
   >
+    {tick && (
+      <svg class="sticker_tick" viewBox="0 0 26 26" aria-hidden="true">
+        <circle cx="13" cy="13" r="13" />
+        <path d="M7.5 13.5l4 4 7.5-8.5" />
+      </svg>
+    )}
     <Fragment set:html={content} />
   </span>
 )}
@@ -68,6 +83,26 @@ const content = await slotContent(Astro.slots);
       }
       &.space {
         background-color: var(--background-2);
+      }
+      &.has-tick {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45em;
+        padding-inline-start: 0.4em;
+      }
+    }
+
+    .sticker_tick {
+      flex: none;
+      width: 1.5em;
+      height: 1.5em;
+      fill: currentcolor;
+      & path {
+        fill: none;
+        stroke: var(--background);
+        stroke-width: 3;
+        stroke-linecap: round;
+        stroke-linejoin: round;
       }
     }
   }

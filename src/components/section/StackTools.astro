@@ -1,5 +1,6 @@
 ---
 import Button from "@/components/Button.astro";
+import ResultSticker from "@/components/item/ResultSticker.astro";
 import Sticker from "@/components/item/Sticker.astro";
 import ToolMockup from "@/components/item/ToolMockup.astro";
 import Heading from "@/components/typography/Heading.astro";
@@ -91,9 +92,7 @@ const total = pad(tools.length);
           <div class="tools_visual">
             <ToolMockup name={tool.mockup} />
             <div class="tools_sticker">
-              <Sticker color="prussian" variant="small">
-                {tool.sticker}
-              </Sticker>
+              <ResultSticker text={tool.sticker} color="prussian" />
             </div>
           </div>
         </article>

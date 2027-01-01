@@ -3,6 +3,7 @@ import ToolPage from "@/layouts/ToolPage.astro";
 import { everyPlan, whenReady } from "@/data/shared-faqs.ts";
 import photo from "@/assets/images/teacher-and-class-hands-in.jpg";
 import problemPhoto from "@/assets/images/problem-teacher-focused.jpg";
+import successPhoto from "@/assets/images/teacher-helping-with-swim-cap.jpg";
 ---
 
 <ToolPage
@@ -33,25 +34,41 @@ import problemPhoto from "@/assets/images/problem-teacher-focused.jpg";
       {
         title: "The book is at another pool",
         text: "So it gets written on a scrap of paper, or from memory that evening.",
+        fix: {
+          title: "The book is on your phone",
+          text: "Write it down at any pool, while it's still fresh.",
+        },
       },
       {
         title: "Everyone can read it",
         text: "A paper book left on a desk shows one family's details to the next.",
+        fix: {
+          title: "Only the right people can see it",
+          text: "You choose who. Safeguarding concerns are kept separate.",
+        },
       },
       {
         title: "Patterns get missed",
         text: "Three slips on the same step in a term, in three different places.",
+        fix: {
+          title: "Repeat problems stand out",
+          text: "Every record in one place, so you can spot a pattern and fix the cause.",
+        },
       },
     ],
     message: {
       app: "Notes",
+      title: "Poolside",
       text: "Leo, grazed knee, about 10am? Tell mum. Find the accident book.",
+    },
+    reply: {
+      title: "Accident recorded",
+      text: "Leo, grazed knee, 10:15am. Parent told.",
     },
     photo: problemPhoto,
     alt: "A swimming teacher helping a child stretch one arm up beside an indoor pool.",
     position: "58% 50%",
   }}
-  guide="We've spent a working life in health and safety. Behind TeamOwl you'll find:"
   included={{
     title: "What's included.",
     titleEnd: "Clear records, kept private.",
@@ -107,6 +124,9 @@ import problemPhoto from "@/assets/images/problem-teacher-focused.jpg";
     ],
   }}
   success={{
+    photo: successPhoto,
+    alt: "A swimming teacher helping a child straighten their swimming cap.",
+    position: "72% 50%",
     title: "Know what happened,",
     titleEnd: "even a year later.",
     good: [

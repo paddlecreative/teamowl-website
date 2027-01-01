@@ -1,8 +1,9 @@
 ---
 import ToolPage from "@/layouts/ToolPage.astro";
 import { everyPlan, whenReady } from "@/data/shared-faqs.ts";
-import photo from "@/assets/images/teacher-and-class-cheering.jpg";
+import photo from "@/assets/images/success-swimmers-at-poolside.jpg";
 import problemPhoto from "@/assets/images/problem-teacher-focused.jpg";
+import successPhoto from "@/assets/images/hero-teacher-in-pool-with-swimmers.jpg";
 ---
 
 <ToolPage
@@ -24,7 +25,7 @@ import problemPhoto from "@/assets/images/problem-teacher-focused.jpg";
     mockup: "bookings",
     sticker: "Space filled.",
     photo: photo,
-    alt: "A swimming teacher and a group of children cheering with their hands in the air by the pool.",
+    alt: "Young swimmers in caps and goggles lined up along the side of the pool.",
   }}
   problem={{
     title: "Empty spaces.",
@@ -33,25 +34,41 @@ import problemPhoto from "@/assets/images/problem-teacher-focused.jpg";
       {
         title: "Bookings come from everywhere",
         text: "Texts, emails, voicemails and a chat on the poolside. Someone always gets missed.",
+        fix: {
+          title: "One booking link for every class",
+          text: "Parents pick a class at the right level, so requests stop getting lost in your messages.",
+        },
       },
       {
         title: "The waiting list lives in a spreadsheet",
         text: "A space opens and you ring down the list, one parent at a time.",
+        fix: {
+          title: "Offer a space in a couple of taps",
+          text: "The waiting list is in order. Email the next family, and the next if they pass.",
+        },
       },
       {
         title: "Each pool has its own list",
         text: "Full on Saturday at one pool, half empty at the next, and nobody can see both.",
+        fix: {
+          title: "Every pool on one screen",
+          text: "See who is waiting and where the gaps are, side by side.",
+        },
       },
     ],
     message: {
       app: "Messages",
+      title: "Leo's mum",
       text: "Hi, is there still a space for Leo on Saturday?",
+    },
+    reply: {
+      title: "Space offered",
+      text: "Leo's family have been offered Saturday at 9am.",
     },
     photo: problemPhoto,
     alt: "A swimming teacher helping a child stretch one arm up beside an indoor pool.",
     position: "58% 50%",
   }}
-  guide="We've been the parents on the waiting list and the people running it. Behind TeamOwl you'll find:"
   included={{
     title: "What's included.",
     titleEnd: "From first enquiry to moving up.",
@@ -107,6 +124,9 @@ import problemPhoto from "@/assets/images/problem-teacher-focused.jpg";
     ],
   }}
   success={{
+    photo: successPhoto,
+    alt: "A swimming teacher in the pool with four smiling children holding floats.",
+    position: "50% 50%",
     title: "Fuller classes,",
     titleEnd: "and fewer phone calls.",
     good: [
@@ -144,7 +164,7 @@ import problemPhoto from "@/assets/images/problem-teacher-focused.jpg";
     {
       question: "Do parents need an account to book?",
       answer:
-        "No. Parents can ask for a space without making an account first.",
+        "No. Parents can ask for a space, or join the waiting list, without an account. They set one up once you've said yes.",
     },
     {
       question: "Can we approve bookings ourselves?",

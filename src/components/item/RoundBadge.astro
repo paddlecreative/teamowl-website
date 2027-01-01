@@ -1,0 +1,72 @@
+---
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  /** Words that run round the edge. They show twice. */
+  text?: string;
+}
+
+const { render = true, text = "Badge earned" } = Astro.props;
+
+/** Each badge needs its own path for the words to follow. */
+const id = `badge-${crypto.randomUUID().slice(0, 8)}`;
+const ring = `${text} • ${text} • `;
+---
+
+{render && (
+  <span class="badge_wrap theme-dark" role="img" aria-label={text}>
+    <svg viewBox="0 0 120 120" aria-hidden="true">
+      <defs>
+        <path id={id} d="M60 60m-43 0a43 43 0 1 1 86 0a43 43 0 1 1 -86 0" />
+      </defs>
+      <text class="badge_words">
+        <textPath href={`#${id}`} textLength="268" lengthAdjust="spacing">
+          {ring}
+        </textPath>
+      </text>
+      <circle class="badge_disc" cx="60" cy="60" r="31" />
+      <g class="badge_icon" transform="translate(39 38) scale(1.75)">
+        <path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526" />
+        <circle cx="12" cy="8" r="6" />
+      </g>
+    </svg>
+  </span>
+)}
+
+<style is:global>
+  @layer components {
+    .badge_wrap {
+      display: block;
+      width: 6.5rem;
+      @media (width >= 48rem) {
+        width: 8.5rem;
+      }
+      aspect-ratio: 1;
+      border-radius: var(--radius-round);
+      box-shadow: 0 0 0 0.25rem var(--brand-500);
+      & svg {
+        display: block;
+        width: 100%;
+      }
+    }
+
+    .badge_words {
+      fill: var(--light-100);
+      font-family: var(--heading-family);
+      font-size: 13px;
+      font-weight: var(--heading-bold);
+    }
+
+    .badge_disc {
+      fill: var(--brand-500);
+    }
+
+    .badge_icon {
+      fill: none;
+      stroke: var(--dark-900);
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+  }
+</style>

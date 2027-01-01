@@ -1,30 +1,46 @@
 ---
+import type { ComponentProps } from "astro/types";
+import Button from "@/components/Button.astro";
+import PhoneAlert from "@/components/item/PhoneAlert.astro";
+import type { Alert } from "@/components/item/PhoneAlert.astro";
+import Icon from "@/components/media/Icon.astro";
 import Img from "@/components/media/Img.astro";
 import Heading from "@/components/typography/Heading.astro";
 import Paragraph from "@/components/typography/Paragraph.astro";
 import Section from "@/components/wrapper/Section.astro";
+import mark from "@/assets/logo/mark.svg";
+import { SIGN_UP_URL } from "@/consts.ts";
 
 interface Props {
   /** Set to `false` to omit the component. */
   render?: boolean;
+  /** Section colors. */
+  theme?: ComponentProps<typeof Section>["theme"];
   /** First line of the heading. */
   title: string;
   /** Second line of the heading. */
   titleEnd: string;
-  /** Problems, in the order they show. */
-  problems: { title: string; text: string }[];
-  /** Photo beside the words. */
+  /** Each problem, with how TeamOwl solves it. The two sit side by side. */
+  problems: {
+    title: string;
+    text: string;
+    fix: { title: string; text: string };
+  }[];
+  /** Photo on the problem side. */
   photo: ImageMetadata;
   /** Alt text for the photo. */
   alt: string;
   /** Focus of the photo when it is cropped. */
   position?: string;
-  /** Notification over the photo. Drawn as another app, never as TeamOwl. */
-  message: { app: string; text: string };
+  /** Notification on the problem side. Drawn as another app, never as TeamOwl. */
+  message: Alert & { app: Exclude<Alert["app"], "TeamOwl"> };
+  /** TeamOwl's notification on the solution side. */
+  reply: Omit<Alert, "app">;
 }
 
 const {
   render = true,
+  theme,
   title,
   titleEnd,
   problems,
@@ -32,53 +48,90 @@ const {
   alt,
   position,
   message,
+  reply,
 } = Astro.props;
 ---
 
-<Section render={render}>
+<Section render={render} theme={theme}>
   <div class="trouble_wrap">
-    <div class="trouble_photo">
-      <Img
-        src={photo}
-        alt={alt}
-        variant="constrained"
-        sizes="(min-width: 64rem) 55rem, 150vw"
-        position={position}
-        fill={true}
-      />
-      <div class="trouble_message" aria-hidden="true">
-        <p class="trouble_app">{message.app}</p>
-        <p>{message.text}</p>
-      </div>
-    </div>
-    <div class="trouble_content">
+    <div class="trouble_heading">
       <Heading class="heading-accent">
         <strong>{title}</strong>
         <br />
         {titleEnd}
       </Heading>
-      <ul class="trouble_list">
-        {problems.map((problem) => (
-          <li class="trouble_item">
-            <Heading tag="h3" variant="h6">
-              {problem.title}
-            </Heading>
-            <Paragraph class="color-faded">{problem.text}</Paragraph>
-          </li>
-        ))}
-      </ul>
+    </div>
+    <div class="trouble_board" style={`--_rows: ${problems.length + 2}`}>
+      <div class="trouble_side theme-smoke">
+        <div class="trouble_scene">
+          <Img
+            src={photo}
+            alt={alt}
+            variant="constrained"
+            sizes="(min-width: 64rem) 45rem, 130vw"
+            position={position}
+            fill={true}
+          />
+          <div class="trouble_alert" aria-hidden="true">
+            <PhoneAlert {...message} />
+          </div>
+        </div>
+        <Heading tag="h3" variant="h5" class="trouble_label">
+          The problem
+        </Heading>
+        <ul class="trouble_list">
+          {problems.map((problem) => (
+            <li class="trouble_item">
+              <svg class="trouble_icon" viewBox="0 0 26 26" aria-hidden="true">
+                <circle cx="13" cy="13" r="13" />
+                <path d="M9 9l8 8M17 9l-8 8" />
+              </svg>
+              <div class="trouble_words">
+                <h4 class="trouble_title">{problem.title}</h4>
+                <Paragraph>{problem.text}</Paragraph>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="trouble_side is-fixed theme-accent">
+        <div class="trouble_scene theme-brand">
+          <div class="trouble_alert" aria-hidden="true">
+            <PhoneAlert app="TeamOwl" {...reply} />
+          </div>
+        </div>
+        <Heading tag="h3" variant="h5" class="trouble_label">
+          <Icon src={mark} variant="medium" />
+          How TeamOwl solves it
+        </Heading>
+        <ul class="trouble_list">
+          {problems.map(({ fix }) => (
+            <li class="trouble_item">
+              <svg class="trouble_icon" viewBox="0 0 26 26" aria-hidden="true">
+                <circle cx="13" cy="13" r="13" />
+                <path d="M8.5 13.5l3 3 6-7" />
+              </svg>
+              <div class="trouble_words">
+                <h4 class="trouble_title">{fix.title}</h4>
+                <Paragraph>{fix.text}</Paragraph>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <span class="trouble_arrow theme-dark" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <path d="M4 12h16M13 5l7 7-7 7" />
+        </svg>
+      </span>
+    </div>
+    <div class="trouble_action">
+      <Button href={SIGN_UP_URL}>Try for free</Button>
     </div>
   </div>
 </Section>
 
 <style is:global>
-  :root {
-    --phone-font: system-ui, "Segoe UI", Roboto, Arial, sans-serif;
-    --phone-paper: #f1f1f1;
-    --phone-ink: #333333;
-    --phone-quiet: #666666;
-  }
-
   @layer components {
     .trouble_wrap {
       display: grid;
@@ -86,65 +139,145 @@ const {
       gap: var(--space-6);
       width: 100%;
       @media (width >= 64rem) {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        column-gap: var(--space-8);
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: end;
       }
     }
 
-    .trouble_photo {
+    .trouble_heading > * {
+      margin-block: 0;
+    }
+
+    /* Beside the heading on a wide screen, under the panels on a phone. */
+    .trouble_action {
+      @media (width >= 64rem) {
+        grid-area: 1 / 2;
+      }
+    }
+
+    /* Each problem lines up with its own solution. */
+    .trouble_board {
       position: relative;
-      min-height: 24rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-4);
+      width: 100%;
+      @media (width >= 64rem) {
+        grid-column: 1 / -1;
+      }
+      @media (width >= 64rem) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: auto;
+        gap: 0 var(--space-4);
+      }
+    }
+
+    .trouble_side {
+      display: grid;
+      align-content: start;
       border-radius: var(--radius-large);
       overflow: clip;
-      @media (width < 64rem) {
-        order: 1;
+      @media (width >= 64rem) {
+        grid-row: span var(--_rows);
+        grid-template-rows: subgrid;
       }
     }
 
-    .trouble_message {
-      position: absolute;
-      inset-inline: var(--space-4);
-      bottom: var(--space-4);
+    .trouble_scene {
+      position: relative;
       display: grid;
-      gap: var(--space-1);
-      max-width: 22rem;
-      padding: var(--space-3) var(--space-4);
-      border-radius: var(--radius-main);
-      background-color: var(--phone-paper);
-      box-shadow: var(--shadow-main);
-      color: var(--phone-ink);
-      font-family: var(--phone-font);
-      font-size: var(--text-small);
-      line-height: var(--line-height-huge);
-      & > * {
-        margin-block: 0;
-      }
+      align-items: end;
+      min-height: 12rem;
+      padding: var(--space-5);
     }
 
-    .trouble_app {
-      color: var(--phone-quiet);
-      font-size: var(--text-caption);
+    .trouble_alert {
+      position: relative;
+      display: grid;
+      justify-items: center;
     }
 
-    .trouble_content {
+    .trouble_label {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      margin-block: 0;
+      padding: var(--space-5) var(--space-5) var(--space-3);
+    }
+
+    .trouble_list {
       display: grid;
-      align-content: center;
-      gap: var(--space-6);
-      & > * {
-        margin-block: 0;
+      padding-inline: var(--space-5);
+      padding-bottom: var(--space-3);
+      @media (width >= 64rem) {
+        grid-row: span calc(var(--_rows) - 2);
+        grid-template-rows: subgrid;
       }
     }
 
     .trouble_item {
-      display: grid;
+      display: flex;
       gap: var(--space-3);
-      padding-block: var(--space-4);
+      padding-block: var(--space-3);
       border-top: var(--border-width) solid var(--border);
+    }
+
+    .trouble_icon {
+      flex: none;
+      width: 1.625rem;
+      height: 1.625rem;
+      fill: var(--phone-quiet);
+      & path {
+        fill: none;
+        stroke: var(--light-100);
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .is-fixed & {
+        fill: var(--brand-500);
+        & path {
+          stroke: var(--dark-900);
+        }
+      }
+    }
+
+    .trouble_words {
+      display: grid;
+      align-content: start;
+      gap: var(--space-2);
       & > * {
         margin-block: 0;
       }
-      &:last-child {
-        border-bottom: var(--border-width) solid var(--border);
+    }
+
+    .trouble_title {
+      font-family: var(--heading-family);
+      font-size: var(--text-large);
+      font-weight: var(--heading-bold);
+      line-height: var(--line-height-large);
+    }
+
+    .trouble_arrow {
+      position: absolute;
+      top: 6rem;
+      left: 50%;
+      display: none;
+      place-items: center;
+      width: 3.5rem;
+      height: 3.5rem;
+      border-radius: var(--radius-round);
+      translate: -50% -50%;
+      @media (width >= 64rem) {
+        display: grid;
+      }
+      & svg {
+        width: 1.5rem;
+        fill: none;
+        stroke: var(--brand-500);
+        stroke-width: 2.5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
       }
     }
   }

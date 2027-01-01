@@ -219,7 +219,8 @@
     background-color var(--hover-duration) var(--hover-ease),
     border-color var(--hover-duration) var(--hover-ease);
   &::placeholder {
-    color: var(--text-2);
+    color: color-mix(in srgb, currentcolor 55%, transparent);
+    opacity: 1;
   }
   @media (hover: hover) {
     &:hover:not(:disabled) {

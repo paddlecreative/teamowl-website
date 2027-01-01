@@ -21,6 +21,13 @@ const plans = [
   { name: "Established", size: "201 to 400", popular: false, talk: false },
   { name: "Large", size: "Over 400", popular: false, talk: true },
 ];
+
+const promises = [
+  "No setup fee",
+  "Simple to set up",
+  "Unlimited teachers and pools",
+  "Pay monthly and cancel any time, or pay yearly and save",
+];
 ---
 
 <Section render={render} theme="light" id="plans">
@@ -67,10 +74,15 @@ const plans = [
       ))}
     </ul>
     <ul class="plans_promises">
-      <li>No setup fee</li>
-      <li>Simple to set up</li>
-      <li>Unlimited teachers and pools</li>
-      <li>Pay monthly and cancel any time, or pay yearly and save</li>
+      {promises.map((promise) => (
+        <li>
+          <svg viewBox="0 0 26 26" aria-hidden="true">
+            <circle cx="13" cy="13" r="13" />
+            <path d="M8 13.5l3.5 3.5 6.5-7.5" />
+          </svg>
+          {promise}
+        </li>
+      ))}
     </ul>
   </div>
 </Section>
@@ -159,14 +171,23 @@ const plans = [
       gap: var(--space-3) var(--space-6);
       font-weight: var(--primary-medium);
       line-height: var(--line-height-huge);
-      & > li::before {
-        content: "";
-        display: inline-block;
-        width: 0.625rem;
-        height: 0.625rem;
-        margin-inline-end: var(--space-2);
-        border-radius: var(--radius-round);
-        background-color: var(--heading-accent);
+      & > li {
+        display: flex;
+        gap: var(--space-2);
+      }
+      & svg {
+        flex: none;
+        width: 1.5rem;
+        height: 1.5rem;
+        margin-top: 0.05em;
+        fill: var(--heading-accent);
+        & path {
+          fill: none;
+          stroke: var(--background);
+          stroke-width: 2.5;
+          stroke-linecap: round;
+          stroke-linejoin: round;
+        }
       }
     }
   }

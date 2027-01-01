@@ -1,0 +1,67 @@
+---
+import gocardless from "@/assets/logo/partners/gocardless.svg";
+import stripe from "@/assets/logo/partners/stripe.svg";
+
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  /** Words before the logos. */
+  label?: string;
+}
+
+const { render = true, label = "Connects with" } = Astro.props;
+
+const partners = [
+  { name: "Stripe", logo: stripe, width: "3.75rem" },
+  { name: "GoCardless", logo: gocardless, width: "7.5rem" },
+];
+---
+
+{render && (
+  <div class="partners_wrap">
+    <p class="partners_label">{label}</p>
+    <ul class="partners_list">
+      {partners.map(({ name, logo: Logo, width }) => (
+        <li class="partners_item theme-light">
+          <Logo role="img" aria-label={name} style={`width: ${width}`} />
+        </li>
+      ))}
+    </ul>
+  </div>
+)}
+
+<style is:global>
+  @layer components {
+    .partners_wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-3) var(--space-4);
+      & > * {
+        margin-block: 0;
+      }
+    }
+
+    .partners_label {
+      font-weight: var(--primary-medium);
+    }
+
+    .partners_list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-3);
+    }
+
+    .partners_item {
+      display: grid;
+      place-items: center;
+      height: 3rem;
+      padding-inline: var(--space-4);
+      border-radius: var(--radius-main);
+      & svg {
+        display: block;
+        height: auto;
+      }
+    }
+  }
+</style>

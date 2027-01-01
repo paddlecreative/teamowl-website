@@ -1,6 +1,7 @@
 ---
 import type { ComponentProps } from "astro/types";
 import Layout from "@/layouts/BaseLayout.astro";
+import ToolBar from "@/components/global/ToolBar.astro";
 import CompareSuccess from "@/components/section/CompareSuccess.astro";
 import CtaBillboard from "@/components/section/CtaBillboard.astro";
 import HeroPage from "@/components/section/HeroPage.astro";
@@ -8,7 +9,6 @@ import LeadChecklist from "@/components/section/LeadChecklist.astro";
 import ListIncluded from "@/components/section/ListIncluded.astro";
 import ListLinks from "@/components/section/ListLinks.astro";
 import ListProblem from "@/components/section/ListProblem.astro";
-import SplitGuide from "@/components/section/SplitGuide.astro";
 import StackFaq from "@/components/section/StackFaq.astro";
 import StepsPlan from "@/components/section/StepsPlan.astro";
 import { SIGN_UP_URL } from "@/consts.ts";
@@ -27,8 +27,6 @@ interface Props {
     "title" | "titleEnd" | "text" | "photo" | "alt" | "mockup" | "sticker"
   >;
   problem: Omit<ComponentProps<typeof ListProblem>, "render">;
-  /** Line above the list of who is behind TeamOwl. */
-  guide: string;
   included: Pick<
     ComponentProps<typeof ListIncluded>,
     "title" | "titleEnd" | "text" | "items"
@@ -36,7 +34,7 @@ interface Props {
   plan: Pick<ComponentProps<typeof StepsPlan>, "title" | "titleEnd" | "steps">;
   success: Pick<
     ComponentProps<typeof CompareSuccess>,
-    "title" | "titleEnd" | "good" | "bad"
+    "title" | "titleEnd" | "good" | "bad" | "photo" | "alt" | "position"
   >;
   related: ComponentProps<typeof ListLinks>["links"];
   faqs: Faq[];
@@ -49,7 +47,6 @@ const {
   crumbs,
   hero,
   problem,
-  guide,
   included,
   plan,
   success,
@@ -74,15 +71,20 @@ const {
     {...hero}
     button={{ label: "Try for free", href: SIGN_UP_URL }}
     second={{ label: "See what's included", href: "#included" }}
-  />
+  >
+    <slot name="hero" />
+  </HeroPage>
+  <ToolBar name={crumbs[crumbs.length - 1].label} />
   <ListProblem {...problem} />
-  <SplitGuide text={guide} />
   <ListIncluded
     theme="dark"
     {...included}
     button={{ label: "Try for free", href: SIGN_UP_URL }}
   />
-  <StepsPlan {...plan} />
+  <StepsPlan {...plan}>
+    <slot name="plan" />
+  </StepsPlan>
+  <slot name="after-plan" />
   <CompareSuccess {...success} />
   <LeadChecklist />
   <ListLinks
