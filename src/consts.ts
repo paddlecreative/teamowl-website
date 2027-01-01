@@ -39,11 +39,11 @@ export const LOG_IN_URL = "/log-in";
 export const CHECKLIST_FORM_ENDPOINT = "";
 
 /**
- * Where the contact form sends messages. Until it is set, the form opens the
- * visitor's own email app with their message filled in. Update the privacy
- * policy before setting it, as messages would then go through a form provider.
+ * Where the contact form sends messages. `worker/contact.ts` answers it. Until
+ * its keys are added in Cloudflare, the form opens the visitor's own email app
+ * with their message filled in. See the README.
  */
-export const CONTACT_FORM_ENDPOINT = "";
+export const CONTACT_FORM_ENDPOINT = "/api/contact";
 
 /** Page where people pick a time for a call. Until it is set, they ask by email. */
 export const BOOKING_URL = "";

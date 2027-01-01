@@ -94,7 +94,7 @@ export const faqs: Faq[] = [
   {
     question: "Do parents need to download an app?",
     answer:
-      "No. Parents can book lessons and manage payments from the web browser on their phone or computer.",
+      "No. Parents don't need to download an app if they don't want to. They can browse on their phone or computer, or download the TeamOwl app if they prefer.",
   },
   {
     question: "Is our data safe?",

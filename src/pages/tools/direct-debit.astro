@@ -1,8 +1,11 @@
 ---
+import PaymentPartners from "@/components/item/PaymentPartners.astro";
+import LessonPayments from "@/components/section/LessonPayments.astro";
 import ToolPage from "@/layouts/ToolPage.astro";
 import { everyPlan, whenReady } from "@/data/shared-faqs.ts";
 import photo from "@/assets/images/teacher-and-swimmers-at-pool-edge.jpg";
 import problemPhoto from "@/assets/images/problem-teacher-and-class.jpg";
+import successPhoto from "@/assets/images/swimmer-talking-to-friend.jpg";
 ---
 
 <ToolPage
@@ -33,25 +36,41 @@ import problemPhoto from "@/assets/images/problem-teacher-and-class.jpg";
       {
         title: "Bank transfers with no name",
         text: "You match payments to swimmers by hand, and hope the reference makes sense.",
+        fix: {
+          title: "Every payment has a name on it",
+          text: "Fees are matched to the swimmer, so you can see who has paid at a glance.",
+        },
       },
       {
         title: "Awkward conversations",
         text: "Reminding a parent about late fees at the poolside, with their child stood there.",
+        fix: {
+          title: "Reminders that send themselves",
+          text: "A friendly message goes out when a payment fails. No poolside chat needed.",
+        },
       },
       {
         title: "Fees that keep changing",
         text: "Siblings, half terms and missed weeks, all worked out on a calculator.",
+        fix: {
+          title: "Fees that work themselves out",
+          text: "Set your sibling discount once. Give a credit for a missed week in seconds.",
+        },
       },
     ],
     message: {
       app: "Bank",
-      text: "You received £32.00. Reference: SWIMMING",
+      title: "You received £32.00",
+      text: "Reference: SWIMMING",
+    },
+    reply: {
+      title: "Ava's fees are paid",
+      text: "£32.00 by Direct Debit for Stage 2, Tuesdays.",
     },
     photo: problemPhoto,
     alt: "A swimming teacher and a group of children clapping at the poolside.",
     position: "75% 50%",
   }}
-  guide="We've paid the fees and we've collected them. Behind TeamOwl you'll find:"
   included={{
     title: "What's included.",
     titleEnd: "Paid on time, every month.",
@@ -107,6 +126,9 @@ import problemPhoto from "@/assets/images/problem-teacher-and-class.jpg";
     ],
   }}
   success={{
+    photo: successPhoto,
+    alt: "A young swimmer chatting to a friend at the side of the pool.",
+    position: "50% 50%",
     title: "Know what's coming in,",
     titleEnd: "before the month starts.",
     good: [
@@ -158,4 +180,8 @@ import problemPhoto from "@/assets/images/problem-teacher-and-class.jpg";
     title: "Get lesson fees in on time.",
     titleEnd: "No more chasing at the poolside.",
   }}
-/>
+>
+  <PaymentPartners slot="hero" />
+  <PaymentPartners slot="plan" />
+  <LessonPayments slot="after-plan" />
+</ToolPage>

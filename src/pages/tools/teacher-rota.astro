@@ -1,8 +1,9 @@
 ---
 import ToolPage from "@/layouts/ToolPage.astro";
 import { everyPlan, whenReady } from "@/data/shared-faqs.ts";
-import photo from "@/assets/images/teacher-with-stopwatch.jpg";
+import photo from "@/assets/images/teacher-showing-stopwatch.jpg";
 import problemPhoto from "@/assets/images/problem-teacher-talking.jpg";
+import successPhoto from "@/assets/images/swimmers-copying-teacher.jpg";
 ---
 
 <ToolPage
@@ -24,7 +25,7 @@ import problemPhoto from "@/assets/images/problem-teacher-talking.jpg";
     mockup: "cover",
     sticker: "Class covered.",
     photo: photo,
-    alt: "A swimming teacher with a stopwatch crouching to talk to a child in a red cap in the water.",
+    alt: "A swimming teacher in a white polo shirt showing a stopwatch to a young swimmer.",
   }}
   problem={{
     title: "A teacher calls in sick.",
@@ -33,25 +34,43 @@ import problemPhoto from "@/assets/images/problem-teacher-talking.jpg";
       {
         title: "You start ringing round",
         text: "Most people are asleep, at work or already teaching somewhere else.",
+        fix: {
+          title: "Ask everyone in one go",
+          text: "Send one cover request and see each reply as it lands.",
+        },
       },
       {
         title: "You're not sure who can step in",
         text: "Who holds the right award? Who has taught at this pool before?",
+        fix: {
+          title: "Only the right people are asked",
+          text: "TeamOwl checks who holds the award the class needs.",
+        },
       },
       {
         title: "Parents are already in the car",
         text: "If cover falls through, you're the one telling them the class is off.",
+        fix: {
+          title: "Parents hear from you first",
+          text: "If a class changes, one message reaches every family.",
+        },
       },
     ],
     message: {
-      app: "Missed call, 6:52am",
+      app: "Messages",
+      title: "Priya",
       text: "Really sorry, I've been up all night. I can't make it in today.",
+      time: "6:52am",
+    },
+    reply: {
+      title: "Class covered",
+      text: "Tom said yes to Stage 1, Saturday at 9am.",
+      time: "7:04am",
     },
     photo: problemPhoto,
     alt: "A swimming teacher talking to a row of children in caps and towels.",
     position: "70% 50%",
   }}
-  guide="We've been the ones trying to find cover before breakfast. Behind TeamOwl you'll find:"
   included={{
     title: "What's included.",
     titleEnd: "Everyone knows where to be.",
@@ -107,6 +126,9 @@ import problemPhoto from "@/assets/images/problem-teacher-talking.jpg";
     ],
   }}
   success={{
+    photo: successPhoto,
+    alt: "Children in a row at the poolside copying their swimming teacher.",
+    position: "50% 50%",
     title: "Lessons that run,",
     titleEnd: "even when someone is off.",
     good: [

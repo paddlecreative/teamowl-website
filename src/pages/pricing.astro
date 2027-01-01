@@ -1,16 +1,12 @@
 ---
 import Layout from "@/layouts/BaseLayout.astro";
-import DataTable from "@/components/item/DataTable.astro";
 import CtaBillboard from "@/components/section/CtaBillboard.astro";
 import HeroPage from "@/components/section/HeroPage.astro";
+import LessonPayments from "@/components/section/LessonPayments.astro";
 import ListIncluded from "@/components/section/ListIncluded.astro";
 import ListLinks from "@/components/section/ListLinks.astro";
 import ListPlans from "@/components/section/ListPlans.astro";
 import StackFaq from "@/components/section/StackFaq.astro";
-import Heading from "@/components/typography/Heading.astro";
-import Paragraph from "@/components/typography/Paragraph.astro";
-import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
-import Section from "@/components/wrapper/Section.astro";
 import photo from "@/assets/images/lane-rope-in-sunlight.jpg";
 import { SIGN_UP_URL } from "@/consts.ts";
 import { breadcrumbs, faqPage, software } from "@/data/schema.ts";
@@ -50,7 +46,7 @@ const faqs = [
     titleEnd="by number of swimmers."
     text="One price for everything in TeamOwl. No setup fee, and it's simple to get started."
     button={{ label: "Try for free", href: SIGN_UP_URL }}
-    second={{ label: "Find your size", href: "#plans" }}
+    second={{ label: "See plans by size", href: "#plans" }}
     photo={photo}
     alt="A blue and white lane rope floating in a sunlit pool."
   />
@@ -72,35 +68,7 @@ const faqs = [
       { title: "Evidence pack on demand" },
     ]}
   />
-  {/* Lesson payments */}
-  <Section theme="light" id="lesson-payments">
-    <ContentWrapper variant="columns" column1Class="align-self-center">
-      <Heading class="heading-accent">
-        <strong>Parents pay you.</strong>
-        <br />
-        Not us.
-      </Heading>
-      <Paragraph variant="large" maxWidth={44}>
-        Lesson money goes straight from parents to you through Stripe or
-        GoCardless. Their standard fees apply, and the money never sits with us.
-      </Paragraph>
-      <Paragraph variant="small">
-        Checked on 28 December 2026. Fees can change, so see the latest from
-        <a href="https://stripe.com/gb/payments/pricing">Stripe</a> and
-        <a href="https://gocardless.com/pricing">GoCardless</a>.
-      </Paragraph>
-      <DataTable
-        slot="column2"
-        caption="Standard UK fees for each lesson payment"
-        head={["How parents pay", "Provider", "Standard fee"]}
-        rows={[
-          ["Direct Debit", "Stripe", "1%, from 20p up to £4"],
-          ["Direct Debit", "GoCardless", "1% plus 20p, up to £4, plus VAT"],
-          ["Card", "Stripe", "1.5% plus 20p for standard UK cards"],
-        ]}
-      />
-    </ContentWrapper>
-  </Section>
+  <LessonPayments />
   <ListLinks
     title="Not sure yet?"
     titleEnd="Start here."

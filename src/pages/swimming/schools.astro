@@ -72,14 +72,26 @@ const faqs = [
       {
         title: "Full at one pool, gaps at another",
         text: "Waiting lists in one spreadsheet, spaces in another, and no easy way to match them.",
+        fix: {
+          title: "Every pool in one place",
+          text: "See every waiting list and every gap together, then match them up.",
+        },
       },
       {
         title: "A teacher calls in sick at 7am",
         text: "You ring round for cover while parents wait to hear if the class is on.",
+        fix: {
+          title: "Cover without the ringing round",
+          text: "Ask everyone who can teach the class in one go.",
+        },
       },
       {
         title: "The pool asks for your paperwork",
         text: "Risk assessments, DBS checks and incident records spread across folders and inboxes.",
+        fix: {
+          title: "Your evidence, ready to send",
+          text: "Everything one pool needs to see, in one download.",
+        },
       },
     ]}
     photo={problemPhoto}
@@ -87,7 +99,12 @@ const faqs = [
     position="58% 50%"
     message={{
       app: "Messages",
+      title: "Ava's mum",
       text: "Is the 9am class still on? We're about to leave.",
+    }}
+    reply={{
+      title: "Class covered",
+      text: "Tom is teaching Saturday at 9am. Parents can set off.",
     }}
   />
   <SplitGuide />

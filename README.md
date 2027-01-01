@@ -54,6 +54,25 @@ pull request from `staging` into `main`. Merging it updates the live site.
 The `workers.dev` addresses ask search engines not to list them. Anyone who has
 the link can still open them.
 
+## Contact form
+
+`worker/contact.ts` checks each message for spam and emails it to
+`hello@teamowl.co.uk` through [Resend](https://resend.com). Until the first key
+below is added, the form opens the visitor's own email app instead.
+
+Add these in Cloudflare: Workers & Pages, `teamowl-website`, Settings, Variables
+and Secrets. Choose the type "Secret" for all three, or the next publish removes
+them.
+
+| Name                   | Where it comes from                                        |
+| ---------------------- | ---------------------------------------------------------- |
+| `RESEND_API_KEY`       | Resend, API keys. Sending access for `mail.teamowl.co.uk`. |
+| `TURNSTILE_SITE_KEY`   | Cloudflare, Turnstile, a widget for `www.teamowl.co.uk`.   |
+| `TURNSTILE_SECRET_KEY` | The same Turnstile widget.                                 |
+
+Spam is also caught by a hidden box, a minimum time to fill in the form and a
+limit of five messages a minute from one visitor.
+
 ## Licenses
 
 The Lumos starter is [MIT](LICENSE). Alan Sans and Source Sans 3 use the SIL Open

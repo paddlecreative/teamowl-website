@@ -1,7 +1,7 @@
 ---
 import type { ComponentProps } from "astro/types";
 import Button from "@/components/Button.astro";
-import Sticker from "@/components/item/Sticker.astro";
+import ResultSticker from "@/components/item/ResultSticker.astro";
 import ToolMockup from "@/components/item/ToolMockup.astro";
 import type { ToolMockupName } from "@/components/item/ToolMockup.astro";
 import Img from "@/components/media/Img.astro";
@@ -119,13 +119,7 @@ const PANELS = ["brand", "accent", "smoke"];
             <div class:list={["feature_mockup", row.photo && "is-over"]}>
               <ToolMockup name={row.mockup} />
               <div class="feature_sticker">
-                <Sticker
-                  render={Boolean(row.sticker)}
-                  color="prussian"
-                  variant="small"
-                >
-                  {row.sticker}
-                </Sticker>
+                <ResultSticker text={row.sticker} color="prussian" />
               </div>
             </div>
           )}

@@ -1,5 +1,6 @@
 ---
 import type { ComponentProps } from "astro/types";
+import Slider from "@/components/interactive/Slider.astro";
 import ToolMockup from "@/components/item/ToolMockup.astro";
 import type { ToolMockupName } from "@/components/item/ToolMockup.astro";
 import Heading from "@/components/typography/Heading.astro";
@@ -28,69 +29,77 @@ const THEMES = ["dark", "brand", "smoke", "accent"];
 ---
 
 <Section render={render && tools.length > 0} theme={theme} id="all-tools">
-  <h2 class="sr-only">All the tools</h2>
-  <ul class="toolkit_wrap">
-    {tools.map((tool, index) => (
-      <li
-        class:list={[
-          "toolkit_card",
-          `theme-${THEMES[(index + Math.floor(index / 4) * 2) % THEMES.length]}`,
-        ]}
-      >
-        <div class="toolkit_words">
-          <Heading tag="h3" variant="h4" class="toolkit_title heading-accent">
-            <a class="toolkit_link" href={pageHref(tool.href)}>
-              {tool.title} <br />
-              <strong>{tool.titleAccent}</strong>
-            </a>
-          </Heading>
-          <Paragraph>{tool.text}</Paragraph>
-          <span class="toolkit_more" aria-hidden="true">
-            See how it works
-            <svg viewBox="0 0 20 12">
-              <path
-                d="M1 6h17M13 1l5 5-5 5"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-              />
-            </svg>
-          </span>
-        </div>
-        <div class="toolkit_picture">
-          <ToolMockup name={tool.mockup} />
-        </div>
-      </li>
-    ))}
-  </ul>
+  <div class="toolkit_wrap">
+    <Heading class="heading-accent">
+      <strong>Pick a tool.</strong>
+      <br />
+      They all work together.
+    </Heading>
+    <Slider
+      label="All the tools"
+      xsmall={1.1}
+      small={1.5}
+      medium={2.2}
+      large={3}
+    >
+      {tools.map((tool, index) => (
+        <article
+          class:list={[
+            "toolkit_card",
+            `theme-${THEMES[(index + Math.floor(index / 4) * 2) % THEMES.length]}`,
+          ]}
+        >
+          <div class="toolkit_words">
+            <Heading tag="h3" variant="h4" class="toolkit_title heading-accent">
+              <a class="toolkit_link" href={pageHref(tool.href)}>
+                {tool.title} <br />
+                <strong>{tool.titleAccent}</strong>
+              </a>
+            </Heading>
+            <Paragraph>{tool.text}</Paragraph>
+            <span class="toolkit_more" aria-hidden="true">
+              See how it works
+              <svg viewBox="0 0 20 12">
+                <path
+                  d="M1 6h17M13 1l5 5-5 5"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                />
+              </svg>
+            </span>
+          </div>
+          <div class="toolkit_picture">
+            <ToolMockup name={tool.mockup} />
+          </div>
+        </article>
+      ))}
+    </Slider>
+  </div>
 </Section>
 
 <style is:global>
   @layer components {
     .toolkit_wrap {
       display: grid;
-      gap: var(--space-5);
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-6);
       width: 100%;
-      @media (width >= 64rem) {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+      & > * {
+        margin-block: 0;
       }
     }
 
     .toolkit_card {
       position: relative;
       display: flex;
+      flex-direction: column;
       gap: var(--space-5);
-      height: 24rem;
-      padding: var(--space-6);
+      height: auto;
+      padding: var(--space-5);
       padding-bottom: 0;
       border-radius: var(--radius-large);
       overflow: clip;
-      @media (width < 48rem) {
-        flex-direction: column;
-        height: auto;
-        padding: var(--space-5);
-        padding-bottom: 0;
-      }
     }
 
     .toolkit_words {
@@ -100,19 +109,13 @@ const THEMES = ["dark", "brand", "smoke", "accent"];
       align-items: flex-start;
       gap: var(--space-4);
       min-width: 0;
-      padding-bottom: var(--space-6);
       & > * {
         margin-block: 0;
-      }
-      @media (width < 48rem) {
-        padding-bottom: var(--space-2);
       }
     }
 
     .toolkit_title {
-      @media (width >= 64rem) {
-        font-size: clamp(1.5rem, 2.3vw, 2.125rem);
-      }
+      font-size: clamp(1.5rem, 2.1vw, 1.875rem);
     }
 
     /* The whole card opens the page. */
@@ -150,15 +153,12 @@ const THEMES = ["dark", "brand", "smoke", "accent"];
 
     /* The app runs off the bottom of the card. */
     .toolkit_picture {
-      flex: 0 0 42%;
-      align-self: start;
+      flex: none;
+      align-self: center;
+      width: 72%;
+      max-width: 17rem;
+      height: 14rem;
       transition: translate var(--stack-duration, 0.6s) var(--stack-ease);
-      @media (width < 48rem) {
-        flex-basis: auto;
-        align-self: center;
-        width: 78%;
-        height: 15rem;
-      }
       @media (hover: hover) and (prefers-reduced-motion: no-preference) {
         .toolkit_card:hover & {
           translate: 0 -1rem;

@@ -1,0 +1,43 @@
+---
+import type { ComponentProps } from "astro/types";
+import RoundBadge from "@/components/item/RoundBadge.astro";
+import Sticker from "@/components/item/Sticker.astro";
+
+interface Props {
+  /** The good news, such as "Space filled." Leave out for no sticker. */
+  text?: string;
+  /** Pill color. */
+  color?: ComponentProps<typeof Sticker>["color"];
+}
+
+const { text, color } = Astro.props;
+
+/** An award is drawn as a round badge. Everything else is a pill with a tick. */
+const isBadge = text?.startsWith("Badge");
+---
+
+{isBadge && (
+  <div class="result_badge">
+    <RoundBadge text={text?.replace(/\.$/, "")} />
+  </div>
+)}
+<Sticker
+  render={Boolean(text) && !isBadge}
+  color={color}
+  variant="small"
+  tick={true}
+>
+  {text}
+</Sticker>
+
+<style is:global>
+  @layer components {
+    /* Hangs off the corner, so the list behind it can still be read. */
+    .result_badge {
+      translate: 0 25%;
+      .intro_sticker & {
+        translate: -74% 25%;
+      }
+    }
+  }
+</style>

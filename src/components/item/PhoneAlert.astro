@@ -1,0 +1,122 @@
+---
+import mark from "@/assets/logo/mark.svg";
+
+export interface Alert {
+  /** The app it came from. Use "TeamOwl" for our own. */
+  app: "Bank" | "Messages" | "Email" | "Notes" | "TeamOwl";
+  /** Who or what it's about. */
+  title: string;
+  text: string;
+  /** When it arrived. */
+  time?: string;
+}
+
+type Props = Alert;
+
+const { app, title, text, time = "now" } = Astro.props;
+
+/** Plain icons and greys for other apps, so they never look like TeamOwl. */
+const icons = {
+  Bank: "M3 22h18M6 18v-7M10 18v-7M14 18v-7M18 18v-7M12 2l8 5H4z",
+  Messages: "M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z",
+  Email:
+    "M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM22 7l-10 6L2 7",
+  Notes:
+    "M15 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9zM15 3v6h6M8 13h8M8 17h5",
+};
+const Mark = mark;
+---
+
+<div class="alert_wrap">
+  <span class:list={["alert_icon", app === "TeamOwl" && "theme-brand"]}>
+    {app === "TeamOwl" ? (
+      <Mark class="alert_mark" />
+    ) : (
+      <svg viewBox="0 0 24 24">
+        <path d={icons[app]} />
+      </svg>
+    )}
+  </span>
+  <div class="alert_words">
+    <p class="alert_top">
+      <span>{app}</span>
+      <span>{time}</span>
+    </p>
+    <p class="alert_title">{title}</p>
+    <p>{text}</p>
+  </div>
+</div>
+
+<style is:global>
+  :root {
+    --phone-font: system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+    --phone-paper: #f6f6f6;
+    --phone-ink: #1f1f1f;
+    --phone-quiet: #666666;
+  }
+
+  @layer components {
+    .alert_wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.875rem;
+      width: 100%;
+      max-width: 26rem;
+      padding: 0.875rem 1rem;
+      border-radius: 1.375rem;
+      background-color: var(--phone-paper);
+      box-shadow: var(--shadow-main);
+      color: var(--phone-ink);
+      font-family: var(--phone-font);
+      font-size: 0.9375rem;
+      line-height: 1.35;
+    }
+
+    .alert_icon {
+      flex: none;
+      display: grid;
+      place-items: center;
+      width: 3rem;
+      height: 3rem;
+      border-radius: 0.75rem;
+      &:not(.theme-brand) {
+        background-color: var(--phone-quiet);
+        color: var(--phone-paper);
+      }
+      & svg {
+        width: 1.625rem;
+        height: auto;
+      }
+      & svg:not(.alert_mark) {
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+    }
+
+    .alert_words {
+      flex: 1;
+      display: grid;
+      gap: 0.5rem;
+      min-width: 0;
+      & > * {
+        margin-block: 0;
+      }
+    }
+
+    .alert_top {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      color: var(--phone-quiet);
+      font-size: 0.8125rem;
+    }
+
+    .alert_title {
+      font-size: 1.125rem;
+      font-weight: 700;
+    }
+  }
+</style>

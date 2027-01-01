@@ -3,6 +3,7 @@ import ToolPage from "@/layouts/ToolPage.astro";
 import { everyPlan, whenReady } from "@/data/shared-faqs.ts";
 import photo from "@/assets/images/class-listening-on-steps.jpg";
 import problemPhoto from "@/assets/images/problem-teacher-focused.jpg";
+import successPhoto from "@/assets/images/teacher-and-swimmers-at-pool-edge.jpg";
 ---
 
 <ToolPage
@@ -33,25 +34,41 @@ import problemPhoto from "@/assets/images/problem-teacher-focused.jpg";
       {
         title: "Nobody can find the latest one",
         text: "Version 3, version 3 final, and a printed copy from two years ago.",
+        fix: {
+          title: "One latest version",
+          text: "Each pool has its own file, and everyone sees the same one.",
+        },
       },
       {
         title: "New teachers haven't read it",
         text: "They know how to teach. They don't know where the alarm is.",
+        fix: {
+          title: "Read and signed",
+          text: "See which teachers have read the plan, and who still needs to.",
+        },
       },
       {
         title: "The pool changed something",
         text: "A new exit, a new number to ring, and nobody told your team.",
+        fix: {
+          title: "Changes reach the whole team",
+          text: "Update the plan once and ask everyone to read it again.",
+        },
       },
     ],
     message: {
-      app: "Email from the pool",
+      app: "Email",
+      title: "Riverside Pool",
       text: "Our emergency plan has changed. Please make sure your teachers have read it.",
+    },
+    reply: {
+      title: "New plan read and signed",
+      text: "All 8 teachers at Riverside Pool have read it.",
     },
     photo: problemPhoto,
     alt: "A swimming teacher helping a child stretch one arm up beside an indoor pool.",
     position: "58% 50%",
   }}
-  guide="We've spent a working life in health and safety, and years at the side of a pool. Behind TeamOwl you'll find:"
   included={{
     title: "What's included.",
     titleEnd: "One file for each pool.",
@@ -107,6 +124,9 @@ import problemPhoto from "@/assets/images/problem-teacher-focused.jpg";
     ],
   }}
   success={{
+    photo: successPhoto,
+    alt: "A swimming teacher with a stopwatch talking to three children at the side of the pool.",
+    position: "50% 50%",
     title: "Everyone knows the plan,",
     titleEnd: "at every pool.",
     good: [

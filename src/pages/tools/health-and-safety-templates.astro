@@ -3,6 +3,7 @@ import ToolPage from "@/layouts/ToolPage.astro";
 import { everyPlan, whenReady } from "@/data/shared-faqs.ts";
 import photo from "@/assets/images/class-listening-on-steps.jpg";
 import problemPhoto from "@/assets/images/problem-teacher-talking.jpg";
+import successPhoto from "@/assets/images/guide-teacher-in-pool.jpg";
 ---
 
 <ToolPage
@@ -33,25 +34,41 @@ import problemPhoto from "@/assets/images/problem-teacher-talking.jpg";
       {
         title: "Starting from a blank page",
         text: "Generic templates don't fit lessons in a pool, so you end up writing your own.",
+        fix: {
+          title: "Start from a template that fits",
+          text: "Written for swimming lessons. Change the words to match how you work.",
+        },
       },
       {
         title: "Out of date before you know it",
         text: "New pool, new teacher, new rules. Keeping every document current is a job in itself.",
+        fix: {
+          title: "Review dates you can rely on",
+          text: "You get a reminder before each document is due.",
+        },
       },
       {
         title: "Hard to find when asked",
         text: "A pool operator or insurer asks, and you're digging through folders and old emails.",
+        fix: {
+          title: "Ready when someone asks",
+          text: "Everything for one pool, in one download.",
+        },
       },
     ],
     message: {
-      app: "Email from the pool",
+      app: "Email",
+      title: "Riverside Pool",
       text: "Can you send your latest risk assessment before Saturday?",
+    },
+    reply: {
+      title: "Evidence pack ready",
+      text: "Every document for Riverside Pool, in one download.",
     },
     photo: problemPhoto,
     alt: "A swimming teacher talking to a row of children in caps and towels.",
     position: "60% 50%",
   }}
-  guide="We've spent a working life in health and safety, and years at the side of a pool. Behind TeamOwl you'll find:"
   included={{
     title: "What's included.",
     titleEnd: "Written for swim schools.",
@@ -108,6 +125,9 @@ import problemPhoto from "@/assets/images/problem-teacher-talking.jpg";
     ],
   }}
   success={{
+    photo: successPhoto,
+    alt: "A swimming teacher in the pool during a lesson.",
+    position: "50% 50%",
     title: "Be ready",
     titleEnd: "whenever someone asks.",
     good: [

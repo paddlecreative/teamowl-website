@@ -109,6 +109,7 @@ const steps = defaults.map((step, index) => ({ ...step, ...words?.[index] }));
         </li>
       ))}
     </ol>
+    <slot />
     <div class="steps_action">
       <Button href={SIGN_UP_URL}>Try for free</Button>
     </div>

@@ -3,6 +3,7 @@ import ToolPage from "@/layouts/ToolPage.astro";
 import { everyPlan, whenReady } from "@/data/shared-faqs.ts";
 import photo from "@/assets/images/swimmers-copying-teacher.jpg";
 import problemPhoto from "@/assets/images/problem-teacher-talking.jpg";
+import successPhoto from "@/assets/images/teacher-with-stopwatch.jpg";
 ---
 
 <ToolPage
@@ -33,25 +34,41 @@ import problemPhoto from "@/assets/images/problem-teacher-talking.jpg";
       {
         title: "Certificates in five places",
         text: "Email attachments, phone photos and a folder in the car.",
+        fix: {
+          title: "Every certificate in one place",
+          text: "Awards, DBS, first aid and safeguarding, kept with each teacher.",
+        },
       },
       {
         title: "Dates nobody is watching",
         text: "You find out a first aid certificate has run out when someone asks for it.",
+        fix: {
+          title: "Reminders before a date passes",
+          text: "You and the teacher both hear in good time.",
+        },
       },
       {
         title: "Every pool wants proof",
         text: "Each operator asks for the same documents, in a slightly different way.",
+        fix: {
+          title: "Proof in one go",
+          text: "Send a pool the evidence it asked for, without the rest.",
+        },
       },
     ],
     message: {
-      app: "Email from the pool",
+      app: "Email",
+      title: "Riverside Pool",
       text: "Please send DBS and first aid certificates for all teachers.",
+    },
+    reply: {
+      title: "First aid runs out in 30 days",
+      text: "Beth has been reminded to book a course.",
     },
     photo: problemPhoto,
     alt: "A swimming teacher talking to a row of children in caps and towels.",
     position: "70% 50%",
   }}
-  guide="We know what a pool operator or an insurer looks for. Behind TeamOwl you'll find:"
   included={{
     title: "What's included.",
     titleEnd: "Your whole team, in date.",
@@ -107,6 +124,9 @@ import problemPhoto from "@/assets/images/problem-teacher-talking.jpg";
     ],
   }}
   success={{
+    photo: successPhoto,
+    alt: "A swimming teacher with a stopwatch at the side of the pool.",
+    position: "50% 50%",
     title: "Never get caught out",
     titleEnd: "by an old certificate.",
     good: [
